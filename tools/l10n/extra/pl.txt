@@ -917,3 +917,8 @@ I track my habits with ZenHab. Try it: a month of Pro is free with this link: %@
 After the free month: %@. Cancel anytime.||Po darmowym miesiącu: %@. Możesz anulować w każdej chwili.
 After the free month the subscription renews automatically. Cancel anytime.||Po darmowym miesiącu subskrypcja odnawia się automatycznie. Możesz anulować w każdej chwili.
 The code won't work if your friend already has Pro.||Jeśli znajomy ma już Pro, kod nie zadziała.
+Family habits updated||Nawyki rodziny zaktualizowane
+Checked off in your family group||Odhaczone w grupie rodzinnej
+Checked off by %@||Odhaczył(a): %@
+Family check-offs||Odhaczenia rodziny
+A notification when someone in your family group checks off a shared habit. Their check-off also stops your reminders for it.||Powiadomienie, gdy ktoś z grupy rodzinnej odhaczy wspólny nawyk. To zatrzymuje też twoje przypomnienia o nim.

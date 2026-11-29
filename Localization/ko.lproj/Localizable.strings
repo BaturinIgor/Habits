@@ -29,6 +29,7 @@
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "앱을 나가면 습관과 기록의 사본이 자동으로 iCloud에 저장돼요. 휴대폰을 바꿔도 잃어버리지 않아요.";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "잠금 화면과 Dynamic Island에 카운트다운이 표시되고, 시간이 끝나면 습관이 자동으로 체크돼요.";
 "A grown pet brings up to +5 a day" = "자란 펫은 하루 최대 +5를 가져와요";
+"A notification when someone in your family group checks off a shared habit. Their check-off also stops your reminders for it." = "가족 그룹의 누군가가 공유 습관을 체크하면 알려 드려요. 내 알림도 함께 멈춰요.";
 "A solid month. A little more and it'll be perfect." = "좋은 한 달이었어요. 조금만 더 하면 완벽해요.";
 "A solid week. A little more and it'll be perfect." = "좋은 한 주였어요. 조금만 더 하면 완벽해요.";
 "A solid year. Every month makes a difference." = "좋은 한 해였어요. 매달이 의미 있었어요.";
@@ -149,6 +150,8 @@
 "Check your internet connection and try again, or send it by email." = "인터넷 연결을 확인하고 다시 시도하거나 메일로 보내 주세요.";
 "Check-ins" = "체크";
 "Checked off" = "체크함";
+"Checked off by %@" = "%@ 님이 체크했어요";
+"Checked off in your family group" = "가족 그룹에서 체크했어요";
 "Chick" = "병아리";
 "Choose an icon" = "아이콘 고르기";
 "Choose how many times and how often each reminder repeats." = "각 알림의 반복 횟수와 간격을 정할 수 있어요.";
@@ -264,8 +267,10 @@
 "Extra freezes this month: %lld/%lld. Avatars and backgrounds for sparks are in your profile." = "이번 달 추가 프리즈: %lld/%lld. 스파크로 살 수 있는 아바타와 배경은 프로필에 있어요.";
 "Face ID lock" = "Face ID 잠금";
 "Family" = "가족";
+"Family check-offs" = "가족의 체크";
 "Family groups" = "가족 그룹";
 "Family groups work in the App Store version of ZenHab." = "가족 그룹은 App Store 버전 ZenHab에서 작동해요.";
+"Family habits updated" = "가족 습관이 업데이트됐어요";
 "Family members will lose this group. The habits stay with you." = "가족에게서 이 그룹이 사라져요. 습관은 내게 남아요.";
 "Faster family groups" = "더 빨라진 가족 그룹";
 "Feed" = "먹이 주기";

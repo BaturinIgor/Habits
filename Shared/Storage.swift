@@ -28,7 +28,7 @@ enum AppGroup {
         for id in [Bundle.main.bundleIdentifier, appBundleIdentifier].compactMap({ $0 }) {
             if let range = id.range(of: "com.personal.habits.") {
                 let suffix = id[range.upperBound...].split(separator: ".").last.map(String.init) ?? ""
-                if !suffix.isEmpty && suffix != "widget" {
+                if !suffix.isEmpty && suffix != "widget" && suffix != "notifications" {
                     result.append("\(defaultIdentifier).\(suffix)")
                 }
             }
@@ -152,6 +152,11 @@ enum DataFile {
 
     static func load() -> AppData {
         loadIfAvailable() ?? AppData()
+    }
+
+    /// Когда файл последний раз записывали (приложение, виджет или расширение уведомлений).
+    static func modificationDate() -> Date? {
+        (try? FileManager.default.attributesOfItem(atPath: url.path))?[.modificationDate] as? Date
     }
 
     static func save(_ data: AppData) {

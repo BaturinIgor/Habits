@@ -133,6 +133,8 @@ struct MarkHabitDoneIntent: AppIntent {
         let answer = Self.run(habit, store: store)
         // Искры за отметку: виджет кормит питомца по этому снимку, не дожидаясь открытия приложения.
         store.syncEarnedSnapshot()
+        // Отметка сразу уходит родным, пока Siri держит приложение запущенным.
+        await FamilySync.shared.syncAll(reload: false)
         return .result(dialog: say(answer))
     }
 
