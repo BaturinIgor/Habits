@@ -1,0 +1,6 @@
+# Сняты локально: CI красит акцент в синий (см. 1.7.1).
+# 36-paywall
+# 37-paywall-feature
+# 38-paywall-pro-active
+# onb-05-paywall
+# offer-03-paywall

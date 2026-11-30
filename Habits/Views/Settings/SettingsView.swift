@@ -87,7 +87,7 @@ struct SettingsView: View {
                             Text(store.data.isPro ? String(localized: "Active") : String(localized: "Free version"))
                         } label: {
                             Label {
-                                Text("Habit Tracker Pro").foregroundStyle(Color.primary)
+                                Text(verbatim: "ZenHab Pro").foregroundStyle(Color.primary)
                             } icon: {
                                 Image(systemName: "crown.fill").foregroundStyle(.orange)
                             }

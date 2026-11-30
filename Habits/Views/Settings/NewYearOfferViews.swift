@@ -74,7 +74,7 @@ struct NewYearOfferBanner: View {
     }
 }
 
-/// Строка в настройках под «Трекер привычек Pro».
+/// Строка в настройках под «ZenHab Pro».
 struct NewYearOfferRow: View {
     var onOpen: () -> Void
 

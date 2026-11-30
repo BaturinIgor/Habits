@@ -90,5 +90,5 @@ Available in 14 languages: English, Russian, German, French, Spanish, Portuguese
 
 ## What's New
 • New Year offer: from December 20 to January 10, your first year of ZenHab Pro is 50% off.
-• Invite a friend: give them a month of ZenHab Pro with a code. Settings → “Invite a friend”.
+• New Pro screen: plans and prices at a glance.
 • Small improvements and fixes.

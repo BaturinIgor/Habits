@@ -146,7 +146,7 @@ struct OnboardingView: View {
     private var goalStep: some View {
         VStack(alignment: .leading, spacing: 18) {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Welcome to Habit Tracker")
+                Text("Welcome to ZenHab")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Color.accentColor)
                 Text("What do you want to work on?")

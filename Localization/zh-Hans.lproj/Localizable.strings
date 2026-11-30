@@ -316,7 +316,6 @@
 "Grown-up" = "成年";
 "Habit" = "习惯";
 "Habit Tracker" = "习惯打卡";
-"Habit Tracker Pro" = "习惯追踪 Pro";
 "Habit deleted" = "习惯已删除";
 "Habit name" = "习惯名称";
 "Habit not found." = "未找到该习惯。";
@@ -835,7 +834,7 @@
 "Weekends" = "周末";
 "Weekly hero" = "每周英雄";
 "Weekly review" = "每周回顾";
-"Welcome to Habit Tracker" = "欢迎使用习惯追踪";
+"Welcome to ZenHab" = "欢迎使用 ZenHab";
 "What %@ gives you" = "%@ 能带给你什么";
 "What ZenHab reads" = "ZenHab 读取的数据";
 "What do you want to work on?" = "你想改善哪方面？";

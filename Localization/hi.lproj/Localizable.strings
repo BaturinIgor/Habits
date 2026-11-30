@@ -316,7 +316,6 @@
 "Grown-up" = "वयस्क";
 "Habit" = "आदत";
 "Habit Tracker" = "आदत ट्रैकर";
-"Habit Tracker Pro" = "आदत ट्रैकर Pro";
 "Habit deleted" = "आदत हटा दी गई";
 "Habit name" = "आदत का नाम";
 "Habit not found." = "आदत नहीं मिली।";
@@ -835,7 +834,7 @@
 "Weekends" = "सप्ताहांत";
 "Weekly hero" = "साप्ताहिक हीरो";
 "Weekly review" = "हफ़्ते की समीक्षा";
-"Welcome to Habit Tracker" = "आदत ट्रैकर में आपका स्वागत है";
+"Welcome to ZenHab" = "ZenHab में आपका स्वागत है";
 "What %@ gives you" = "%@ आपको क्या देता है";
 "What ZenHab reads" = "ZenHab क्या पढ़ता है";
 "What do you want to work on?" = "आप किस पर काम करना चाहते हैं?";

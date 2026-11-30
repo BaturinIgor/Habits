@@ -316,7 +316,6 @@
 "Grown-up" = "어른";
 "Habit" = "습관";
 "Habit Tracker" = "습관 트래커";
-"Habit Tracker Pro" = "습관 트래커 Pro";
 "Habit deleted" = "습관이 삭제됨";
 "Habit name" = "습관 이름";
 "Habit not found." = "습관을 찾을 수 없어요.";
@@ -835,7 +834,7 @@
 "Weekends" = "주말";
 "Weekly hero" = "주간 영웅";
 "Weekly review" = "주간 돌아보기";
-"Welcome to Habit Tracker" = "습관 트래커에 오신 걸 환영해요";
+"Welcome to ZenHab" = "ZenHab에 오신 걸 환영해요";
 "What %@ gives you" = "%@이(가) 주는 것";
 "What ZenHab reads" = "ZenHab이 읽는 데이터";
 "What do you want to work on?" = "어떤 걸 바꿔 볼까요?";

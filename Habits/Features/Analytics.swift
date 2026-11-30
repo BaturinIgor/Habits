@@ -11,14 +11,15 @@ import UIKit
 /// - Каждое действие уходит своим событием (`habit_check` и т. д.): у Firebase нет лимита на число событий,
 ///   а отправляет он их пачками сам. Нажатия и свайпы только считаются и уходят одним событием `gestures`
 ///   за заход в приложение (KAN-167): по событию на нажатие забивало топ событий.
-/// - user property `build_type` (debug / testflight / appstore): в GA4 отчёты фильтруются по appstore.
+/// - Отправляют только сборки из App Store. TestFlight и установки из Xcode (песочница App Store) молчат,
+///   user property `build_type` остаётся на случай -AnalyticsDebug: там она debug / testflight.
 /// - Раз в день уходит `daily_state`: числа и флаги о состоянии приложения.
 ///
 /// Личные данные не отправляются никогда: ни названий привычек, ни заметок, ни текста настроения.
 /// Все имена событий и параметров берутся только из перечислений в AnalyticsCatalog.swift.
 /// IDFA не собирается (AdSupport не подключён, окна ATT нет), IDFV и рекламные сигналы выключены в Info.plist.
-/// Без GoogleService-Info.plist (сборка для SideStore, локальная сборка), в автотестах, в Debug и на симуляторе
-/// ничего не отправляется.
+/// Без GoogleService-Info.plist (сборка для SideStore, локальная сборка), в автотестах, в Debug, на симуляторе
+/// и в TestFlight ничего не отправляется.
 @MainActor
 final class Analytics {
     static let shared = Analytics()
@@ -34,6 +35,13 @@ final class Analytics {
 
     private let defaults = UserDefaults.standard
     private var configured = false
+    /// start() уже запустил проверку песочницы: повторный вызов не настраивает Firebase второй раз.
+    private var starting = false
+    /// Тип сборки: известен после проверки в start().
+    private var buildType: BuildType?
+    /// События, случившиеся до конца проверки.
+    private var pending: [@MainActor () -> Void] = []
+    private static let pendingLimit = 200
     private var screenStack: [AnalyticsScreen] = []
 
     /// daily_state уже считается в фоне: не запускаем второй расчёт при быстрых повторных активациях.
@@ -62,14 +70,17 @@ final class Analytics {
     static var isAvailable: Bool {
         guard !TestMode.isUITest, !isRunningTests,
               Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist") != nil else { return false }
-        return sendsFrom(isDebug: isDebugBuild, isSimulator: isSimulator,
-                         forced: ProcessInfo.processInfo.arguments.contains("-AnalyticsDebug"))
+        // Песочница проверяется асинхронно в start(): здесь только то, что известно сразу.
+        return sendsFrom(isDebug: isDebugBuild, isSimulator: isSimulator, isSandbox: false, forced: isForced)
     }
 
-    /// Отправлять ли из этой сборки: свои Debug-сборки и симулятор (KAN-167) только по явному -AnalyticsDebug.
-    nonisolated static func sendsFrom(isDebug: Bool, isSimulator: Bool, forced: Bool) -> Bool {
-        forced || (!isDebug && !isSimulator)
+    /// Отправлять ли из этой сборки: только App Store. Debug, симулятор (KAN-167) и песочница App Store
+    /// (TestFlight, установка из Xcode) - только по явному -AnalyticsDebug.
+    nonisolated static func sendsFrom(isDebug: Bool, isSimulator: Bool, isSandbox: Bool, forced: Bool) -> Bool {
+        forced || (!isDebug && !isSimulator && !isSandbox)
     }
+
+    private static var isForced: Bool { ProcessInfo.processInfo.arguments.contains("-AnalyticsDebug") }
 
     nonisolated static var isDebugBuild: Bool {
         #if DEBUG
@@ -100,11 +111,23 @@ final class Analytics {
 
     /// Песочница App Store: TestFlight или установка из Xcode. AppTransaction (iOS 16+) не показывает запросов входа.
     private static func isSandbox() async -> Bool {
-        guard let result = try? await AppTransaction.shared else { return false }
-        switch result {
-        case .verified(let transaction), .unverified(let transaction, _):
-            return transaction.environment != .production
+        // Без сети AppTransaction может отвечать долго: ждём недолго, чтобы не потерять события короткого запуска.
+        let checked: Bool? = await withCheckedContinuation { continuation in
+            let once = OnceContinuation(continuation)
+            Task {
+                guard let result = try? await AppTransaction.shared else { return once.resume(nil) }
+                switch result {
+                case .verified(let transaction), .unverified(let transaction, _):
+                    once.resume(transaction.environment != .production)
+                }
+            }
+            Task {
+                try? await Task.sleep(for: .seconds(5))
+                once.resume(nil)
+            }
         }
+        // Нет ответа: имя файла чека, у TestFlight и Xcode это sandboxReceipt.
+        return checked ?? (Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt")
     }
 
     /// Юнит-тесты запускают приложение как хост: там статистика не нужна даже с GoogleService-Info.plist.
@@ -120,27 +143,69 @@ final class Analytics {
     /// Работает ли отправка: Firebase настроен и пользователь не выключил статистику.
     var isActive: Bool { configured && Self.isUserEnabled(defaults) }
 
-    /// Вызывается при запуске приложения.
+    /// Вызывается при запуске приложения. Firebase настраивается только после проверки, что сборка из App Store:
+    /// в TestFlight он не настраивается вовсе, и ни одно событие не уходит.
+    /// События до конца проверки ждут в очереди: иначе первые шаги онбординга терялись (KAN-247).
     func start() {
-        guard Self.isAvailable, !configured,
-              let path = Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist"),
-              // Испорченный plist: FirebaseApp.configure() уронил бы приложение, а так просто нет статистики.
-              let options = FirebaseOptions(contentsOfFile: path) else { return }
-        FirebaseApp.configure(options: options)
-        configured = true
+        guard Self.isAvailable, !configured, !starting else { return }
+        starting = true
+        // Момент первого запуска и «уже отмечал» запоминаем сразу: первая отметка возможна раньше настройки Firebase.
         if defaults.object(forKey: Key.firstSeen) == nil {
             defaults.set(Date(), forKey: Key.firstSeen)
         }
-        // В Info.plist сбор выключен (FIREBASE_ANALYTICS_COLLECTION_ENABLED = false): включаем только здесь.
-        let enabled = Self.isUserEnabled(defaults)
-        FirebaseAnalytics.Analytics.setAnalyticsCollectionEnabled(enabled)
-        if enabled { setUserProperties() }
         // У тех, кто отмечал привычки до 1.7, следующая отметка уже не первая: first_check им не отправляем.
         if !defaults.bool(forKey: Key.firstCheckDone),
            HabitStore.shared.data.checkIns.values.contains(where: { $0.status == .done }) {
             defaults.set(true, forKey: Key.firstCheckDone)
         }
         NotificationPlanner.onPermissionResult = { granted in Analytics.shared.notificationPermission(granted: granted) }
+        Task {
+            let sandbox = await Self.isSandbox()
+            guard Self.sendsFrom(isDebug: Self.isDebugBuild, isSimulator: Self.isSimulator,
+                                 isSandbox: sandbox, forced: Self.isForced) else {
+                finishStart(send: false)
+                return
+            }
+            buildType = BuildType.make(isDebug: Self.isDebugBuild, isSimulator: Self.isSimulator, isSandbox: sandbox)
+            configure()
+            // Приложение уже стало активным, пока шла проверка: установка и daily_state уходят сейчас, а не при следующем входе.
+            if UIApplication.shared.applicationState == .active { appBecameActive() }
+            finishStart(send: configured)
+        }
+    }
+
+    /// Проверка сборки закончилась: отложенное уходит по порядку или выбрасывается.
+    private func finishStart(send: Bool) {
+        starting = false
+        let events = pending
+        pending = []
+        guard send, isActive else { return }
+        events.forEach { $0() }
+    }
+
+    /// Выполняет сейчас, если отправка работает. Пока идёт проверка сборки, откладывает. Иначе ничего не делает.
+    private func whenReady(_ work: @escaping @MainActor () -> Void) {
+        if isActive {
+            work()
+        } else if starting, Self.isUserEnabled(defaults), pending.count < Self.pendingLimit {
+            pending.append(work)
+        }
+    }
+
+    private func configure() {
+        guard !configured,
+              let path = Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist"),
+              // Испорченный plist: FirebaseApp.configure() уронил бы приложение, а так просто нет статистики.
+              let options = FirebaseOptions(contentsOfFile: path) else { return }
+        FirebaseApp.configure(options: options)
+        configured = true
+        // В Info.plist сбор выключен (FIREBASE_ANALYTICS_COLLECTION_ENABLED = false): включаем только здесь.
+        // Свойства ставим до включения сбора: даже автоматические события уходят уже с build_type.
+        let enabled = Self.isUserEnabled(defaults)
+        if enabled { setUserProperties() }
+        FirebaseAnalytics.Analytics.setAnalyticsCollectionEnabled(enabled)
+        // Пока сбор выключен, SDK может не принять свойства: повторяем сразу после включения, до первого события.
+        if enabled { setUserProperties() }
     }
 
     /// Свойства пользователя для когорт. resetAnalyticsData() их стирает, поэтому ставим и при повторном включении.
@@ -149,9 +214,9 @@ final class Analytics {
             FirebaseAnalytics.Analytics.setUserProperty(Self.weekKey(first), forName: "first_seen_week")
         }
         FirebaseAnalytics.Analytics.setUserProperty(HabitStore.shared.data.isPro ? "1" : "0", forName: "is_pro")
-        Task {
-            let type = BuildType.make(isDebug: Self.isDebugBuild, isSimulator: Self.isSimulator, isSandbox: await Self.isSandbox())
-            FirebaseAnalytics.Analytics.setUserProperty(type.rawValue, forName: "build_type")
+        // Тип сборки известен ещё до настройки Firebase: события без него отчёты App Store отсекают (KAN-247).
+        if let buildType {
+            FirebaseAnalytics.Analytics.setUserProperty(buildType.rawValue, forName: "build_type")
         }
     }
 
@@ -210,6 +275,7 @@ final class Analytics {
     /// Пользователь выключил или включил статистику в настройках.
     func setEnabled(_ enabled: Bool) {
         defaults.set(!enabled, forKey: Self.optOutKey)
+        if !enabled { pending = [] }
         guard configured else { return }
         FirebaseAnalytics.Analytics.setAnalyticsCollectionEnabled(enabled)
         if enabled {
@@ -264,8 +330,9 @@ final class Analytics {
     /// Ответ на системный запрос уведомлений. Ещё и user property `notifications`, чтобы видеть по пользователям.
     func notificationPermission(granted: Bool) {
         send(.notificationPermissionResult(granted: granted))
-        guard isActive else { return }
-        FirebaseAnalytics.Analytics.setUserProperty(granted ? "granted" : "denied", forName: "notifications")
+        whenReady {
+            FirebaseAnalytics.Analytics.setUserProperty(granted ? "granted" : "denied", forName: "notifications")
+        }
     }
 
     /// Привычку отметили выполненной. Первая отметка в жизни приложения уходит событием first_check.
@@ -294,16 +361,18 @@ final class Analytics {
     // MARK: Отправка
 
     private func logScreen(_ screen: AnalyticsScreen) {
-        guard isActive else { return }
-        FirebaseAnalytics.Analytics.logEvent(AnalyticsEventScreenView, parameters: [
-            AnalyticsParameterScreenName: screen.rawValue,
-            AnalyticsParameterScreenClass: screen.rawValue,
-        ])
+        whenReady {
+            FirebaseAnalytics.Analytics.logEvent(AnalyticsEventScreenView, parameters: [
+                AnalyticsParameterScreenName: screen.rawValue,
+                AnalyticsParameterScreenClass: screen.rawValue,
+            ])
+        }
     }
 
     private func log(_ name: String, _ payload: [String: Any]) {
-        guard isActive else { return }
-        FirebaseAnalytics.Analytics.logEvent(Self.firebaseName(name), parameters: Self.firebaseParameters(payload))
+        let name = Self.firebaseName(name)
+        let parameters = Self.firebaseParameters(payload)
+        whenReady { FirebaseAnalytics.Analytics.logEvent(name, parameters: parameters) }
     }
 
     /// "Habit.hasReminder" -> "habit_has_reminder": Firebase разрешает только буквы, цифры и _, до 40 символов.
@@ -348,6 +417,19 @@ final class Analytics {
         calendar.timeZone = .current
         let parts = calendar.dateComponents([.yearForWeekOfYear, .weekOfYear], from: date)
         return String(format: "%04d-W%02d", parts.yearForWeekOfYear ?? 0, parts.weekOfYear ?? 0)
+    }
+}
+
+/// Отдаёт первый ответ, остальные игнорирует.
+@MainActor
+private final class OnceContinuation {
+    private var continuation: CheckedContinuation<Bool?, Never>?
+
+    init(_ continuation: CheckedContinuation<Bool?, Never>) { self.continuation = continuation }
+
+    func resume(_ value: Bool?) {
+        continuation?.resume(returning: value)
+        continuation = nil
     }
 }
 

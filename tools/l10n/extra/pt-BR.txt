@@ -180,7 +180,6 @@ Export data||Exportar dados
 For example, 8 glasses of water. Each tap on the circle adds one.||Por exemplo, 8 copos de água. Cada toque no círculo soma um.
 Go to bed on time||Dormir na hora certa
 Goal||Meta
-Habit Tracker Pro||Rastreador de Hábitos Pro
 Import||Importar
 Import data||Importar dados
 Language||Idioma
@@ -355,7 +354,7 @@ Add a note to 20 completed habits||Adicione uma nota a 20 hábitos concluídos
 Swipe a card right to check it off, left for more actions. Press and hold to reorder.||Deslize um cartão para a direita para marcá-lo, para a esquerda para mais ações. Toque e segure para reordenar.
 Tap the circle or swipe right to check off. Swipe left to skip, add a note or edit. Press and hold to reorder.||Toque no círculo ou deslize para a direita para marcar. Deslize para a esquerda para pular, adicionar uma nota ou editar. Toque e segure para reordenar.
 Number on the app icon||Número no ícone do app
-Welcome to Habit Tracker||Boas-vindas ao Rastreador de Hábitos
+Welcome to ZenHab||Boas-vindas ao ZenHab
 Egg||Ovo
 Baby||Filhote
 Young||Jovem
