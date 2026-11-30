@@ -15,7 +15,7 @@
 ```
 ZenHab is a habit tracker. No account, no own server. Habits are stored on the device (shared with widgets) and in the user's own iCloud (CloudKit private database for backup, shared database for family groups).
 
-1.7.3: the Pro screen lists plans first, with the purchase button and price pinned at the bottom; fixes. From 1.7.1: Settings > "Invite a friend": offer code FRIEND2027 (Pro Monthly, 1 month free, new subscribers) and a share link to Apple's code redemption. Features below are from 1.7.
+1.7.3: redesigned Pro screen, fixes. From 1.7.1: Settings > "Invite a friend": offer code FRIEND2027 (Pro Monthly, 1 month free, new subscribers) and a share link to Apple's code redemption. Features below are from 1.7.
 
 Added in 1.7:
 1. Onboarding with goal programs (first launch; reinstall the app to see it again). The user picks a goal and gets a ready-made set of habits, which can be edited or removed later.

@@ -178,6 +178,8 @@ extension PaywallView {
             .padding(.horizontal, 20)
             .padding(.vertical, 10)
             .frame(maxWidth: .infinity)
+            // Панель закреплена: при самом крупном шрифте она не должна закрывать планы.
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
             .background(.bar)
         }
     }
@@ -239,8 +241,6 @@ extension PaywallView {
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-                // Панель закреплена: при самом крупном шрифте она не должна занимать весь экран.
-                .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         }
     }
 
