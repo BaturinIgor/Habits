@@ -316,7 +316,6 @@
 "Grown-up" = "Adulte";
 "Habit" = "Habitude";
 "Habit Tracker" = "Suivi d'habitudes";
-"Habit Tracker Pro" = "Suivi d'habitudes Pro";
 "Habit deleted" = "Habitude supprimée";
 "Habit name" = "Nom de l'habitude";
 "Habit not found." = "Habitude introuvable.";
@@ -835,7 +834,7 @@
 "Weekends" = "Week-end";
 "Weekly hero" = "Héros de la semaine";
 "Weekly review" = "Bilan de la semaine";
-"Welcome to Habit Tracker" = "Bienvenue dans Suivi d'habitudes";
+"Welcome to ZenHab" = "Bienvenue dans ZenHab";
 "What %@ gives you" = "Ce que %@ t'apporte";
 "What ZenHab reads" = "Ce que ZenHab lit";
 "What do you want to work on?" = "Sur quoi veux-tu travailler ?";

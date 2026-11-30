@@ -180,7 +180,6 @@ Export data||Verileri dışa aktar
 For example, 8 glasses of water. Each tap on the circle adds one.||Örneğin 8 bardak su. Daireye her dokunuş bir ekler.
 Go to bed on time||Zamanında yat
 Goal||Hedef
-Habit Tracker Pro||Alışkanlık Takibi Pro
 Import||İçe aktar
 Import data||Verileri içe aktar
 Language||Dil
@@ -355,7 +354,7 @@ Add a note to 20 completed habits||Tamamlanan 20 alışkanlığa not ekle
 Swipe a card right to check it off, left for more actions. Press and hold to reorder.||İşaretlemek için kartı sağa, diğer işlemler için sola kaydır. Sıralamak için basılı tut.
 Tap the circle or swipe right to check off. Swipe left to skip, add a note or edit. Press and hold to reorder.||İşaretlemek için daireye dokun veya sağa kaydır. Atlamak, not eklemek veya düzenlemek için sola kaydır. Sıralamak için basılı tut.
 Number on the app icon||Uygulama simgesinde sayı
-Welcome to Habit Tracker||Alışkanlık Takibi'ne hoş geldin
+Welcome to ZenHab||ZenHab'a hoş geldin
 Egg||Yumurta
 Baby||Bebek
 Young||Genç
@@ -390,7 +389,7 @@ It grows with every habit you check off.||İşaretlediğin her alışkanlıkla b
 Pet||Evcil hayvan
 Not enough sparks||Yeterli kıvılcım yok
 Check off habits to earn more.||Daha fazla kazanmak için alışkanlık işaretle.
-%lld more to %@||"%@" için %lld kaldı
+%lld more to %@||"%2$@" için %1$lld kaldı
 Your pet grows with every habit you check off and gets sad when you disappear for a few days.||Evcil hayvanın işaretlediğin her alışkanlıkla büyür, birkaç gün ortadan kaybolursan üzülür.
 Full for today||Bugünlük tok
 Feed||Besle

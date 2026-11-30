@@ -316,7 +316,6 @@
 "Grown-up" = "Взрослый";
 "Habit" = "Привычка";
 "Habit Tracker" = "Трекер привычек";
-"Habit Tracker Pro" = "Трекер привычек Pro";
 "Habit deleted" = "Привычка удалена";
 "Habit name" = "Название привычки";
 "Habit not found." = "Привычка не найдена.";
@@ -835,7 +834,7 @@
 "Weekends" = "Выходные";
 "Weekly hero" = "Герой недели";
 "Weekly review" = "Итоги недели";
-"Welcome to Habit Tracker" = "Добро пожаловать в Трекер привычек";
+"Welcome to ZenHab" = "Добро пожаловать в ZenHab";
 "What %@ gives you" = "Что даёт %@";
 "What ZenHab reads" = "Что читает ZenHab";
 "What do you want to work on?" = "Над чем хочешь поработать?";

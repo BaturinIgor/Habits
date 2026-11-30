@@ -55,20 +55,19 @@ struct PaywallView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 22) {
+                VStack(spacing: 16) {
                     Image(systemName: "crown.fill")
-                        .font(.system(size: 40, weight: .semibold))
+                        .font(.system(size: 30, weight: .semibold))
                         .foregroundStyle(.white)
-                        .frame(width: 88, height: 88)
+                        .frame(width: 64, height: 64)
                         .background(Circle().fill(LinearGradient(
                             colors: [Color(red: 1, green: 0.62, blue: 0.26), Color(red: 0.92, green: 0.23, blue: 0.35)],
                             startPoint: .topLeading, endPoint: .bottomTrailing
                         )))
                         .shadow(color: .orange.opacity(0.35), radius: 18, y: 8)
-                        .padding(.top, 12)
 
                     VStack(spacing: 6) {
-                        Text("Habit Tracker Pro")
+                        Text(verbatim: "ZenHab Pro")
                             .font(.largeTitle.weight(.bold))
                         Text("More freedom for the habits that matter.")
                             .font(.body)
@@ -90,6 +89,14 @@ struct PaywallView: View {
                         NewYearOfferCard(product: shop.products.first { $0.id == NewYearOffer.productID })
                     }
 
+                    if store.data.isPro {
+                        Label("Pro is active", systemImage: "checkmark.seal.fill")
+                            .font(.headline)
+                            .foregroundStyle(.green)
+                    } else {
+                        plansSection
+                    }
+
                     VStack(alignment: .leading, spacing: 18) {
                         ForEach(features) { feature in
                             featureRow(feature, highlighted: feature == highlight)
@@ -98,35 +105,11 @@ struct PaywallView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .card(padding: 18, cornerRadius: 24)
 
-                    if store.data.isPro {
-                        Label("Pro is active", systemImage: "checkmark.seal.fill")
-                            .font(.headline)
-                            .foregroundStyle(.green)
-                    } else {
-                        purchaseSection
-                    }
+                    if !store.data.isPro { legalSection }
                 }
                 .padding(20)
             }
-            .safeAreaInset(edge: .bottom) {
-                if onContinueFree != nil {
-                    Button {
-                        Analytics.shared.action(.paywallClose)
-                        close()
-                    } label: {
-                        Text("Continue for free")
-                            .font(.headline)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 6)
-                    }
-                    .glassButtonStyle(prominent: false)
-                    .accessibilityIdentifier("paywall.continueFree")
-                    .padding(.horizontal, 20)
-                    .padding(.vertical, 10)
-                    .frame(maxWidth: .infinity)
-                    .background(.bar)
-                }
-            }
+            .safeAreaInset(edge: .bottom, spacing: 0) { bottomBar }
             .background(AppBackground())
             .analyticsScreen(.paywall)
             .onAppear { Analytics.shared.send(.paywallShown(source: source, feature: highlight)) }
@@ -158,15 +141,56 @@ struct PaywallView: View {
 }
 
 extension PaywallView {
+    /// Кнопка покупки закреплена снизу (KAN-246). В новогоднем предложении главная кнопка — в карточке скидки,
+    /// поэтому обычная покупка остаётся под планами и не спорит с ней.
+    private var pinsPurchase: Bool {
+        #if SIDELOAD
+        false
+        #else
+        !store.data.isPro && source != .newYearOffer
+        #endif
+    }
+
     @ViewBuilder
-    var purchaseSection: some View {
+    private var bottomBar: some View {
+        if pinsPurchase || onContinueFree != nil {
+            VStack(spacing: 8) {
+                if pinsPurchase {
+                    purchaseButton
+                    purchaseNote
+                }
+                if onContinueFree != nil {
+                    Button {
+                        Analytics.shared.action(.paywallClose)
+                        close()
+                    } label: {
+                        Text("Continue for free")
+                            .font(.headline)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 6)
+                            .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(Color.accentColor)
+                    .accessibilityIdentifier("paywall.continueFree")
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 10)
+            .frame(maxWidth: .infinity)
+            .background(.bar)
+        }
+    }
+
+    @ViewBuilder
+    private var plansSection: some View {
         #if SIDELOAD
         Text("Purchases work only in the App Store version. In this build, Pro can be turned on for testing in Settings.")
             .font(.footnote)
             .foregroundStyle(.secondary)
             .multilineTextAlignment(.center)
         #else
-        VStack(spacing: 12) {
+        VStack(spacing: 10) {
             if shop.products.isEmpty {
                 ProgressView()
                     .frame(height: 120)
@@ -175,34 +199,59 @@ extension PaywallView {
                     planRow(product)
                 }
             }
-
-            Button {
-                guard let product = shop.products.first(where: { $0.id == selectedID }) else { return }
-                Task {
-                    if await shop.purchase(product, source: source) { close() }
-                }
-            } label: {
-                Group {
-                    if shop.isPurchasing {
-                        ProgressView()
-                    } else {
-                        Text(buttonTitle)
-                    }
-                }
-                .font(.headline)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 6)
+            if !pinsPurchase {
+                purchaseButton
+                purchaseNote
             }
-            .glassButtonStyle(prominent: true)
-            .disabled(shop.products.isEmpty || shop.isPurchasing)
+        }
+        #endif
+    }
 
-            if let trialNote {
-                Text(trialNote)
-                    .font(.footnote.weight(.medium))
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
+    private var purchaseButton: some View {
+        Button {
+            guard let product = shop.products.first(where: { $0.id == selectedID }) else { return }
+            Task {
+                if await shop.purchase(product, source: source) { close() }
             }
+        } label: {
+            Group {
+                if shop.isPurchasing {
+                    ProgressView()
+                } else {
+                    Text(buttonTitle)
+                }
+            }
+            .font(.headline)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 6)
+        }
+        .glassButtonStyle(prominent: true)
+        .disabled(shop.products.isEmpty || shop.isPurchasing)
+        .accessibilityIdentifier("paywall.buy")
+    }
 
+    /// Цена выбранного плана всегда рядом с кнопкой (правило 3.1.2).
+    @ViewBuilder
+    private var purchaseNote: some View {
+        if let note = trialNote ?? selectedPrice {
+            Text(note)
+                .font(.footnote.weight(.medium))
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                // Панель закреплена: при самом крупном шрифте она не должна занимать весь экран.
+                .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+        }
+    }
+
+    private var selectedPrice: String? {
+        shop.products.first { $0.id == selectedID }.map(priceText)
+    }
+
+    @ViewBuilder
+    private var legalSection: some View {
+        #if !SIDELOAD
+        VStack(spacing: 12) {
             Text("Subscriptions renew automatically until cancelled. Cancel anytime in Settings, Apple Account, Subscriptions, at least 24 hours before the period ends.")
                 .font(.caption)
                 .foregroundStyle(.secondary)

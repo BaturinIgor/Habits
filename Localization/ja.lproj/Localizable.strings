@@ -316,7 +316,6 @@
 "Grown-up" = "おとな";
 "Habit" = "習慣";
 "Habit Tracker" = "習慣トラッカー";
-"Habit Tracker Pro" = "習慣トラッカー Pro";
 "Habit deleted" = "習慣は削除されました";
 "Habit name" = "習慣の名前";
 "Habit not found." = "習慣が見つかりません。";
@@ -835,7 +834,7 @@
 "Weekends" = "週末";
 "Weekly hero" = "週間ヒーロー";
 "Weekly review" = "週の振り返り";
-"Welcome to Habit Tracker" = "習慣トラッカーへようこそ";
+"Welcome to ZenHab" = "ZenHabへようこそ";
 "What %@ gives you" = "%@ がくれるもの";
 "What ZenHab reads" = "ZenHabが読み取るデータ";
 "What do you want to work on?" = "何に取り組みたい？";

@@ -180,7 +180,6 @@ Export data||Ekspor data
 For example, 8 glasses of water. Each tap on the circle adds one.||Misalnya 8 gelas air. Setiap ketukan pada lingkaran menambah satu.
 Go to bed on time||Tidur tepat waktu
 Goal||Target
-Habit Tracker Pro||Pelacak Kebiasaan Pro
 Import||Impor
 Import data||Impor data
 Language||Bahasa
@@ -355,7 +354,7 @@ Add a note to 20 completed habits||Tambahkan catatan ke 20 kebiasaan yang selesa
 Swipe a card right to check it off, left for more actions. Press and hold to reorder.||Geser kartu ke kanan untuk mencentang, ke kiri untuk tindakan lain. Tekan lama untuk mengubah urutan.
 Tap the circle or swipe right to check off. Swipe left to skip, add a note or edit. Press and hold to reorder.||Ketuk lingkaran atau geser ke kanan untuk mencentang. Geser ke kiri untuk melewati, menambah catatan, atau mengubah. Tekan lama untuk mengubah urutan.
 Number on the app icon||Angka di ikon aplikasi
-Welcome to Habit Tracker||Selamat datang di Pelacak Kebiasaan
+Welcome to ZenHab||Selamat datang di ZenHab
 Egg||Telur
 Baby||Bayi
 Young||Remaja

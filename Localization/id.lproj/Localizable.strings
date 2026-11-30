@@ -316,7 +316,6 @@
 "Grown-up" = "Dewasa";
 "Habit" = "Kebiasaan";
 "Habit Tracker" = "Pelacak Kebiasaan";
-"Habit Tracker Pro" = "Pelacak Kebiasaan Pro";
 "Habit deleted" = "Kebiasaan dihapus";
 "Habit name" = "Nama kebiasaan";
 "Habit not found." = "Kebiasaan tidak ditemukan.";
@@ -835,7 +834,7 @@
 "Weekends" = "Akhir pekan";
 "Weekly hero" = "Pahlawan mingguan";
 "Weekly review" = "Tinjauan mingguan";
-"Welcome to Habit Tracker" = "Selamat datang di Pelacak Kebiasaan";
+"Welcome to ZenHab" = "Selamat datang di ZenHab";
 "What %@ gives you" = "Yang diberikan %@";
 "What ZenHab reads" = "Data yang dibaca ZenHab";
 "What do you want to work on?" = "Apa yang ingin kamu perbaiki?";

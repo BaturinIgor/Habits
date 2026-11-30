@@ -316,7 +316,6 @@
 "Grown-up" = "Yetişkin";
 "Habit" = "Alışkanlık";
 "Habit Tracker" = "Alışkanlık Takibi";
-"Habit Tracker Pro" = "Alışkanlık Takibi Pro";
 "Habit deleted" = "Alışkanlık silindi";
 "Habit name" = "Alışkanlık adı";
 "Habit not found." = "Alışkanlık bulunamadı.";
@@ -835,7 +834,7 @@
 "Weekends" = "Hafta sonu";
 "Weekly hero" = "Haftanın kahramanı";
 "Weekly review" = "Haftalık değerlendirme";
-"Welcome to Habit Tracker" = "Alışkanlık Takibi'ne hoş geldin";
+"Welcome to ZenHab" = "ZenHab'a hoş geldin";
 "What %@ gives you" = "%@ sana ne verir";
 "What ZenHab reads" = "ZenHab'in okuduğu veriler";
 "What do you want to work on?" = "Neyin üzerinde çalışmak istersin?";
