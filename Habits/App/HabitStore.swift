@@ -21,6 +21,7 @@ final class HabitStore {
         }
         #endif
         data = DataFile.load()
+        diskStamp = DataFile.modificationDate()
         HabitSpotlight.update(data)
     }
 
@@ -38,9 +39,21 @@ final class HabitStore {
     func reloadFromDisk() {
         if let fresh = DataFile.loadIfAvailable() {
             data = fresh
+            diskStamp = DataFile.modificationDate()
             revision += 1
             WatchSync.shared.push(data)
         }
+    }
+
+    /// Время изменения файла, с которым совпадают данные в памяти.
+    private var diskStamp: Date?
+
+    /// Перечитывает файл, только если его изменил кто-то другой: виджет, кнопка в уведомлении
+    /// или расширение уведомлений, забравшее отметки родных, пока приложение спало в фоне.
+    /// Вызывается перед изменениями в фоне, чтобы не записать поверх них старую копию.
+    func reloadIfChangedOnDisk() {
+        guard !inMemory, let stamp = DataFile.modificationDate(), stamp != diskStamp else { return }
+        reloadFromDisk()
     }
 
     /// Растёт при каждом сохранении, чтобы экраны могли реагировать на любые изменения.
@@ -54,6 +67,7 @@ final class HabitStore {
         revision += 1
         guard !inMemory else { return }
         DataFile.save(data)
+        diskStamp = DataFile.modificationDate()
         WidgetCenter.shared.reloadAllTimelines()
         if #available(iOS 18.0, *) {
             // Кнопки привычек в Пункте управления показывают, отмечена ли привычка.
@@ -508,6 +522,8 @@ final class HabitStore {
 
     /// Отметки с Apple Watch: часы присылают, каким должно стать состояние привычки.
     func applyWatchMarks(_ marks: [WatchMark]) {
+        // Приложение могло проспать в фоне отметки из виджета или от родных.
+        reloadIfChangedOnDisk()
         let applied = data.applyWatchMarks(marks)
         guard !applied.isEmpty else { return }
         commit()

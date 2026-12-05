@@ -916,3 +916,8 @@ I track my habits with ZenHab. Try it: a month of Pro is free with this link: %@
 After the free month: %@. Cancel anytime.||Setelah bulan gratis: %@. Batalkan kapan saja.
 After the free month the subscription renews automatically. Cancel anytime.||Setelah bulan gratis, langganan diperpanjang otomatis. Batalkan kapan saja.
 The code won't work if your friend already has Pro.||Kode tidak berlaku jika temanmu sudah punya Pro.
+Family habits updated||Kebiasaan keluarga diperbarui
+Checked off in your family group||Dicentang di grup keluargamu
+Checked off by %@||Dicentang oleh %@
+Family check-offs||Centang keluarga
+A notification when someone in your family group checks off a shared habit. Their check-off also stops your reminders for it.||Notifikasi saat seseorang di grup keluargamu mencentang kebiasaan bersama. Ini juga menghentikan pengingatmu untuk kebiasaan itu.

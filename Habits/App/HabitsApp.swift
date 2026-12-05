@@ -42,6 +42,7 @@ struct HabitsApp: App {
                     await store.reschedule()
                     await ProStore.shared.refreshEntitlements()
                     await FamilySync.shared.syncAll()
+                    await FamilySync.shared.clearQuietUpdates()
                     await HealthSync.shared.sync()
                 }
                 // Пока приложение открыто, изменения родных подтягиваем сами, не дожидаясь push.

@@ -29,6 +29,7 @@
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "Salinan kebiasaan dan riwayatmu tersimpan otomatis ke iCloud saat kamu keluar dari aplikasi, jadi tidak ada yang hilang saat ganti ponsel.";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "Hitung mundur di Layar Terkunci dan Dynamic Island yang mencentang kebiasaan saat waktunya habis.";
 "A grown pet brings up to +5 a day" = "Hewan yang sudah besar memberi hingga +5 per hari";
+"A notification when someone in your family group checks off a shared habit. Their check-off also stops your reminders for it." = "Notifikasi saat seseorang di grup keluargamu mencentang kebiasaan bersama. Ini juga menghentikan pengingatmu untuk kebiasaan itu.";
 "A solid month. A little more and it'll be perfect." = "Bulan yang bagus. Sedikit lagi dan akan sempurna.";
 "A solid week. A little more and it'll be perfect." = "Minggu yang bagus. Sedikit lagi dan akan sempurna.";
 "A solid year. Every month makes a difference." = "Tahun yang bagus. Setiap bulan membawa perubahan.";
@@ -149,6 +150,8 @@
 "Check your internet connection and try again, or send it by email." = "Periksa koneksi internet dan coba lagi, atau kirim lewat email.";
 "Check-ins" = "Centang";
 "Checked off" = "Dicentang";
+"Checked off by %@" = "Dicentang oleh %@";
+"Checked off in your family group" = "Dicentang di grup keluargamu";
 "Chick" = "Anak ayam";
 "Choose an icon" = "Pilih ikon";
 "Choose how many times and how often each reminder repeats." = "Pilih berapa kali dan seberapa sering setiap pengingat diulang.";
@@ -264,8 +267,10 @@
 "Extra freezes this month: %lld/%lld. Avatars and backgrounds for sparks are in your profile." = "Pembekuan tambahan bulan ini: %lld/%lld. Avatar dan latar dengan percikan ada di profilmu.";
 "Face ID lock" = "Kunci Face ID";
 "Family" = "Keluarga";
+"Family check-offs" = "Centang keluarga";
 "Family groups" = "Grup keluarga";
 "Family groups work in the App Store version of ZenHab." = "Grup keluarga berfungsi di versi ZenHab dari App Store.";
+"Family habits updated" = "Kebiasaan keluarga diperbarui";
 "Family members will lose this group. The habits stay with you." = "Keluarga akan kehilangan grup ini. Kebiasaannya tetap ada di Anda.";
 "Faster family groups" = "Grup keluarga lebih cepat";
 "Feed" = "Beri makan";

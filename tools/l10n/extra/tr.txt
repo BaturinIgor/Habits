@@ -916,3 +916,8 @@ I track my habits with ZenHab. Try it: a month of Pro is free with this link: %@
 After the free month: %@. Cancel anytime.||Ücretsiz aydan sonra: %@. İstediğin zaman iptal et.
 After the free month the subscription renews automatically. Cancel anytime.||Ücretsiz aydan sonra abonelik otomatik olarak yenilenir. İstediğin zaman iptal et.
 The code won't work if your friend already has Pro.||Arkadaşında zaten Pro varsa kod çalışmaz.
+Family habits updated||Aile alışkanlıkları güncellendi
+Checked off in your family group||Aile grubunda işaretlendi
+Checked off by %@||%@ işaretledi
+Family check-offs||Aile işaretlemeleri
+A notification when someone in your family group checks off a shared habit. Their check-off also stops your reminders for it.||Aile grubundan biri ortak bir alışkanlığı işaretlediğinde bildirim. Bu, o alışkanlık için hatırlatıcılarını da durdurur.
