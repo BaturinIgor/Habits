@@ -11,7 +11,7 @@
 |---|---|---|
 | App Store | — | Сборка, подпись, загрузка в App Store Connect |
 | App Store texts | `asc_whats_new.py` | Создаёт версию, заполняет тексты и «Что нового», прикрепляет сборку |
-| App Store provisioning | `asc_provision_watch.py` | Проверяет и создаёт bundle ID, App Groups и профили для Apple Watch (секреты не пишет) |
+| App Store provisioning | `asc_provision_watch.py` | Проверяет и создаёт bundle ID, App Groups, iCloud и профили для Apple Watch и расширения уведомлений (секреты не пишет) |
 | App Store screenshots | `asc_screenshots.py` | Загружает скриншоты по всем языкам |
 | App Store submit | `asc_submit.py` | Проверяет версию и отправляет на ревью |
 | App Store offers | `asc_offers.py` | Бесплатная неделя, новогодние promotional offer и offer code для Pro Yearly, сводка цен |
@@ -24,6 +24,25 @@
 - Профили, bundle ID и сертификаты (provisioning) требуют доступа к Certificates, Identifiers & Profiles.
   Надёжно работает ключ с ролью **Admin**. С ролью App Manager может вернуть 403: тогда нужен Admin-ключ.
 - Скриншоты, тексты, отправка на ревью: **Admin** или **App Manager**.
+
+## Расширение уведомлений (семейные группы, 1.7.3)
+
+`HabitsNotifications` запускается на каждый push от iCloud об изменениях в семейной группе: забирает
+изменения, снимает повторы напоминаний, обновляет виджет и пишет «Дима отметил…». Ему нужен
+bundle ID `<APP_ID>.notifications` с App Groups и iCloud (тот же контейнер `iCloud.<APP_ID>`).
+
+1. Actions -> App Store provisioning (`dry_run` выключен): создаёт bundle ID и включает App Groups и iCloud
+   (`--targets all`).
+2. API не умеет привязывать группу и контейнер, поэтому один раз вручную: developer.apple.com ->
+   Identifiers -> `<APP_ID>.notifications` -> App Groups -> отметить `group.<APP_ID>`; iCloud -> Edit ->
+   отметить `iCloud.<APP_ID>` -> Save. Затем запустить provisioning ещё раз: профиль
+   «ZenHab Notifications App Store» пересоздастся с группой и контейнером.
+3. Сборка App Store сама берёт этот профиль через API (`--targets notifications --install`).
+
+Служебные push (правка привычки, своя отметка с другого устройства) без особого права Apple
+показываются тихой строкой в Центре уведомлений. Право `com.apple.developer.usernotifications.filtering`
+выдают по заявке: developer.apple.com/contact/request/notification-service. Когда оно появится в профиле,
+поставь переменную репозитория `FAMILY_PUSH_FILTERING=1`: такие push станут невидимыми.
 
 ## App Store provisioning (часы)
 

@@ -45,15 +45,30 @@ PROFILE_TYPE = "IOS_APP_STORE"
 DIST_CERT_TYPES = ("DISTRIBUTION", "IOS_DISTRIBUTION")
 
 
-def targets(app_id):
-    """Что готовим: bundle ID, его имя, имя профиля, переменная с именем профиля для сборки, секрет."""
-    return [
+def targets(app_id, which="watch"):
+    """Что готовим: bundle ID, его имя, имя профиля, переменная с именем профиля для сборки, секрет.
+    which: "watch" (часы, по умолчанию), "notifications" (расширение уведомлений) или "all"."""
+    watch = [
         {"identifier": f"{app_id}.watchkitapp", "name": "ZenHab Watch",
          "profile": "ZenHab Watch App Store", "env": "WATCH_PROFILE_NAME", "secret": "PROFILE_WATCH"},
         {"identifier": f"{app_id}.watchkitapp.widget", "name": "ZenHab Watch Widget",
          "profile": "ZenHab Watch Widget App Store", "env": "WATCH_WIDGET_PROFILE_NAME",
          "secret": "PROFILE_WATCH_WIDGET"},
     ]
+    # Расширение уведомлений для семейных групп (1.7.3): App Groups и iCloud с контейнером приложения.
+    notifications = [
+        {"identifier": f"{app_id}.notifications", "name": "ZenHab Notifications",
+         "profile": "ZenHab Notifications App Store", "env": "NOTIFICATIONS_PROFILE_NAME",
+         "secret": "PROFILE_NOTIFICATIONS", "capabilities": ["APP_GROUPS", "ICLOUD"],
+         "container": f"iCloud.{app_id}"},
+    ]
+    if which == "watch":
+        return watch
+    if which == "notifications":
+        return notifications
+    if which == "all":
+        return watch + notifications
+    raise ValueError(f"неизвестный набор: {which}")
 
 
 PROFILE_DIRS = ("~/Library/MobileDevice/Provisioning Profiles",
@@ -96,8 +111,12 @@ def bundle_id_payload(identifier, name):
 
 
 def capability_payload(bundle_db_id, capability="APP_GROUPS"):
+    attributes = {"capabilityType": capability}
+    if capability == "ICLOUD":
+        # CloudKit (а не старый iCloud Documents): так его включает Xcode 6 и новее.
+        attributes["settings"] = [{"key": "ICLOUD_VERSION", "options": [{"key": "XCODE_6"}]}]
     return {"data": {"type": "bundleIdCapabilities",
-                     "attributes": {"capabilityType": capability},
+                     "attributes": attributes,
                      "relationships": {"bundleId": {"data": {"type": "bundleIds", "id": bundle_db_id}}}}}
 
 
@@ -127,6 +146,7 @@ def parse_profile(content_b64):
         "uuid": plist.get("UUID"),
         "app_identifier": ent.get("application-identifier", ""),
         "groups": list(ent.get("com.apple.security.application-groups", []) or []),
+        "containers": list(ent.get("com.apple.developer.icloud-container-identifiers", []) or []),
         "expires": plist.get("ExpirationDate"),
     }
 
@@ -141,7 +161,7 @@ def _rel_ids(profile, rel):
 EXPIRING = "истекает меньше чем через 14 дней"
 
 
-def profile_problems(profile, bundle_db_id, identifier, cert_id, group, now=None):
+def profile_problems(profile, bundle_db_id, identifier, cert_id, group, now=None, container=None):
     """Пустой список, если профиль можно использовать. Иначе причины (без секретных данных)."""
     now = now or dt.datetime.now(dt.timezone.utc)
     a = profile["attributes"]
@@ -167,6 +187,8 @@ def profile_problems(profile, bundle_db_id, identifier, cert_id, group, now=None
         problems.append("application-identifier не совпадает")
     if group not in info["groups"]:
         problems.append(f"нет группы {group}")
+    if container and container not in info["containers"]:
+        problems.append(f"нет контейнера {container}")
     expires = info["expires"]
     if expires is not None:
         if expires.tzinfo is None:
@@ -184,7 +206,7 @@ def is_foreign(profile, bundle_db_id):
             or bundle_db_id not in _rel_ids(profile, "bundleId"))
 
 
-def decide_profile(existing, bundle_db_id, identifier, cert_id, group, now=None):
+def decide_profile(existing, bundle_db_id, identifier, cert_id, group, now=None, container=None):
     """Решение по профилям с нужным именем. Возвращает (действие, профиль, [id на удаление]):
     ("reuse", p, [])        — есть годный профиль;
     ("reuse_expiring", p, []) — годный, но скоро истекает: пользуемся, пока он действует, не удаляем;
@@ -192,7 +214,7 @@ def decide_profile(existing, bundle_db_id, identifier, cert_id, group, now=None)
     ("create", None, [id])  — годных нет; удаляем только наши непригодные (тот же bundle ID и тип)."""
     expiring, foreign, broken = None, [], []
     for p in existing:
-        problems = profile_problems(p, bundle_db_id, identifier, cert_id, group, now)
+        problems = profile_problems(p, bundle_db_id, identifier, cert_id, group, now, container)
         if not problems:
             return "reuse", p, []
         if problems == [EXPIRING]:
@@ -272,18 +294,23 @@ class Provisioner:
         return bundle["id"]
 
     def ensure_app_groups(self, t, bundle_db_id):
+        """Включает capability из t["capabilities"] (по умолчанию только App Groups)."""
+        wanted = t.get("capabilities", ["APP_GROUPS"])
         if bundle_db_id is None:
-            print(f"[dry-run] {t['identifier']}: будет включена capability APP_GROUPS")
+            for cap in wanted:
+                print(f"[dry-run] {t['identifier']}: будет включена capability {cap}")
             return
         caps = self.client.call("GET", f"/bundleIds/{bundle_db_id}/bundleIdCapabilities")["data"]
-        if any(c["attributes"].get("capabilityType") == "APP_GROUPS" for c in caps):
-            print(f"{t['identifier']}: App Groups уже включены")
-            return
-        if self.dry_run:
-            print(f"[dry-run] {t['identifier']}: будет включена capability APP_GROUPS")
-            return
-        self.client.call("POST", "/bundleIdCapabilities", json=capability_payload(bundle_db_id))
-        print(f"{t['identifier']}: App Groups включены")
+        have = {c["attributes"].get("capabilityType") for c in caps}
+        for cap in wanted:
+            if cap in have:
+                print(f"{t['identifier']}: {cap} уже включена")
+                continue
+            if self.dry_run:
+                print(f"[dry-run] {t['identifier']}: будет включена capability {cap}")
+                continue
+            self.client.call("POST", "/bundleIdCapabilities", json=capability_payload(bundle_db_id, cap))
+            print(f"{t['identifier']}: {cap} включена")
 
     def find_certificate(self):
         certs, _ = self.client.get_all("/certificates", params={
@@ -323,7 +350,9 @@ class Provisioner:
         existing, _ = self.client.get_all("/profiles", params={
             "filter[name]": t["profile"], "include": "bundleId,certificates"})
         existing = [p for p in existing if p["attributes"].get("name") == t["profile"]]
-        action, profile, to_delete = decide_profile(existing, bundle_db_id, t["identifier"], cert_id, self.group)
+        container = t.get("container")
+        action, profile, to_delete = decide_profile(existing, bundle_db_id, t["identifier"], cert_id, self.group,
+                                                    container=container)
         if action in ("reuse", "reuse_expiring"):
             print(f"профиль «{t['profile']}»: действующий, UUID {profile['attributes'].get('uuid')}")
             if action == "reuse_expiring":
@@ -338,7 +367,8 @@ class Provisioner:
             return None
         for p in existing:
             if p["id"] in to_delete:
-                reasons = ", ".join(profile_problems(p, bundle_db_id, t["identifier"], cert_id, self.group))
+                reasons = ", ".join(profile_problems(p, bundle_db_id, t["identifier"], cert_id, self.group,
+                                                     container=container))
                 if self.dry_run:
                     print(f"[dry-run] профиль id {p['id']}: будет удалён ({reasons})")
                     continue
@@ -364,6 +394,14 @@ class Provisioner:
                   f"developer.apple.com/account/resources/identifiers -> {t['identifier']} -> App Groups -> "
                   f"Configure (или Edit) -> отметь {self.group} -> Continue -> Save. "
                   f"Затем запусти этот workflow ещё раз: профиль пересоздастся уже с группой.")
+            return None
+        if container and container not in info["containers"]:
+            self.failed = True
+            print(f"::warning::Контейнер {container} не привязан к {t['identifier']}, поэтому его нет в профиле. "
+                  f"App Store Connect API не умеет привязывать контейнеры iCloud, нужен один клик: "
+                  f"developer.apple.com/account/resources/identifiers -> {t['identifier']} -> iCloud -> "
+                  f"Edit (или Configure) -> отметь {container} -> Continue -> Save. "
+                  f"Затем запусти этот workflow ещё раз: профиль пересоздастся уже с контейнером.")
             return None
         return content
 
@@ -395,6 +433,8 @@ def main(argv=None):
     parser.add_argument("--out", help="папка, куда записать .mobileprovision (локальный режим)")
     parser.add_argument("--store-secrets", action="store_true",
                         help="только локально: положить профили в секреты PROFILE_WATCH* через свой gh")
+    parser.add_argument("--targets", choices=("watch", "notifications", "all"), default="watch",
+                        help="что готовить: часы (по умолчанию), расширение уведомлений или всё")
     parser.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY") or "BaturinIgor/Habits")
     args = parser.parse_args(argv)
 
@@ -411,7 +451,7 @@ def main(argv=None):
     try:
         cert_id = prov.find_certificate()
         results = {}
-        for t in targets(app_id):
+        for t in targets(app_id, args.targets):
             bundle_db_id = prov.ensure_bundle(t)
             prov.ensure_app_groups(t, bundle_db_id)
             results[t["secret"]] = (t, prov.ensure_profile(t, bundle_db_id, cert_id))
@@ -443,7 +483,7 @@ def main(argv=None):
             store_secret(args.repo, secret, content)
     if names:
         export_names(names, os.environ.get("GITHUB_ENV"), os.environ.get("GITHUB_OUTPUT"))
-    print("Готово. Профили для часов на месте.")
+    print("Готово. Профили на месте.")
 
 
 if __name__ == "__main__":

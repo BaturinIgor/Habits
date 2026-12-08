@@ -32,8 +32,15 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         // Apple Watch: отметки с часов могут прийти, даже когда приложение запущено в фоне.
         if !TestMode.isUITest { WatchSync.shared.start() }
         if FamilySync.isAvailable {
-            // Тихие push от iCloud, когда родные меняют общую группу.
+            // Push от iCloud, когда родные меняют общую группу.
             application.registerForRemoteNotifications()
+            FamilySync.shared.observeExtensionPings()
+        }
+        // Отметки из виджета и Пункта управления выполняются в процессе приложения
+        // (LiveActivityIntent) и сразу уходят родным.
+        IntentHooks.afterMark = {
+            HabitStore.shared.reloadFromDisk()
+            await FamilySync.shared.syncAll(reload: false)
         }
         return true
     }
@@ -49,7 +56,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         return configuration
     }
 
-    /// iCloud сообщил об изменениях в общей группе.
+    /// iCloud сообщил об изменениях в общей группе (старые тихие push, до 1.7.3).
     func application(
         _ application: UIApplication,
         didReceiveRemoteNotification userInfo: [AnyHashable: Any],
@@ -71,6 +78,14 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         willPresent notification: UNNotification,
         withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
     ) {
+        let content = notification.request.content
+        if FamilyCloud.isCloudKitPush(content.userInfo) {
+            // Push от iCloud при открытом приложении: сразу забираем изменения родных.
+            // Баннер нужен только для отметок родных, служебные обновления не показываем.
+            Task { @MainActor in await FamilySync.shared.syncAll() }
+            completionHandler(content.threadIdentifier == FamilyCloud.marksThread ? [.banner, .list, .sound] : [])
+            return
+        }
         // Уведомление пришло при открытом приложении: оно уже увидено, номера следующих сдвигаем.
         Task { @MainActor in
             await NotificationPlanner.markSeen()

@@ -931,3 +931,8 @@ Meet the penguin||Penguenle tanış
 Penguin||Penguen
 Penguin for your pet||Penguen evcil hayvan
 Achievement and %lld sparks||Başarım ve ✨ %lld
+Family habits updated||Aile alışkanlıkları güncellendi
+Checked off in your family group||Aile grubunda işaretlendi
+Checked off by %@||%@ işaretledi
+Family check-offs||Aile işaretlemeleri
+A notification when someone in your family group checks off a shared habit. Their check-off also stops your reminders for it.||Aile grubundan biri ortak bir alışkanlığı işaretlediğinde bildirim. Bu, o alışkanlık için hatırlatıcılarını da durdurur.

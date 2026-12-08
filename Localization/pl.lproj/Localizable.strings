@@ -29,6 +29,7 @@
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "Kopia nawyków i historii zapisuje się sama w Twoim iCloud, gdy wychodzisz z aplikacji. Przy zmianie telefonu nic nie zginie.";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "Odliczanie na ekranie blokady i w Dynamic Island, które odhacza nawyk, gdy czas minie.";
 "A grown pet brings up to +5 a day" = "Dorosły zwierzak przynosi do +5 dziennie";
+"A notification when someone in your family group checks off a shared habit. Their check-off also stops your reminders for it." = "Powiadomienie, gdy ktoś z grupy rodzinnej odhaczy wspólny nawyk. To zatrzymuje też twoje przypomnienia o nim.";
 "A solid month. A little more and it'll be perfect." = "Dobry miesiąc. Jeszcze trochę i będzie idealnie.";
 "A solid week. A little more and it'll be perfect." = "Dobry tydzień. Jeszcze trochę i będzie idealnie.";
 "A solid year. Every month makes a difference." = "Dobry rok. Każdy miesiąc miał znaczenie.";
@@ -153,6 +154,8 @@
 "Check your internet connection and try again, or send it by email." = "Sprawdź połączenie z internetem i spróbuj ponownie albo wyślij e-mailem.";
 "Check-ins" = "Odhaczenia";
 "Checked off" = "Odhaczone";
+"Checked off by %@" = "Odhaczył(a): %@";
+"Checked off in your family group" = "Odhaczone w grupie rodzinnej";
 "Chick" = "Kurczątko";
 "Choose an icon" = "Wybierz ikonę";
 "Choose how many times and how often each reminder repeats." = "Wybierz, ile razy i jak często powtarza się każde przypomnienie.";
@@ -269,8 +272,10 @@
 "Extra freezes this month: %lld/%lld. Avatars and backgrounds for sparks are in your profile." = "Dodatkowe zamrożenia w tym miesiącu: %lld/%lld. Awatary i tła za iskry są w twoim profilu.";
 "Face ID lock" = "Blokada Face ID";
 "Family" = "Rodzina";
+"Family check-offs" = "Odhaczenia rodziny";
 "Family groups" = "Grupy rodzinne";
 "Family groups work in the App Store version of ZenHab." = "Grupy rodzinne działają w wersji ZenHab z App Store.";
+"Family habits updated" = "Nawyki rodziny zaktualizowane";
 "Family members will lose this group. The habits stay with you." = "Rodzina straci tę grupę. Nawyki zostaną u Ciebie.";
 "Faster family groups" = "Szybsze grupy rodzinne";
 "Feed" = "Nakarm";

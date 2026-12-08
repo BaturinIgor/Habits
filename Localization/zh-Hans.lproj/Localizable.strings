@@ -29,6 +29,7 @@
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "离开应用时，习惯和历史记录的副本会自动保存到你的 iCloud，换手机也不会丢失。";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "锁定屏幕和灵动岛上的倒计时，时间到了自动打卡。";
 "A grown pet brings up to +5 a day" = "长大的宠物每天最多带来 +5";
+"A notification when someone in your family group checks off a shared habit. Their check-off also stops your reminders for it." = "家庭群组中有人完成共享习惯时通知你。对方打卡后，你的相关提醒也会停止。";
 "A solid month. A little more and it'll be perfect." = "不错的一个月，再加把劲就完美了。";
 "A solid week. A little more and it'll be perfect." = "不错的一周，再加把劲就完美了。";
 "A solid year. Every month makes a difference." = "不错的一年，每个月都有收获。";
@@ -153,6 +154,8 @@
 "Check your internet connection and try again, or send it by email." = "请检查网络连接后重试，或通过邮件发送。";
 "Check-ins" = "打卡";
 "Checked off" = "已打卡";
+"Checked off by %@" = "%@ 已打卡";
+"Checked off in your family group" = "已在家庭群组中打卡";
 "Chick" = "小鸡";
 "Choose an icon" = "选择图标";
 "Choose how many times and how often each reminder repeats." = "自行设置每个提醒重复的次数和间隔。";
@@ -269,8 +272,10 @@
 "Extra freezes this month: %lld/%lld. Avatars and backgrounds for sparks are in your profile." = "本月额外冻结：%lld/%lld。可用火花购买的头像和背景在个人资料中。";
 "Face ID lock" = "面容 ID 锁";
 "Family" = "家庭";
+"Family check-offs" = "家人打卡";
 "Family groups" = "家庭分组";
 "Family groups work in the App Store version of ZenHab." = "家庭分组仅在 App Store 版 ZenHab 中可用。";
+"Family habits updated" = "家庭习惯已更新";
 "Family members will lose this group. The habits stay with you." = "家人将失去这个分组，习惯会保留在你这里。";
 "Faster family groups" = "家庭群组更快了";
 "Feed" = "喂食";

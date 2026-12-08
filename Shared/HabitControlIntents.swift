@@ -49,7 +49,7 @@ struct HabitControlConfiguration: ControlConfigurationIntent {
 
 /// Нажатие на кнопку: отметить привычку за сегодня или снять отметку.
 @available(iOS 18.0, *)
-struct SetHabitDoneIntent: SetValueIntent {
+struct SetHabitDoneIntent: SetValueIntent, LiveActivityIntent {
     static let title: LocalizedStringResource = "Check off a habit"
     static let isDiscoverable: Bool = false
 
@@ -83,6 +83,8 @@ struct SetHabitDoneIntent: SetValueIntent {
             }
         }
         await NotificationPlanner.reschedule(data: data)
+        // В приложении отметка сразу уходит родным (см. IntentHooks).
+        await IntentHooks.runAfterMark()
         return .result()
     }
 }

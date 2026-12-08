@@ -29,6 +29,7 @@
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "ऐप से बाहर जाने पर आपकी आदतों और इतिहास की कॉपी अपने आप आपके iCloud में सेव हो जाती है, ताकि फ़ोन बदलने पर कुछ न खोए।";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "लॉक स्क्रीन और Dynamic Island पर उलटी गिनती, जो समय पूरा होने पर आदत पर निशान लगा देती है।";
 "A grown pet brings up to +5 a day" = "बड़ा पालतू रोज़ +5 तक लाता है";
+"A notification when someone in your family group checks off a shared habit. Their check-off also stops your reminders for it." = "जब परिवार समूह में कोई साझा आदत पूरी करे, तो सूचना मिलेगी। इससे उस आदत के आपके रिमाइंडर भी रुक जाते हैं।";
 "A solid month. A little more and it'll be perfect." = "अच्छा महीना। थोड़ा और, और यह परफ़ेक्ट होगा।";
 "A solid week. A little more and it'll be perfect." = "अच्छा हफ़्ता। थोड़ा और, और यह परफ़ेक्ट होगा।";
 "A solid year. Every month makes a difference." = "अच्छा साल। हर महीने ने फ़र्क डाला।";
@@ -153,6 +154,8 @@
 "Check your internet connection and try again, or send it by email." = "इंटरनेट कनेक्शन जाँचें और फिर से कोशिश करें, या ईमेल से भेजें।";
 "Check-ins" = "पूरी की गई आदतें";
 "Checked off" = "पूरे किए";
+"Checked off by %@" = "%@ ने पूरा किया";
+"Checked off in your family group" = "परिवार समूह में पूरा किया गया";
 "Chick" = "चूज़ा";
 "Choose an icon" = "आइकन चुनें";
 "Choose how many times and how often each reminder repeats." = "हर रिमाइंडर कितनी बार और कितने अंतराल पर दोहराए, यह चुनें।";
@@ -269,8 +272,10 @@
 "Extra freezes this month: %lld/%lld. Avatars and backgrounds for sparks are in your profile." = "इस महीने अतिरिक्त फ़्रीज़: %lld/%lld। चिंगारियों वाले अवतार और बैकग्राउंड प्रोफ़ाइल में हैं।";
 "Face ID lock" = "Face ID लॉक";
 "Family" = "परिवार";
+"Family check-offs" = "परिवार के पूरे किए काम";
 "Family groups" = "फ़ैमिली समूह";
 "Family groups work in the App Store version of ZenHab." = "फ़ैमिली समूह ZenHab के App Store संस्करण में काम करते हैं।";
+"Family habits updated" = "परिवार की आदतें अपडेट हुईं";
 "Family members will lose this group. The habits stay with you." = "परिवार के लोगों से यह समूह हट जाएगा। आदतें आपके पास रहेंगी।";
 "Faster family groups" = "तेज़ फ़ैमिली ग्रुप";
 "Feed" = "खिलाएँ";

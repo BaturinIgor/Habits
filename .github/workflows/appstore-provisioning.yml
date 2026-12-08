@@ -1,7 +1,8 @@
 name: App Store provisioning
 
-# Проверяет и готовит в Apple всё для подписи Apple Watch: bundle ID <APP_ID>.watchkitapp и
-# <APP_ID>.watchkitapp.widget, capability App Groups и профили App Store с группой.
+# Проверяет и готовит в Apple всё для подписи Apple Watch и расширения уведомлений: bundle ID
+# <APP_ID>.watchkitapp, <APP_ID>.watchkitapp.widget и <APP_ID>.notifications, capability App Groups
+# (и iCloud у расширения уведомлений) и профили App Store с группой и контейнером.
 # Секреты не пишет: сборка (appstore.yml) сама берёт или создаёт профили через
 # `asc_provision_watch.py --install`. Повторный запуск безопасен.
 # Подробности: tools/appstore/README.md.
@@ -45,7 +46,7 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
           if [ "$DRY_RUN" = "true" ]; then
-            python3 tools/appstore/asc_provision_watch.py --dry-run
+            python3 tools/appstore/asc_provision_watch.py --targets all --dry-run
           else
-            python3 tools/appstore/asc_provision_watch.py --create
+            python3 tools/appstore/asc_provision_watch.py --targets all --create
           fi
