@@ -83,6 +83,8 @@ jobs:
           # Часы проверяются через TestFlight (workflow App Store).
           ls "$APP/Watch" || true
           rm -rf "$APP/Watch"
+          # Без iCloud расширение уведомлений не работает, а в SideStore заняло бы лишний App ID.
+          rm -rf "$APP/PlugIns/HabitsNotifications.appex"
           ldid -S"HabitsWidget/HabitsWidget.entitlements" "$APP/PlugIns/HabitsWidget.appex/HabitsWidget"
           ldid -S"Habits/Habits.entitlements" "$APP/Habits"
           rm -rf Payload Habits.ipa

@@ -100,6 +100,8 @@ struct PetSpecies: Identifiable {
     /// nil - бесплатно.
     let price: Int?
     let needsPro: Bool
+    /// Открывается только достижением: ни за искры, ни с Pro (1.7.4).
+    var achievement: String?
 }
 
 enum PetStage: Int, CaseIterable, Comparable {
@@ -202,7 +204,12 @@ enum Pets {
         PetSpecies(id: "dragon", baby: "🐲", adult: "🐉", title: "Dragon", price: nil, needsPro: true),
         PetSpecies(id: "unicorn", baby: "🦄", adult: "🦄", title: "Unicorn", price: nil, needsPro: true),
         PetSpecies(id: "phoenix", baby: "🐣", adult: "🐦‍🔥", title: "Phoenix", price: nil, needsPro: true),
+        PetSpecies(id: "penguin", baby: "🐧", adult: "🐧", title: "Penguin", price: nil, needsPro: false,
+                   achievement: winterAchievement),
     ]
+
+    /// Достижение челленджа «21 день в январе»: за него открывается пингвин.
+    static let winterAchievement = "newYear21"
 
     static func species(_ id: String) -> PetSpecies { all.first { $0.id == id } ?? all[0] }
 
@@ -210,6 +217,8 @@ enum Pets {
     static func defaultName(_ species: PetSpecies) -> String { String(localized: species.title) }
 
     static func isOwned(_ species: PetSpecies, data: AppData) -> Bool {
+        // seenAchievements не теряет открытое, поэтому пингвин остаётся навсегда.
+        if let id = species.achievement { return data.settings.seenAchievements.contains(id) }
         if species.needsPro { return data.isPro }
         return species.price == nil || data.wallet.ownedPets.contains(species.id)
     }

@@ -3,7 +3,8 @@ import Foundation
 import WidgetKit
 
 /// Отметка привычки прямо из виджета.
-struct ToggleHabitIntent: AppIntent {
+/// LiveActivityIntent: выполняется в процессе приложения, чтобы отметка сразу ушла родным (IntentHooks).
+struct ToggleHabitIntent: AppIntent, LiveActivityIntent {
     static let title: LocalizedStringResource = "Mark habit"
     static let isDiscoverable: Bool = false
 
@@ -21,18 +22,21 @@ struct ToggleHabitIntent: AppIntent {
     }
 
     func perform() async throws -> some IntentResult {
-        guard let uuid = UUID(uuidString: habitID),
-              var data = DataFile.loadIfAvailable() else {
-            return .result()
+        guard let uuid = UUID(uuidString: habitID) else { return .result() }
+        let saved: AppData? = DataFile.locked {
+            guard var data = DataFile.loadIfAvailable() else { return nil }
+            data.tap(habitID: uuid, day: day)
+            DataFile.save(data)
+            return data
         }
-        data.tap(habitID: uuid, day: day)
-        DataFile.save(data)
+        guard let data = saved else { return .result() }
         WidgetCenter.shared.reloadAllTimelines()
         await NotificationPlanner.clearDelivered(habitID: uuid, day: day)
         await NotificationPlanner.reschedule(data: data)
         if let date = DayKey.date(day) {
             await NotificationPlanner.notifyChain(after: uuid, day: date, data: data)
         }
+        await IntentHooks.runAfterMark()
         return .result()
     }
 }
@@ -55,5 +59,18 @@ struct FeedPetIntent: AppIntent {
         DataFile.save(data)
         WidgetCenter.shared.reloadAllTimelines()
         return .result()
+    }
+}
+
+/// Что ещё сделать после отметки из виджета или Пункта управления.
+/// Интенты отметки помечены как LiveActivityIntent: такие iOS выполняет в процессе приложения
+/// (запуская его в фоне), а не в расширении виджетов. Приложение ставит сюда отправку
+/// отметки родным через iCloud; в расширении виджетов обработчика нет.
+@MainActor
+enum IntentHooks {
+    static var afterMark: (@MainActor () async -> Void)?
+
+    static func runAfterMark() async {
+        await afterMark?()
     }
 }

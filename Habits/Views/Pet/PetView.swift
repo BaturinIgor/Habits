@@ -63,6 +63,7 @@ struct PetView: View {
     @State private var hearts = 0
     @State private var showingPaywall = false
     @State private var purchase: SparkPurchase?
+    @State private var showingChallenge = false
     /// Шит «Как назовёшь?» после перехода на вид, который ещё не называли.
     @State private var naming = false
     /// Для макетов: сразу прокрутить к выбору вида.
@@ -117,6 +118,7 @@ struct PetView: View {
                 Button("Cancel", role: .cancel) {}
             }
             .sparkPurchaseAlert($purchase)
+            .sheet(isPresented: $showingChallenge) { NewYearChallengeView() }
             .designAlert("petNaming", $naming)
             .sheet(isPresented: $naming) { PetNamingSheet() }
         }
@@ -275,10 +277,12 @@ struct PetView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Species").font(.title3.weight(.bold))
             LazyVGrid(columns: grid, spacing: 12) {
-                ForEach(Pets.all) { species in
+                ForEach(listedSpecies) { species in
                     speciesTile(species, selected: species.id == current) {
                         guard species.id != current else { return }
-                        if species.needsPro && !store.data.isPro {
+                        if species.achievement != nil && !Pets.isOwned(species, data: store.data) {
+                            showingChallenge = true
+                        } else if species.needsPro && !store.data.isPro {
                             showingPaywall = true
                         } else if !Pets.isOwned(species, data: store.data), let price = species.price {
                             purchase = SparkPurchase(title: String(localized: species.title), price: price) {
@@ -293,6 +297,11 @@ struct PetView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .id("species")
+    }
+
+    /// Вид за достижение челленджа вне января видят только те, кто его получил.
+    private var listedSpecies: [PetSpecies] {
+        Pets.all.filter { $0.achievement == nil || Pets.isOwned($0, data: store.data) || NewYearChallenge.isSeason() }
     }
 
     /// Сменить вид; если этот вид ещё не называли, спросить имя.
@@ -328,7 +337,10 @@ struct PetView: View {
                         .padding(.horizontal, 4)
                 }
                 if !owned {
-                    if species.needsPro {
+                    if species.achievement != nil {
+                        Image(systemName: "lock.fill").font(.caption2).foregroundStyle(.secondary)
+                            .accessibilityLabel(Text("New Year challenge"))
+                    } else if species.needsPro {
                         ProBadge().scaleEffect(0.8)
                     } else if let price = species.price {
                         SparkBadge(amount: price, font: .caption2.weight(.bold))

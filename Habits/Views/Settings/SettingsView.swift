@@ -385,6 +385,16 @@ struct NotificationSettingsView: View {
                 Text(repeatsFooter)
             }
 
+            if FamilySync.isAvailable && FamilySync.shared.hasFamilyGroups {
+                Section {
+                    Toggle(isOn: store.settingBinding(\.familyAlerts)) {
+                        Label("Family check-offs", systemImage: "person.2.fill")
+                    }
+                } footer: {
+                    Text("A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it.")
+                }
+            }
+
             Section {
                 Toggle(isOn: store.settingBinding(\.summaryEnabled).animation()) {
                     Label("Evening summary", systemImage: "moon.stars.fill")

@@ -49,6 +49,6 @@ Conditions d'utilisation : https://www.apple.com/legal/internet-services/itunes/
 Confidentialité : https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Offre du Nouvel An : du 20 décembre au 10 janvier, la première année de ZenHab Pro est à −50 %.
-• Nouvel écran Pro : offres et prix en un coup d’œil.
-• Petites améliorations et corrections.
+• Défi du Nouvel An : valide une habitude 21 jours en janvier et obtiens un pingouin. Des récompenses aussi à 7 et 14 jours.
+• Groupes familiaux : les validations arrivent même app fermée, avec des notifications pour les validations et les nouvelles habitudes.
+• Avec Pro, les badges PRO ne s’affichent plus.

@@ -916,3 +916,44 @@ I track my habits with ZenHab. Try it: a month of Pro is free with this link: %@
 After the free month: %@. Cancel anytime.||Po darmowym miesiącu: %@. Możesz anulować w każdej chwili.
 After the free month the subscription renews automatically. Cancel anytime.||Po darmowym miesiącu subskrypcja odnawia się automatycznie. Możesz anulować w każdej chwili.
 The code won't work if your friend already has Pro.||Jeśli znajomy ma już Pro, kod nie zadziała.
+New Year challenge||Wyzwanie noworoczne
+Days: %lld of %lld||Dni: %lld z %lld
+Starts on %@||Start: %@
+Challenge complete!||Wyzwanie ukończone!
+The challenge is over.||Wyzwanie dobiegło końca.
+Check off at least one habit on any 21 days in January.||Odhacz co najmniej jeden nawyk w dowolne 21 dni stycznia.
+You have the whole month, so a missed day is fine.||Masz cały miesiąc, więc opuszczony dzień to nie problem.
+Your reward||Twoja nagroda
+Winter background||Zimowe tło
+Fresh start||Nowy początek
+Check off habits on 21 days in January 2027||Odhaczaj nawyki przez 21 dni w styczniu 2027
+Meet the penguin||Poznaj pingwina
+Penguin||Pingwin
+Penguin for your pet||Pingwin jako pupil
+Achievement and %lld sparks||Osiągnięcie i ✨ %lld
+Family habits updated||Nawyki rodziny zaktualizowane
+Checked off in your family group||Odhaczone w grupie rodzinnej
+Checked off by %@||Odhaczył(a): %@
+Family check-offs||Odhaczenia rodziny
+A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it.||Powiadomienie, gdy ktoś z grupy rodzinnej doda lub odhaczy wspólny nawyk. Odhaczenie zatrzymuje też twoje przypomnienia.
+Added by %@||Dodane przez: %@
+New habit in your family group||Nowy nawyk w grupie rodzinnej
+First snow||Pierwszy śnieg
+Snowball||Śnieżna kula
+Check off habits on 7 days in January 2027||Odhacz nawyki w 7 dni stycznia 2027
+Check off habits on 14 days in January 2027||Odhacz nawyki w 14 dni stycznia 2027
+7 days||7 dni
+14 days||14 dni
+21 days||21 dni
+Snowman avatar||Awatar bałwanka
+Each step also gives %lld sparks.||Każdy etap daje też iskry: %lld.
+Days left to your next reward: %lld. Check off a habit today.||Dni do następnej nagrody: %lld. Odhacz dziś nawyk.
+This January you can still reach the reward for %lld days.||W tym styczniu możesz jeszcze zdobyć nagrodę za %lld dni.
+Challenge reminders||Przypomnienia o wyzwaniu
+No more than three in January.||Najwyżej trzy w styczniu.
+21 days done!||21 dni za mną!
+Check off a habit on 21 days in January and get a penguin. There are rewards at 7 and 14 days too.||Odhaczaj nawyk przez 21 dni stycznia i zdobądź pingwina. Nagrody są też po 7 i 14 dniach.
+Family updates right away||Rodzina wie od razu
+Check-offs reach your family group even when the app is closed. You get a notification about check-offs and new habits.||Odhaczenia trafiają do grupy rodzinnej nawet przy zamkniętej aplikacji. Dostajesz powiadomienia o odhaczeniach i nowych nawykach.
+Your rewards||Twoje nagrody
+Notifications are off, so reminders won't arrive. Turn them on in Settings.||Powiadomienia są wyłączone, przypomnienia nie dotrą. Włącz je w Ustawieniach.

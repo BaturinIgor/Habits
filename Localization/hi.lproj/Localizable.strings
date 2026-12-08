@@ -23,12 +23,17 @@
 "+3 sparks every active day and +1 streak freeze a month" = "हर सक्रिय दिन +3 चिंगारियाँ और हर महीने +1 स्ट्रीक फ़्रीज़";
 "+5 sparks every active day and +2 streak freezes a month" = "हर सक्रिय दिन +5 चिंगारियाँ और हर महीने +2 स्ट्रीक फ़्रीज़";
 "1 spark for each check-in, up to %lld a day" = "हर पूरी आदत पर 1 चिंगारी, दिन में अधिकतम %lld";
+"14 days" = "14 दिन";
+"21 days" = "21 दिन";
+"21 days done!" = "21 दिन पूरे!";
 "30 perfect days in a row" = "लगातार 30 परफ़ेक्ट दिन";
+"7 days" = "7 दिन";
 "7 perfect days in a row" = "लगातार 7 परफ़ेक्ट दिन";
 "A calm evening and a steady routine" = "शांत शाम और नियमित दिनचर्या";
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "ऐप से बाहर जाने पर आपकी आदतों और इतिहास की कॉपी अपने आप आपके iCloud में सेव हो जाती है, ताकि फ़ोन बदलने पर कुछ न खोए।";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "लॉक स्क्रीन और Dynamic Island पर उलटी गिनती, जो समय पूरा होने पर आदत पर निशान लगा देती है।";
 "A grown pet brings up to +5 a day" = "बड़ा पालतू रोज़ +5 तक लाता है";
+"A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it." = "जब परिवार समूह में कोई साझा आदत जोड़े या पूरी करे, तो सूचना मिलेगी। पूरी होने पर उस आदत के आपके रिमाइंडर भी रुक जाते हैं।";
 "A solid month. A little more and it'll be perfect." = "अच्छा महीना। थोड़ा और, और यह परफ़ेक्ट होगा।";
 "A solid week. A little more and it'll be perfect." = "अच्छा हफ़्ता। थोड़ा और, और यह परफ़ेक्ट होगा।";
 "A solid year. Every month makes a difference." = "अच्छा साल। हर महीने ने फ़र्क डाला।";
@@ -36,6 +41,7 @@
 "A week strong" = "एक मज़बूत हफ़्ता";
 "A whole year" = "पूरा एक साल";
 "Abstract ideas and news" = "अमूर्त विचार और ख़बरें";
+"Achievement and %lld sparks" = "उपलब्धि और ✨ %lld";
 "Achievements" = "उपलब्धियाँ";
 "Achievements and rewards" = "उपलब्धियाँ और इनाम";
 "Active" = "सक्रिय";
@@ -52,6 +58,7 @@
 "Added" = "जोड़ा गया";
 "Added %@: %@, at %@." = "“%@” जोड़ा गया: %@, %@ बजे।";
 "Added %@: %@." = "“%@” जोड़ा गया: %@।";
+"Added by %@" = "%@ ने जोड़ी";
 "Adopt" = "अपनाएँ";
 "Adopt a pet" = "एक पालतू अपनाएँ";
 "Advanced" = "उन्नत";
@@ -127,6 +134,8 @@
 "Cancel" = "रद्द करें";
 "Cat" = "बिल्ली";
 "Chain reaction" = "चेन रिएक्शन";
+"Challenge complete!" = "चैलेंज पूरा!";
+"Challenge reminders" = "चैलेंज रिमाइंडर";
 "Changes from your family now show up within seconds while the app is open. Pull down on Today to update right away." = "ऐप खुला होने पर परिवार के बदलाव अब कुछ सेकंड में दिखते हैं। तुरंत अपडेट के लिए “आज” को नीचे खींचें।";
 "Changes sync through iCloud with everyone in the group." = "बदलाव iCloud के ज़रिए समूह के सभी लोगों के साथ सिंक होते हैं।";
 "Check off 10 habits after 10 pm" = "रात 10 बजे के बाद 10 आदतें पूरी करें";
@@ -135,20 +144,28 @@
 "Check off 50 habits before 8 am" = "सुबह 8 बजे से पहले 50 आदतें पूरी करें";
 "Check off a habit" = "आदत पूरी करें";
 "Check off a habit for the first time" = "पहली बार कोई आदत पूरी करें";
+"Check off a habit on 21 days in January and get a penguin. There are rewards at 7 and 14 days too." = "जनवरी में 21 दिन आदत पूरी करें और पेंगुइन पाएँ। 7 और 14 दिन पर भी इनाम हैं।";
 "Check off a habit right from Control Center or the Action button." = "कंट्रोल सेंटर या ऐक्शन बटन से सीधे आदत पूरी करें।";
+"Check off at least one habit on any 21 days in January." = "जनवरी के किन्हीं भी 21 दिनों में कम से कम एक आदत पूरी करें।";
 "Check off by" = "इसके आधार पर पूरा करें";
 "Check off habits 100 times" = "100 बार आदतें पूरी करें";
 "Check off habits 1000 times" = "1000 बार आदतें पूरी करें";
 "Check off habits 50 times" = "आदतें 50 बार पूरी करें";
 "Check off habits 500 times" = "आदतें 500 बार पूरी करें";
 "Check off habits by Apple Health" = "Apple Health से आदतें पूरी करें";
+"Check off habits on 14 days in January 2027" = "जनवरी 2027 में 14 दिन आदतें पूरी करें";
+"Check off habits on 21 days in January 2027" = "जनवरी 2027 में 21 दिन आदतें पूरी करें";
 "Check off habits on 30 different days" = "30 अलग-अलग दिनों में आदतें पूरी करें";
 "Check off habits on 365 different days" = "365 अलग-अलग दिनों में आदतें पूरी करें";
+"Check off habits on 7 days in January 2027" = "जनवरी 2027 में 7 दिन आदतें पूरी करें";
 "Check off habits to earn more." = "और कमाने के लिए आदतें पूरी करें।";
 "Check off without the timer" = "टाइमर के बिना पूरा करें";
 "Check your internet connection and try again, or send it by email." = "इंटरनेट कनेक्शन जाँचें और फिर से कोशिश करें, या ईमेल से भेजें।";
 "Check-ins" = "पूरी की गई आदतें";
+"Check-offs reach your family group even when the app is closed. You get a notification about check-offs and new habits." = "ऐप बंद होने पर भी पूरी की गई आदतें परिवार समूह तक पहुँचती हैं। पूरी हुई और नई आदतों की सूचना मिलती है।";
 "Checked off" = "पूरे किए";
+"Checked off by %@" = "%@ ने पूरा किया";
+"Checked off in your family group" = "परिवार समूह में पूरा किया गया";
 "Chick" = "चूज़ा";
 "Choose an icon" = "आइकन चुनें";
 "Choose how many times and how often each reminder repeats." = "हर रिमाइंडर कितनी बार और कितने अंतराल पर दोहराए, यह चुनें।";
@@ -204,7 +221,9 @@
 "Date" = "तारीख़";
 "Day" = "दिन";
 "Day summary" = "दिन का सारांश";
+"Days left to your next reward: %lld. Check off a habit today." = "अगले इनाम तक %lld दिन। आज एक आदत पूरी करें।";
 "Days: %@" = "दिन: %@";
+"Days: %lld of %lld" = "दिन: %lld/%lld";
 "Delete" = "हटाएँ";
 "Delete entry" = "प्रविष्टि हटाएँ";
 "Delete habit" = "आदत हटाएँ";
@@ -225,6 +244,7 @@
 "Duration" = "अवधि";
 "During a pause the habit is hidden and sends no reminders, and your streak is kept." = "विराम के दौरान आदत छिपी रहती है, रिमाइंडर नहीं आते और आपकी लगातार गिनती बनी रहती है।";
 "Each pet keeps its own name. Growth and mood stay shared." = "हर पालतू का अपना नाम होता है। बढ़त और मूड साझा रहते हैं।";
+"Each step also gives %lld sparks." = "हर पड़ाव पर %lld स्पार्क भी मिलते हैं।";
 "Early bird" = "जल्दी उठने वाला";
 "Earn achievements to unlock avatars and backgrounds, and level up with every check-in." = "उपलब्धियाँ पाएँ, अवतार और पृष्ठभूमि खोलें, और हर बार पूरा करने पर लेवल बढ़ाएँ।";
 "Earn sparks for check-ins, spend them in the shop and raise a pet that grows with your habits." = "आदतें पूरी करके चिंगारियाँ कमाएँ, दुकान में खर्च करें और अपनी आदतों के साथ बढ़ने वाला पालतू पालें।";
@@ -264,9 +284,12 @@
 "Extra freezes this month: %lld/%lld. Avatars and backgrounds for sparks are in your profile." = "इस महीने अतिरिक्त फ़्रीज़: %lld/%lld। चिंगारियों वाले अवतार और बैकग्राउंड प्रोफ़ाइल में हैं।";
 "Face ID lock" = "Face ID लॉक";
 "Family" = "परिवार";
+"Family check-offs" = "परिवार के पूरे किए काम";
 "Family groups" = "फ़ैमिली समूह";
 "Family groups work in the App Store version of ZenHab." = "फ़ैमिली समूह ZenHab के App Store संस्करण में काम करते हैं।";
+"Family habits updated" = "परिवार की आदतें अपडेट हुईं";
 "Family members will lose this group. The habits stay with you." = "परिवार के लोगों से यह समूह हट जाएगा। आदतें आपके पास रहेंगी।";
+"Family updates right away" = "परिवार के अपडेट तुरंत";
 "Faster family groups" = "तेज़ फ़ैमिली ग्रुप";
 "Feed" = "खिलाएँ";
 "Feed pet" = "पालतू को खिलाएँ";
@@ -277,6 +300,7 @@
 "Finance" = "पैसा";
 "Finish and check off" = "खत्म करें और पूरा करें";
 "First check-in done!" = "पहला निशान लग गया!";
+"First snow" = "पहली बर्फ़";
 "First step" = "पहला कदम";
 "First time" = "पहली बार";
 "First year of Pro %@ off" = "Pro का पहला साल %@ छूट पर";
@@ -295,6 +319,7 @@
 "Free version" = "मुफ़्त संस्करण";
 "Freeze" = "फ़्रीज़";
 "Freezes this month" = "इस महीने फ़्रीज़";
+"Fresh start" = "नई शुरुआत";
 "Full for today" = "आज के लिए पेट भर गया";
 "Full mood journal" = "पूरी मूड डायरी";
 "Get Pro on your iPhone to use the timer on Apple Watch." = "Apple Watch पर टाइमर इस्तेमाल करने के लिए अपने iPhone पर Pro लें।";
@@ -429,6 +454,7 @@
 "Mark habit" = "आदत पूरी करें";
 "Marks a habit as done for today." = "आदत को आज के लिए पूरा मार्क करता है।";
 "Meditate" = "ध्यान";
+"Meet the penguin" = "पेंगुइन से मिलें";
 "Message a friend" = "दोस्त को संदेश भेजें";
 "Midnight" = "आधी रात";
 "Mindful minutes" = "माइंडफ़ुल मिनट";
@@ -469,11 +495,13 @@
 "N times a week" = "हफ़्ते में N बार";
 "Name" = "नाम";
 "Never" = "कभी नहीं";
+"New Year challenge" = "नए साल का चैलेंज";
 "New Year offer" = "नए साल का ऑफ़र";
 "New achievement!" = "नई उपलब्धि!";
 "New app icons" = "नए ऐप आइकन";
 "New group" = "नया समूह";
 "New habit" = "नई आदत";
+"New habit in your family group" = "परिवार समूह में नई आदत";
 "New icons are part of Pro." = "नए आइकन Pro का हिस्सा हैं।";
 "New schedules" = "नई समय-सारणी";
 "New word" = "नया शब्द";
@@ -498,6 +526,7 @@
 "No habits yet" = "अभी कोई आदत नहीं";
 "No impulse purchases" = "बिना सोचे ख़रीदारी नहीं";
 "No mail account" = "मेल खाता नहीं है";
+"No more than three in January." = "जनवरी में तीन से ज़्यादा नहीं।";
 "No phone before bed" = "सोने से पहले फ़ोन नहीं";
 "No purchases found for this Apple Account." = "इस Apple खाते के लिए कोई खरीद नहीं मिली।";
 "No smoking" = "धूम्रपान नहीं";
@@ -515,6 +544,7 @@
 "Nothing yet. Add a note by swiping a habit left on the Today screen or by pressing and holding a day in the calendar." = "अभी कुछ नहीं। आज स्क्रीन पर आदत को बाएँ स्वाइप करके या कैलेंडर में किसी दिन को दबाकर रखकर नोट जोड़ें।";
 "Notification" = "सूचना";
 "Notifications" = "सूचनाएँ";
+"Notifications are off, so reminders won't arrive. Turn them on in Settings." = "सूचनाएँ बंद हैं, रिमाइंडर नहीं आएँगे। सेटिंग्स में चालू करें।";
 "Notifications are turned off in iOS Settings, so reminders won't arrive." = "iOS सेटिंग्स में सूचनाएँ बंद हैं, इसलिए रिमाइंडर नहीं आएँगे।";
 "Now" = "अभी";
 "Number on the app icon" = "ऐप आइकन पर संख्या";
@@ -557,6 +587,8 @@
 "Paste the message into any mail app and send it to %@." = "संदेश किसी भी मेल ऐप में चिपकाएँ और %@ पर भेजें।";
 "Pause" = "विराम";
 "Paused until %@" = "%@ तक विराम";
+"Penguin" = "पेंगुइन";
+"Penguin for your pet" = "पालतू पेंगुइन";
 "Per week" = "प्रति हफ़्ता";
 "Perfect day" = "परफ़ेक्ट दिन";
 "Perfect days" = "परफ़ेक्ट दिन";
@@ -678,6 +710,8 @@
 "Small steps every day" = "हर दिन छोटे कदम";
 "Smart reminder time" = "स्मार्ट रिमाइंडर समय";
 "Smart time" = "स्मार्ट समय";
+"Snowball" = "बर्फ़ का गोला";
+"Snowman avatar" = "स्नोमैन अवतार";
 "Some days" = "कुछ दिन";
 "Sort the Today screen by groups in Settings, and hold the Today widget to show one group." = "सेटिंग्स में \"आज\" स्क्रीन को समूहों के अनुसार सजाएँ, और एक समूह दिखाने के लिए \"आज\" विजेट को दबाकर रखें।";
 "Sparks" = "चिंगारियाँ";
@@ -696,6 +730,7 @@
 "Start timer" = "टाइमर शुरू करें";
 "Start with one check-in today. Small steps count." = "आज एक निशान से शुरू करें। छोटे कदम भी मायने रखते हैं।";
 "Starts a countdown with a Live Activity. When time's up, the habit is checked off." = "लाइव ऐक्टिविटी के साथ उलटी गिनती शुरू करता है। समय पूरा होने पर आदत पूरी हो जाती है।";
+"Starts on %@" = "शुरुआत: %@";
 "Statistics" = "आँकड़े";
 "Statistics will appear once you start checking off habits." = "आदतें पूरी करना शुरू करते ही आँकड़े दिखेंगे।";
 "Status" = "स्थिति";
@@ -742,6 +777,7 @@
 "That's how a streak starts. Want a gentle reminder so you don't forget tomorrow?" = "ऐसे ही लगातार सिलसिला शुरू होता है। कल न भूलें, इसके लिए रिमाइंडर चाहिए?";
 "The Pro screen now lists everything it includes, and opens on the feature you tapped." = "Pro स्क्रीन अब इसमें शामिल सब कुछ दिखाती है और उसी फ़ीचर पर खुलती है जिसे आपने टैप किया।";
 "The backup in iCloud: %@, %@, habits: %lld. It updates by itself when you leave the app. Photos for the avatar and background aren't included." = "iCloud में बैकअप: %@, %@, आदतें: %lld। ऐप से बाहर जाने पर यह अपने आप अपडेट होता है। अवतार और बैकग्राउंड की फ़ोटो इसमें नहीं हैं।";
+"The challenge is over." = "चैलेंज समाप्त हो गया है।";
 "The code won't work if your friend already has Pro." = "अगर दोस्त के पास पहले से Pro है, तो कोड काम नहीं करेगा।";
 "The free version has reached its habit limit. Open ZenHab to get Pro." = "मुफ़्त संस्करण में आदतों की सीमा पूरी हो गई। Pro के लिए ZenHab खोलें।";
 "The free version has up to 5 active habits." = "मुफ़्त संस्करण में 5 सक्रिय आदतें तक।";
@@ -761,6 +797,7 @@
 "The widget will update after unlocking." = "अनलॉक करने के बाद विजेट अपडेट होगा।";
 "There are no purchases yet: this switch turns Pro features on for testing." = "अभी खरीदारी नहीं है: यह स्विच टेस्ट के लिए Pro सुविधाएँ चालू करता है।";
 "There's a backup in your iCloud from %@. Habits in it: %lld." = "आपके iCloud में %@ का बैकअप है। इसमें आदतें: %lld।";
+"This January you can still reach the reward for %lld days." = "इस जनवरी में आप अभी भी %lld दिन का इनाम पा सकते हैं।";
 "This group and its habits will be removed from this iPhone." = "यह समूह और इसकी आदतें इस iPhone से हटा दी जाएँगी।";
 "This is a pattern in your entries, not proof that the habit is the cause." = "यह आपकी एंट्री में दिखा एक पैटर्न है, इस बात का सबूत नहीं कि वजह यही आदत है।";
 "Tidy up for 10 minutes" = "10 मिनट सफ़ाई";
@@ -850,6 +887,7 @@
 "When you come back to the app, it asks for %@ first." = "ऐप पर लौटने पर पहले %@ माँगा जाएगा।";
 "Which habit?" = "कौन-सी आदत?";
 "Widget" = "विजेट";
+"Winter background" = "सर्दियों का बैकग्राउंड";
 "With Pro, ZenHab asks for Face ID or your passcode when you open it, so your habits and journal stay private. Turn it on in Settings." = "Pro के साथ ZenHab खोलते समय Face ID या पासकोड माँगता है, ताकि आपकी आदतें और डायरी निजी रहें। सेटिंग्स में चालू करें।";
 "With Pro, export all check-ins with notes and mood as a table for Numbers, Excel or Google Sheets." = "Pro के साथ सभी निशान नोट्स और मूड सहित तालिका के रूप में Numbers, Excel या Google Sheets के लिए निर्यात करें।";
 "With Pro, give a habit a duration. The countdown runs on the Lock Screen and in the Dynamic Island and checks the habit off when time is up." = "Pro के साथ आदत की अवधि तय करें। उलटी गिनती लॉक स्क्रीन और Dynamic Island पर चलती है और समय पूरा होने पर आदत पूरी हो जाती है।";
@@ -872,6 +910,7 @@
 "Yesterday" = "बीता कल";
 "Yoga" = "योग";
 "You can allow or deny access to each type of data in Settings → Privacy & Security → Health → ZenHab." = "हर तरह के डेटा की अनुमति सेटिंग्ज़ → गोपनीयता और सुरक्षा → स्वास्थ्य → ZenHab में दी या हटाई जा सकती है।";
+"You have the whole month, so a missed day is fine." = "आपके पास पूरा महीना है, इसलिए एक दिन छूट जाए तो कोई बात नहीं।";
 "You usually check it off around %@" = "आप आमतौर पर इसे %@ के आसपास पूरा करते हैं";
 "You usually check it off around %@. The reminder will move to %@." = "आप आमतौर पर इसे %@ के आसपास पूरा करते हैं। रिमाइंडर %@ पर चला जाएगा।";
 "You're doing great!" = "आप बहुत अच्छा कर रहे हैं!";
@@ -892,6 +931,8 @@
 "Your pet's mood and feeding right from the Home Screen." = "होम स्क्रीन से ही पालतू का मूड देखें और उसे खिलाएँ।";
 "Your photo" = "आपकी फ़ोटो";
 "Your plan is ready" = "आपकी योजना तैयार है";
+"Your reward" = "आपका इनाम";
+"Your rewards" = "आपके इनाम";
 "Your week in review" = "आपके हफ़्ते का सार";
 "Your whole mood history, a monthly chart and which habits lift your mood." = "पूरा मूड इतिहास, मासिक चार्ट और मूड बेहतर करने वाली आदतें।";
 "Your year in review" = "आपके साल का सार";

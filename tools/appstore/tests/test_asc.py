@@ -27,11 +27,14 @@ GROUP = "group." + APP
 NOW = dt.datetime(2026, 11, 20, tzinfo=dt.timezone.utc)
 
 
-def profile_content(identifier, groups=(GROUP,), expires=NOW + dt.timedelta(days=300), uuid="U-1"):
+def profile_content(identifier, groups=(GROUP,), expires=NOW + dt.timedelta(days=300), uuid="U-1", containers=()):
+    ent = {"application-identifier": "TEAMID." + identifier,
+           "com.apple.security.application-groups": list(groups)}
+    if containers:
+        ent["com.apple.developer.icloud-container-identifiers"] = list(containers)
     plist = plistlib.dumps({
         "Name": "x", "UUID": uuid, "ExpirationDate": expires.replace(tzinfo=None),
-        "Entitlements": {"application-identifier": "TEAMID." + identifier,
-                         "com.apple.security.application-groups": list(groups)}})
+        "Entitlements": ent})
     return base64.b64encode(b"\x30\x82CMS-junk" + plist + b"\x00signature").decode()
 
 
@@ -87,6 +90,25 @@ class ProvisionPureTests(unittest.TestCase):
         t = prov.targets(APP)
         self.assertEqual([x["identifier"] for x in t], [APP + ".watchkitapp", APP + ".watchkitapp.widget"])
         self.assertEqual([x["secret"] for x in t], ["PROFILE_WATCH", "PROFILE_WATCH_WIDGET"])
+
+    def test_notification_targets(self):
+        t = prov.targets(APP, "notifications")
+        self.assertEqual([x["identifier"] for x in t], [APP + ".notifications"])
+        self.assertEqual(t[0]["capabilities"], ["APP_GROUPS", "ICLOUD"])
+        self.assertEqual(t[0]["container"], "iCloud." + APP)
+        self.assertEqual(len(prov.targets(APP, "all")), 3)
+        icloud = prov.capability_payload("B1", "ICLOUD")["data"]["attributes"]
+        self.assertEqual(icloud["settings"][0]["options"][0]["key"], "XCODE_6")
+
+    def test_container_is_required_when_asked(self):
+        ident = APP + ".notifications"
+        container = "iCloud." + APP
+        without = profile("P1", ident)
+        self.assertIn(f"нет контейнера {container}",
+                      prov.profile_problems(without, "B1", ident, "C1", GROUP, NOW, container))
+        good = profile("P2", ident, containers=(container,))
+        self.assertEqual(prov.decide_profile([without, good], "B1", ident, "C1", GROUP, NOW, container),
+                         ("reuse", good, []))
 
     def test_payloads(self):
         self.assertEqual(prov.bundle_id_payload("a.b", "N")["data"]["attributes"],
@@ -258,6 +280,30 @@ class ProvisionFlowTests(unittest.TestCase):
         self.assertIn("::warning::", out)
         self.assertIn("App Groups", out)
         self.assertNotIn(profile("P2", self.ident)["attributes"]["profileContent"][:40], out)
+
+    def test_icloud_capability_is_enabled_for_notifications(self):
+        t = prov.targets(APP, "notifications")[0]
+        c = FakeClient({
+            ("GET", "/bundleIds/B1/bundleIdCapabilities"): {"data": [{"attributes": {"capabilityType": "APP_GROUPS"}}]},
+            ("POST", "/bundleIdCapabilities"): {"data": {"id": "cap"}},
+        })
+        p = prov.Provisioner(c, APP)
+        self.run_quiet(p.ensure_app_groups, t, "B1")
+        posted = [j for m, path, j, _ in c.calls if (m, path) == ("POST", "/bundleIdCapabilities")]
+        self.assertEqual([b["data"]["attributes"]["capabilityType"] for b in posted], ["ICLOUD"])
+
+    def test_profile_without_container_warns(self):
+        t = prov.targets(APP, "notifications")[0]
+        ident = t["identifier"]
+        c = FakeClient({
+            ("GET", "/profiles"): {"data": []},
+            ("POST", "/profiles"): {"data": profile("P2", ident)},
+        })
+        p = prov.Provisioner(c, APP)
+        content, out = self.run_quiet(p.ensure_profile, t, "B1", "C1")
+        self.assertIsNone(content)
+        self.assertTrue(p.failed)
+        self.assertIn("iCloud", out)
 
     def test_dry_run_writes_nothing(self):
         c = FakeClient({

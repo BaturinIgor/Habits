@@ -1,6 +1,7 @@
 import CloudKit
 import Foundation
 import UIKit
+import UserNotifications
 
 /// Общие семейные группы через iCloud (CloudKit sharing).
 ///
@@ -26,42 +27,25 @@ final class FamilySync {
     /// Последняя ошибка для экрана группы.
     private(set) var lastError: String?
 
-    private lazy var container: CKContainer = {
-        let id = Bundle.main.object(forInfoDictionaryKey: "CloudKitContainer") as? String ?? ""
-        return CKContainer(identifier: id)
-    }()
+    private lazy var container: CKContainer = FamilyCloud.container()
 
     private var isSyncing = false
     private var needsAnotherPass = false
     private var pending: Task<Void, Never>?
-    private var states: [String: ZoneState]
-
-    private init() {
-        states = Self.loadStates()
+    /// Состояние зон лежит в общих настройках App Group: его двигает и расширение уведомлений,
+    /// поэтому каждый раз читаем с диска, а не держим копию в памяти.
+    private var states: [String: ZoneState] {
+        get { FamilyCloud.loadStates() }
+        set { FamilyCloud.saveStates(newValue) }
     }
 
-    // MARK: Типы записей
+    private typealias ZoneState = FamilyCloud.ZoneState
+    private typealias RecordType = FamilyCloud.RecordType
+    private typealias GroupPayload = FamilyCloud.GroupPayload
+    private typealias LocalRecord = FamilyCloud.LocalRecord
+    private static var encoder: JSONEncoder { FamilyCloud.encoder }
 
-    private enum RecordType {
-        static let group = "FamilyGroup"
-        static let habit = "FamilyHabit"
-        static let checkIn = "FamilyCheckIn"
-    }
-
-    private struct GroupPayload: Codable {
-        var name: String
-    }
-
-    private struct LocalRecord {
-        let type: String
-        let json: Data
-    }
-
-    private static let encoder: JSONEncoder = {
-        let encoder = JSONEncoder()
-        encoder.outputFormatting = [.sortedKeys]
-        return encoder
-    }()
+    private init() {}
 
     // MARK: Запуск синхронизации
 
@@ -69,10 +53,27 @@ final class FamilySync {
     func scheduleSync() {
         guard Self.isAvailable, hasFamilyGroups else { return }
         pending?.cancel()
+        // Отметка могла прийти, пока приложение в фоне (часы, кнопка в уведомлении, Siri):
+        // просим у iOS время, чтобы она успела уйти родным до засыпания приложения.
+        let app = UIApplication.shared
+        var taskID = UIBackgroundTaskIdentifier.invalid
+        taskID = app.beginBackgroundTask(withName: "FamilySyncSoon") {
+            if taskID != .invalid {
+                app.endBackgroundTask(taskID)
+                taskID = .invalid
+            }
+        }
         pending = Task {
+            defer {
+                if taskID != .invalid {
+                    app.endBackgroundTask(taskID)
+                    taskID = .invalid
+                }
+            }
             try? await Task.sleep(for: .seconds(2))
             guard !Task.isCancelled else { return }
-            await syncAll()
+            // Отдельная задача: следующая отметка отменяет только ожидание, не саму отправку.
+            await Task { await self.syncAll() }.value
         }
     }
 
@@ -89,7 +90,8 @@ final class FamilySync {
         if isSyncing {
             needsAnotherPass = true
             while isSyncing {
-                try? await Task.sleep(for: .milliseconds(200))
+                // В отменённой задаче sleep возвращается сразу: без выхода цикл занял бы главный поток.
+                do { try await Task.sleep(for: .milliseconds(200)) } catch { return }
             }
             return
         }
@@ -124,10 +126,16 @@ final class FamilySync {
     func startLiveUpdates() {
         guard Self.isAvailable else { return }
         liveTask?.cancel()
+        FamilyCloud.markAppLive()
         liveTask = Task {
             while !Task.isCancelled {
-                try? await Task.sleep(for: Self.liveInterval)
-                guard !Task.isCancelled else { break }
+                // Отметка «приложение на экране» для расширения уведомлений: живёт 25 секунд,
+                // поэтому обновляем её чаще, чем опрашиваем iCloud.
+                for _ in 0..<3 {
+                    try? await Task.sleep(for: Self.liveInterval / 3)
+                    guard !Task.isCancelled else { return }
+                    FamilyCloud.markAppLive()
+                }
                 await syncAll(reload: false)
             }
         }
@@ -136,6 +144,7 @@ final class FamilySync {
     func stopLiveUpdates() {
         liveTask?.cancel()
         liveTask = nil
+        FamilyCloud.clearAppLive()
     }
 
     /// Приложение уходит в фон: сразу отправляем то, что ещё ждёт отправки.
@@ -172,21 +181,29 @@ final class FamilySync {
         guard let group = store.data.group(groupID), let family = group.family else { return false }
         let zoneID = CKRecordZone.ID(zoneName: family.zoneName, ownerName: family.ownerName)
         let database = family.isOwner ? container.privateCloudDatabase : container.sharedCloudDatabase
-        let key = Self.stateKey(zoneID)
+        let key = FamilyCloud.stateKey(zoneID)
+        store.reloadIfChangedOnDisk()
         var state = states[key] ?? ZoneState()
+        let startToken = state.token
 
         do {
             // 1. Что изменилось в iCloud.
-            var fetched: Fetched
+            var fetched: FamilyCloud.Fetched
             do {
-                fetched = try await fetchChanges(database: database, zoneID: zoneID, token: state.token.flatMap(Self.unarchiveToken))
+                fetched = try await FamilyCloud.fetchChanges(database: database, zoneID: zoneID, token: state.token.flatMap(FamilyCloud.unarchiveToken))
             } catch let error as CKError where error.code == .changeTokenExpired {
                 state.synced = [:]
-                fetched = try await fetchChanges(database: database, zoneID: zoneID, token: nil)
+                fetched = try await FamilyCloud.fetchChanges(database: database, zoneID: zoneID, token: nil)
             }
-            let changed = fetched.changed
-            let deleted = fetched.deleted
             let token = fetched.token
+
+            // Пока шёл запрос, расширение уведомлений могло записать файл и состояние.
+            // Старой копией из памяти пользоваться нельзя: недостающие в ней записи ушли бы в iCloud как удаления.
+            store.reloadIfChangedOnDisk()
+            if states[key]?.token != startToken {
+                needsAnotherPass = true
+                return false
+            }
 
             // 2. Применяем чужие изменения. Если запись поменяли или удалили и здесь, побеждает телефон.
             // Локальные правки считаем только сейчас, после загрузки: пока шёл запрос,
@@ -195,27 +212,25 @@ final class FamilySync {
             var fromCloud = Set<String>()
             // Без изменений не трогаем данные: иначе каждый опрос сохранял бы файл,
             // обновлял виджеты и перепланировал уведомления.
-            if !changed.isEmpty || !deleted.isEmpty {
+            if !fetched.changed.isEmpty || !fetched.deleted.isEmpty {
+                var doneKeys: [String] = []
                 store.applyFamilyChanges { data in
-                    let current = Self.localRecords(groupID: groupID, data: data)
-                    let editedHere = Set(current.filter { lastSynced[$0.key] != $0.value.json }.keys)
-                    let deletedHere = Set(lastSynced.keys).subtracting(current.keys)
-                    for record in changed {
-                        let name = record.recordID.recordName
-                        guard let json = record["json"] as? Data,
-                              !editedHere.contains(name), !deletedHere.contains(name) else { continue }
-                        Self.apply(name: name, type: record.recordType, json: json, groupID: groupID, to: &data)
-                        fromCloud.insert(name)
-                    }
-                    for name in deleted where !editedHere.contains(name) {
-                        Self.remove(name: name, groupID: groupID, from: &data)
-                        fromCloud.insert(name)
+                    let before = data.checkIns
+                    fromCloud = FamilyCloud.applyChanges(fetched, groupID: groupID, lastSynced: lastSynced, to: &data)
+                    doneKeys = fromCloud.compactMap(FamilyCloud.checkInKey(fromName:))
+                        .filter { data.checkIns[$0]?.status == .done && before[$0]?.status != .done }
+                }
+                // Родные отметили привычку: убираем уже показанные напоминания о ней.
+                for key in doneKeys {
+                    let parts = key.split(separator: "|", maxSplits: 1).map(String.init)
+                    if parts.count == 2, let id = UUID(uuidString: parts[0]) {
+                        Task { await NotificationPlanner.clearDelivered(habitID: id, day: parts[1]) }
                     }
                 }
             }
 
             // 3. Отправляем свои изменения (всё, что отличается от прошлой синхронизации и пришло не из iCloud).
-            let after = Self.localRecords(groupID: groupID, data: store.data)
+            let after = FamilyCloud.localRecords(groupID: groupID, data: store.data)
             let toSave = Set(after.filter { lastSynced[$0.key] != $0.value.json }.keys).subtracting(fromCloud)
             let locallyDeleted = Set(lastSynced.keys).subtracting(after.keys).subtracting(fromCloud)
             let rootName = groupID.uuidString
@@ -241,44 +256,19 @@ final class FamilySync {
                 if let old = lastSynced[name] { synced[name] = old } else { synced[name] = nil }
             }
             state.synced = synced
-            state.token = token.flatMap(Self.archiveToken)
+            state.token = token.flatMap(FamilyCloud.archiveToken)
             states[key] = state
-            saveStates()
             lastError = nil
             return !fromCloud.isEmpty || !toSave.isEmpty || !toDelete.isEmpty
         } catch let error as CKError where error.code == .zoneNotFound || error.code == .userDeletedZone {
             // Владелец перестал делиться или удалил группу. Привычки остаются у человека как обычные.
             store.setFamily(nil, for: groupID)
             states[key] = nil
-            saveStates()
             return true
         } catch {
             lastError = Self.describe(error)
             return false
         }
-    }
-
-    private struct Fetched {
-        var changed: [CKRecord] = []
-        var deleted: [String] = []
-        var token: CKServerChangeToken?
-    }
-
-    private func fetchChanges(database: CKDatabase, zoneID: CKRecordZone.ID, token: CKServerChangeToken?) async throws -> Fetched {
-        var fetched = Fetched(token: token)
-        var moreComing = true
-        while moreComing {
-            let result = try await database.recordZoneChanges(inZoneWith: zoneID, since: fetched.token)
-            for (_, modification) in result.modificationResultsByID {
-                if case .success(let value) = modification {
-                    fetched.changed.append(value.record)
-                }
-            }
-            fetched.deleted += result.deletions.map(\.recordID.recordName)
-            fetched.token = result.changeToken
-            moreComing = result.moreComing
-        }
-        return fetched
     }
 
     /// Сохраняет и удаляет записи. Возвращает имена, которые не удалось сохранить или удалить.
@@ -358,9 +348,8 @@ final class FamilySync {
         }
 
         // Корень уже в iCloud, остальное отправит обычная синхронизация.
-        let key = Self.stateKey(zone.zoneID)
+        let key = FamilyCloud.stateKey(zone.zoneID)
         states[key] = ZoneState(token: nil, synced: [rootName: payload])
-        saveStates()
         store.setFamily(FamilyShare(zoneName: zone.zoneID.zoneName, ownerName: zone.zoneID.ownerName, isOwner: true, url: url), for: groupID)
         await syncAll()
         return url
@@ -377,8 +366,7 @@ final class FamilySync {
             _ = try await container.accept(metadata)
             let title = metadata.share[CKShare.SystemFieldKey.title] as? String ?? String(localized: "Family")
             let zoneID = rootID.zoneID
-            states[Self.stateKey(zoneID)] = ZoneState()
-            saveStates()
+            states[FamilyCloud.stateKey(zoneID)] = ZoneState()
             store.addFamilyGroup(
                 id: groupID,
                 name: title,
@@ -401,8 +389,7 @@ final class FamilySync {
         } catch let error as CKError where error.code == .zoneNotFound || error.code == .userDeletedZone {
             // Уже удалена.
         }
-        states[Self.stateKey(zoneID)] = nil
-        saveStates()
+        states[FamilyCloud.stateKey(zoneID)] = nil
         if family.isOwner {
             store.setFamily(nil, for: groupID)
         } else {
@@ -415,14 +402,24 @@ final class FamilySync {
     /// Подписки на push сохраняем при каждом запуске (один раз за запуск), а не один раз навсегда:
     /// если подписка на сервере пропала, push перестают приходить, и группа обновлялась
     /// только при открытии приложения.
+    ///
+    /// С 1.7.3 push видимые, а не тихие: тихие iOS задерживает на минуты и часы и вовсе не
+    /// доставляет, если приложение смахнули. На видимый push iOS сразу запускает расширение
+    /// уведомлений (HabitsNotifications): оно забирает изменения, снимает повторы напоминаний,
+    /// обновляет виджет и пишет «Дима отметил…». Подписка с тем же ID заменяет старую, тихую.
     private var subscriptionsSaved = false
 
     private func registerSubscriptionsIfNeeded() async {
         guard !subscriptionsSaved else { return }
         let info = CKSubscription.NotificationInfo()
+        info.alertLocalizationKey = FamilyCloud.fallbackAlertKey
+        info.shouldSendMutableContent = true
+        // content-available нужен тем, кто не разрешил уведомления: расширение у них не запускается.
+        // Где разрешил, приложение в фоне такой push пропускает (AppDelegate), чтобы не мешать расширению.
         info.shouldSendContentAvailable = true
         var ok = true
-        for (database, id) in [(container.privateCloudDatabase, "family-private"), (container.sharedCloudDatabase, "family-shared")] {
+        let ids = FamilyCloud.subscriptionIDs
+        for (database, id) in [(container.privateCloudDatabase, ids.private), (container.sharedCloudDatabase, ids.shared)] {
             let subscription = CKDatabaseSubscription(subscriptionID: id)
             subscription.notificationInfo = info
             do {
@@ -434,109 +431,34 @@ final class FamilySync {
         if ok { subscriptionsSaved = true }
     }
 
-    // MARK: Локальные записи
+    // MARK: Приложение на экране
 
-    private static func habitName(_ id: UUID) -> String { "habit-" + id.uuidString }
-    private static func checkInName(_ key: String) -> String { "check-" + key.replacingOccurrences(of: "|", with: "-") }
+    private var darwinObserverAdded = false
 
-    private static func localRecords(groupID: UUID, data: AppData) -> [String: LocalRecord] {
-        var result: [String: LocalRecord] = [:]
-        guard let group = data.group(groupID) else { return result }
-        if let json = try? encoder.encode(GroupPayload(name: group.name)) {
-            result[groupID.uuidString] = LocalRecord(type: RecordType.group, json: json)
-        }
-        let habits = data.habits.filter { $0.groupID == groupID }
-        let ids = Set(habits.map(\.id.uuidString))
-        for habit in habits {
-            if let json = try? encoder.encode(habit) {
-                result[habitName(habit.id)] = LocalRecord(type: RecordType.habit, json: json)
-            }
-        }
-        for (key, checkIn) in data.checkIns {
-            guard let separator = key.firstIndex(of: "|"), ids.contains(String(key[..<separator])),
-                  let json = try? encoder.encode(checkIn) else { continue }
-            result[checkInName(key)] = LocalRecord(type: RecordType.checkIn, json: json)
-        }
-        return result
+    /// Расширение уведомлений получило push, пока приложение открыто: данные оно не трогает,
+    /// а зовёт приложение синхронизироваться сразу, не дожидаясь очередного опроса.
+    func observeExtensionPings() {
+        guard Self.isAvailable, !darwinObserverAdded else { return }
+        darwinObserverAdded = true
+        CFNotificationCenterAddObserver(
+            CFNotificationCenterGetDarwinNotifyCenter(), nil,
+            { _, _, _, _, _ in
+                Task { @MainActor in
+                    HabitStore.shared.reloadIfChangedOnDisk()
+                    await FamilySync.shared.syncAll(reload: false)
+                }
+            },
+            FamilyCloud.changedDarwinName as CFString, nil, .deliverImmediately
+        )
     }
 
-    /// "check-<UUID>-<yyyy-MM-dd>" -> "<UUID>|<yyyy-MM-dd>"
-    private static func checkInKey(fromName name: String) -> String? {
-        let body = name.dropFirst("check-".count)
-        guard body.count > 37 else { return nil }
-        let id = body.prefix(36)
-        let day = body.dropFirst(37)
-        guard UUID(uuidString: String(id)) != nil else { return nil }
-        return "\(id)|\(day)"
-    }
-
-    private static func apply(name: String, type: String, json: Data, groupID: UUID, to data: inout AppData) {
-        let decoder = JSONDecoder()
-        switch type {
-        case RecordType.group:
-            guard let payload = try? decoder.decode(GroupPayload.self, from: json),
-                  let index = data.groups.firstIndex(where: { $0.id == groupID }) else { return }
-            data.groups[index].name = payload.name
-        case RecordType.habit:
-            guard var habit = try? decoder.decode(Habit.self, from: json) else { return }
-            habit.groupID = groupID
-            if let index = data.habits.firstIndex(where: { $0.id == habit.id }) {
-                data.habits[index] = habit
-            } else {
-                data.habits.append(habit)
-            }
-        case RecordType.checkIn:
-            guard let key = checkInKey(fromName: name),
-                  let checkIn = try? decoder.decode(CheckIn.self, from: json) else { return }
-            data.checkIns[key] = checkIn
-        default:
-            break
-        }
-    }
-
-    private static func remove(name: String, groupID: UUID, from data: inout AppData) {
-        if name.hasPrefix("habit-"), let id = UUID(uuidString: String(name.dropFirst("habit-".count))) {
-            guard data.habits.first(where: { $0.id == id })?.groupID == groupID else { return }
-            data.habits.removeAll { $0.id == id }
-            data.removeCheckIns(for: id)
-        } else if name.hasPrefix("check-"), let key = checkInKey(fromName: name) {
-            data.checkIns[key] = nil
-        }
-    }
-
-    // MARK: Состояние синхронизации
-
-    private struct ZoneState: Codable {
-        /// CKServerChangeToken в архиве.
-        var token: Data?
-        /// JSON каждой записи на момент последней синхронизации.
-        var synced: [String: Data] = [:]
-    }
-
-    private static let statesKey = "familySyncStates"
-
-    private static func stateKey(_ zoneID: CKRecordZone.ID) -> String {
-        zoneID.zoneName + "|" + zoneID.ownerName
-    }
-
-    private static func loadStates() -> [String: ZoneState] {
-        guard let data = UserDefaults.standard.data(forKey: statesKey),
-              let states = try? JSONDecoder().decode([String: ZoneState].self, from: data) else { return [:] }
-        return states
-    }
-
-    private func saveStates() {
-        if let data = try? JSONEncoder().encode(states) {
-            UserDefaults.standard.set(data, forKey: Self.statesKey)
-        }
-    }
-
-    private static func archiveToken(_ token: CKServerChangeToken) -> Data? {
-        try? NSKeyedArchiver.archivedData(withRootObject: token, requiringSecureCoding: true)
-    }
-
-    private static func unarchiveToken(_ data: Data) -> CKServerChangeToken? {
-        try? NSKeyedUnarchiver.unarchivedObject(ofClass: CKServerChangeToken.self, from: data)
+    /// Тихие сводки «Семья обновила привычки» больше не нужны, когда человек в приложении.
+    func clearQuietUpdates() async {
+        let center = UNUserNotificationCenter.current()
+        let ids = await center.deliveredNotifications()
+            .filter { $0.request.content.threadIdentifier == FamilyCloud.quietThread }
+            .map(\.request.identifier)
+        if !ids.isEmpty { center.removeDeliveredNotifications(withIdentifiers: ids) }
     }
 
     // MARK: Ошибки

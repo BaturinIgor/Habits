@@ -49,7 +49,7 @@ struct HabitControlConfiguration: ControlConfigurationIntent {
 
 /// Нажатие на кнопку: отметить привычку за сегодня или снять отметку.
 @available(iOS 18.0, *)
-struct SetHabitDoneIntent: SetValueIntent {
+struct SetHabitDoneIntent: SetValueIntent, LiveActivityIntent {
     static let title: LocalizedStringResource = "Check off a habit"
     static let isDiscoverable: Bool = false
 
@@ -66,14 +66,16 @@ struct SetHabitDoneIntent: SetValueIntent {
     }
 
     func perform() async throws -> some IntentResult {
-        guard let id = habit.flatMap({ UUID(uuidString: $0.id) }),
-              var data = DataFile.loadIfAvailable(),
-              data.habits.contains(where: { $0.id == id }) else {
-            return .result()
-        }
+        guard let id = habit.flatMap({ UUID(uuidString: $0.id) }) else { return .result() }
         let day = DayKey.make(Date())
-        data.setStatus(value ? .done : nil, habitID: id, day: day)
-        DataFile.save(data)
+        let done = value
+        let saved: AppData? = DataFile.locked {
+            guard var data = DataFile.loadIfAvailable(), data.habits.contains(where: { $0.id == id }) else { return nil }
+            data.setStatus(done ? .done : nil, habitID: id, day: day)
+            DataFile.save(data)
+            return data
+        }
+        guard let data = saved else { return .result() }
         WidgetCenter.shared.reloadAllTimelines()
         ControlCenter.shared.reloadAllControls()
         if value {
@@ -83,6 +85,8 @@ struct SetHabitDoneIntent: SetValueIntent {
             }
         }
         await NotificationPlanner.reschedule(data: data)
+        // В приложении отметка сразу уходит родным (см. IntentHooks).
+        await IntentHooks.runAfterMark()
         return .result()
     }
 }

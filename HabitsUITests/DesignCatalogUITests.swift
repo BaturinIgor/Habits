@@ -137,6 +137,14 @@ final class DesignCatalogUITests: XCTestCase {
         Shot(name: "invite-01-settings", screen: "settings", swipes: 2),
         Shot(name: "invite-02-sheet", screen: "inviteFriend"),
         Shot(name: "invite-03-sheet-large", screen: "inviteFriend", flags: xl),
+        // 1.7.4: челлендж «21 день в январе»
+        Shot(name: "challenge-01-today", screen: "today", flags: ["-uitest-challenge"]),
+        Shot(name: "challenge-02-sheet", screen: "challenge", flags: ["-uitest-challenge"]),
+        Shot(name: "challenge-03-upcoming", screen: "challenge"),
+        Shot(name: "challenge-04-done", screen: "challenge", flags: ["-uitest-challenge-done"]),
+        Shot(name: "challenge-05-sheet-large", screen: "challenge", flags: ["-uitest-challenge"] + xl),
+        Shot(name: "challenge-06-sheet-bottom", screen: "challenge", flags: ["-uitest-challenge"], swipes: 2),
+        Shot(name: "challenge-07-profile", screen: "profile", flags: ["-uitest-challenge"]),
         // 1.7, KAN-114 и KAN-116: крупный шрифт (Accessibility XL) и дни недели в тепловой карте
         Shot(name: "a11y-01-stats-xl", screen: "stats", flags: xl),
         Shot(name: "a11y-02-stats-scrolled-xl", screen: "stats", flags: xl, swipes: 2),

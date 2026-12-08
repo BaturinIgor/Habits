@@ -916,3 +916,44 @@ I track my habits with ZenHab. Try it: a month of Pro is free with this link: %@
 After the free month: %@. Cancel anytime.||Dopo il mese gratuito: %@. Disdici quando vuoi.
 After the free month the subscription renews automatically. Cancel anytime.||Dopo il mese gratuito l'abbonamento si rinnova automaticamente. Disdici quando vuoi.
 The code won't work if your friend already has Pro.||Il codice non funziona se il tuo amico ha già Pro.
+New Year challenge||Sfida di Capodanno
+Days: %lld of %lld||Giorni: %lld di %lld
+Starts on %@||Inizio: %@
+Challenge complete!||Sfida completata!
+The challenge is over.||La sfida è finita.
+Check off at least one habit on any 21 days in January.||Spunta almeno un'abitudine in 21 giorni qualsiasi di gennaio.
+You have the whole month, so a missed day is fine.||Hai tutto il mese, quindi saltare un giorno non è un problema.
+Your reward||La tua ricompensa
+Winter background||Sfondo invernale
+Fresh start||Nuovo inizio
+Check off habits on 21 days in January 2027||Spunta abitudini in 21 giorni di gennaio 2027
+Meet the penguin||Conosci il pinguino
+Penguin||Pinguino
+Penguin for your pet||Un pinguino come animale
+Achievement and %lld sparks||Traguardo e ✨ %lld
+Family habits updated||Abitudini di famiglia aggiornate
+Checked off in your family group||Segnato nel tuo gruppo famiglia
+Checked off by %@||Segnato da %@
+Family check-offs||Spunte della famiglia
+A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it.||Una notifica quando qualcuno del tuo gruppo famiglia aggiunge o segna un'abitudine condivisa. La spunta ferma anche i tuoi promemoria.
+Added by %@||Aggiunta da %@
+New habit in your family group||Nuova abitudine nel tuo gruppo famiglia
+First snow||Prima neve
+Snowball||Palla di neve
+Check off habits on 7 days in January 2027||Spunta abitudini in 7 giorni di gennaio 2027
+Check off habits on 14 days in January 2027||Spunta abitudini in 14 giorni di gennaio 2027
+7 days||7 giorni
+14 days||14 giorni
+21 days||21 giorni
+Snowman avatar||Avatar pupazzo di neve
+Each step also gives %lld sparks.||Ogni tappa dà anche %lld scintille.
+Days left to your next reward: %lld. Check off a habit today.||Giorni alla prossima ricompensa: %lld. Spunta un'abitudine oggi.
+This January you can still reach the reward for %lld days.||A gennaio puoi ancora raggiungere la ricompensa dei %lld giorni.
+Challenge reminders||Promemoria della sfida
+No more than three in January.||Non più di tre a gennaio.
+21 days done!||21 giorni completati!
+Check off a habit on 21 days in January and get a penguin. There are rewards at 7 and 14 days too.||Spunta un'abitudine in 21 giorni di gennaio e ottieni un pinguino. Ci sono premi anche a 7 e 14 giorni.
+Family updates right away||Novità di famiglia subito
+Check-offs reach your family group even when the app is closed. You get a notification about check-offs and new habits.||Le spunte arrivano al gruppo famiglia anche ad app chiusa. Ricevi notifiche su spunte e nuove abitudini.
+Your rewards||Le tue ricompense
+Notifications are off, so reminders won't arrive. Turn them on in Settings.||Le notifiche sono disattivate: i promemoria non arriveranno. Attivale nelle Impostazioni.

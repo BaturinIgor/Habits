@@ -28,7 +28,7 @@ enum AppGroup {
         for id in [Bundle.main.bundleIdentifier, appBundleIdentifier].compactMap({ $0 }) {
             if let range = id.range(of: "com.personal.habits.") {
                 let suffix = id[range.upperBound...].split(separator: ".").last.map(String.init) ?? ""
-                if !suffix.isEmpty && suffix != "widget" {
+                if !suffix.isEmpty && suffix != "widget" && suffix != "notifications" {
                     result.append("\(defaultIdentifier).\(suffix)")
                 }
             }
@@ -152,6 +152,26 @@ enum DataFile {
 
     static func load() -> AppData {
         loadIfAvailable() ?? AppData()
+    }
+
+    /// Когда файл последний раз записывали (приложение, виджет или расширение уведомлений).
+    static func modificationDate() -> Date? {
+        (try? FileManager.default.attributesOfItem(atPath: url.path))?[.modificationDate] as? Date
+    }
+
+    /// Замок между процессами (приложение, расширение уведомлений) на «прочитал — изменил — записал».
+    /// Внутри нельзя ждать сеть: iOS убивает приложение, заснувшее с замком на общем файле.
+    static func locked<T>(_ body: () throws -> T) rethrows -> T {
+        let path = url.deletingLastPathComponent().appendingPathComponent("habits-data.lock").path
+        let descriptor = open(path, O_CREAT | O_RDWR, 0o644)
+        if descriptor >= 0 { flock(descriptor, LOCK_EX) }
+        defer {
+            if descriptor >= 0 {
+                flock(descriptor, LOCK_UN)
+                close(descriptor)
+            }
+        }
+        return try body()
     }
 
     static func save(_ data: AppData) {

@@ -571,6 +571,10 @@ struct AppSettings: Codable, Hashable {
     /// Подсказки первого дня на «Сегодня» после онбординга (1.7, KAN-169): подсказка отметить первую привычку,
     /// потом поздравление. Выключается, когда поздравление закрыли.
     var firstDayGuide: Bool = false
+    /// Уведомление, когда кто-то из семейной группы отметил общую привычку (1.7.3).
+    var familyAlerts: Bool = true
+    /// Напоминания новогоднего челленджа (1.8).
+    var challengeReminders = true
 
     init() {}
 
@@ -579,6 +583,7 @@ struct AppSettings: Codable, Hashable {
         case onboardingDone, gestureHintShown, backgroundID, avatarID, seenAchievements, badgeEnabled, whatsNewSeen
         case appLock, moodCard
         case onboardingPaywallSeen, firstDayGuide
+        case familyAlerts, challengeReminders
     }
 
     init(from decoder: Decoder) throws {
@@ -600,6 +605,8 @@ struct AppSettings: Codable, Hashable {
         moodCard = try c.decodeIfPresent(Bool.self, forKey: .moodCard) ?? true
         onboardingPaywallSeen = try c.decodeIfPresent(Bool.self, forKey: .onboardingPaywallSeen) ?? false
         firstDayGuide = try c.decodeIfPresent(Bool.self, forKey: .firstDayGuide) ?? false
+        familyAlerts = try c.decodeIfPresent(Bool.self, forKey: .familyAlerts) ?? true
+        challengeReminders = try c.decodeIfPresent(Bool.self, forKey: .challengeReminders) ?? true
     }
 }
 

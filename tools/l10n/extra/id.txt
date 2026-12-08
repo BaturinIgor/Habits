@@ -916,3 +916,44 @@ I track my habits with ZenHab. Try it: a month of Pro is free with this link: %@
 After the free month: %@. Cancel anytime.||Setelah bulan gratis: %@. Batalkan kapan saja.
 After the free month the subscription renews automatically. Cancel anytime.||Setelah bulan gratis, langganan diperpanjang otomatis. Batalkan kapan saja.
 The code won't work if your friend already has Pro.||Kode tidak berlaku jika temanmu sudah punya Pro.
+New Year challenge||Tantangan Tahun Baru
+Days: %lld of %lld||Hari: %lld dari %lld
+Starts on %@||Mulai: %@
+Challenge complete!||Tantangan selesai!
+The challenge is over.||Tantangan telah berakhir.
+Check off at least one habit on any 21 days in January.||Centang minimal satu kebiasaan pada 21 hari mana pun di bulan Januari.
+You have the whole month, so a missed day is fine.||Kamu punya waktu sebulan penuh, jadi terlewat sehari tidak masalah.
+Your reward||Hadiahmu
+Winter background||Latar musim dingin
+Fresh start||Awal baru
+Check off habits on 21 days in January 2027||Centang kebiasaan pada 21 hari di Januari 2027
+Meet the penguin||Temui penguin
+Penguin||Penguin
+Penguin for your pet||Penguin peliharaan
+Achievement and %lld sparks||Pencapaian dan ✨ %lld
+Family habits updated||Kebiasaan keluarga diperbarui
+Checked off in your family group||Dicentang di grup keluargamu
+Checked off by %@||Dicentang oleh %@
+Family check-offs||Centang keluarga
+A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it.||Notifikasi saat seseorang di grup keluargamu menambahkan atau mencentang kebiasaan bersama. Centangnya juga menghentikan pengingatmu.
+Added by %@||Ditambahkan oleh %@
+New habit in your family group||Kebiasaan baru di grup keluargamu
+First snow||Salju pertama
+Snowball||Bola salju
+Check off habits on 7 days in January 2027||Centang kebiasaan pada 7 hari di Januari 2027
+Check off habits on 14 days in January 2027||Centang kebiasaan pada 14 hari di Januari 2027
+7 days||7 hari
+14 days||14 hari
+21 days||21 hari
+Snowman avatar||Avatar manusia salju
+Each step also gives %lld sparks.||Setiap tahap juga memberi %lld percikan.
+Days left to your next reward: %lld. Check off a habit today.||Hari menuju hadiah berikutnya: %lld. Centang satu kebiasaan hari ini.
+This January you can still reach the reward for %lld days.||Januari ini kamu masih bisa meraih hadiah %lld hari.
+Challenge reminders||Pengingat tantangan
+No more than three in January.||Tidak lebih dari tiga di Januari.
+21 days done!||21 hari tercapai!
+Check off a habit on 21 days in January and get a penguin. There are rewards at 7 and 14 days too.||Centang kebiasaan selama 21 hari di Januari dan dapatkan penguin. Ada hadiah juga di hari ke-7 dan ke-14.
+Family updates right away||Kabar keluarga langsung
+Check-offs reach your family group even when the app is closed. You get a notification about check-offs and new habits.||Centang sampai ke grup keluarga meski aplikasi ditutup. Kamu mendapat notifikasi soal centang dan kebiasaan baru.
+Your rewards||Hadiahmu
+Notifications are off, so reminders won't arrive. Turn them on in Settings.||Notifikasi mati, pengingat tidak akan masuk. Nyalakan di Pengaturan.

@@ -49,6 +49,6 @@ Ketentuan Penggunaan: https://www.apple.com/legal/internet-services/itunes/dev/s
 Privasi: https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Penawaran Tahun Baru: 20 Desember sampai 10 Januari, tahun pertama ZenHab Pro diskon 50%.
-• Layar Pro baru: paket dan harga terlihat sekilas.
-• Peningkatan kecil dan perbaikan.
+• Tantangan Tahun Baru: centang kebiasaan 21 hari di Januari dan dapatkan penguin. Ada hadiah juga di hari ke-7 dan ke-14.
+• Grup keluarga: centang sampai meski aplikasi ditutup, dengan notifikasi centang dan kebiasaan baru.
+• Pengguna Pro tidak lagi melihat label PRO.

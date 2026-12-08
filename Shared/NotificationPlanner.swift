@@ -26,6 +26,8 @@ enum NotificationPlanner {
         let index: Int
         /// Текст вечерней сводки, если это сводка.
         var summary: String? = nil
+        /// Сколько дней осталось до награды, если это напоминание новогоднего челленджа.
+        var challengeLeft: Int? = nil
         /// Число на иконке, которое выставит это уведомление.
         var badge: Int? = nil
     }
@@ -255,6 +257,12 @@ enum NotificationPlanner {
             }
         }
 
+        for reminder in NewYearChallenge.reminders(data, now: now, calendar: calendar) {
+            let event = Event(id: "challenge|\(reminder.day)", date: reminder.date, habit: nil, day: reminder.day,
+                              index: 0, challengeLeft: reminder.left)
+            if reminder.date <= nearLimit { near.append(event) } else { far.append(event) }
+        }
+
         near.sort { $0.date < $1.date }
         far.sort { $0.date < $1.date }
         // Сначала гарантируем места под первые напоминания следующих дней,
@@ -280,6 +288,14 @@ enum NotificationPlanner {
         )
         let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
         if let badge = event.badge { content.badge = NSNumber(value: badge) }
+        if let left = event.challengeLeft {
+            content.title = String(localized: "New Year challenge")
+            content.body = String(localized: "Days left to your next reward: \(left). Check off a habit today.")
+            content.sound = .default
+            content.threadIdentifier = "challenge"
+            content.userInfo = ["challenge": true]
+            return UNNotificationRequest(identifier: event.id, content: content, trigger: trigger)
+        }
         guard let habit = event.habit else {
             content.title = String(localized: "Day summary")
             content.body = String(localized: "Not checked off yet: \(event.summary ?? "")")

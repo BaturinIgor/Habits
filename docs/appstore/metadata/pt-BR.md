@@ -49,6 +49,6 @@ Termos de uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacidade: https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Oferta de Ano-Novo: de 20 de dezembro a 10 de janeiro, o primeiro ano do ZenHab Pro sai com 50% de desconto.
-• Nova tela Pro: planos e preços num relance.
-• Pequenas melhorias e correções.
+• Desafio de Ano-Novo: marque um hábito em 21 dias de janeiro e ganhe um pinguim. Há recompensas também aos 7 e 14 dias.
+• Grupos familiares: as marcações chegam mesmo com o app fechado, com avisos de marcações e hábitos novos.
+• Quem tem Pro não vê mais os selos PRO.

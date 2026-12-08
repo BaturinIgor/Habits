@@ -23,12 +23,17 @@
 "+3 sparks every active day and +1 streak freeze a month" = "每个活跃日 +3 火花，每月 +1 次连续冻结";
 "+5 sparks every active day and +2 streak freezes a month" = "每个活跃日 +5 火花，每月 +2 次连续冻结";
 "1 spark for each check-in, up to %lld a day" = "每次打卡 1 个火花，每天最多 %lld 个";
+"14 days" = "14天";
+"21 days" = "21天";
+"21 days done!" = "21天达成！";
 "30 perfect days in a row" = "连续 30 个完美日";
+"7 days" = "7天";
 "7 perfect days in a row" = "连续 7 个完美日";
 "A calm evening and a steady routine" = "安静的夜晚和规律的作息";
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "离开应用时，习惯和历史记录的副本会自动保存到你的 iCloud，换手机也不会丢失。";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "锁定屏幕和灵动岛上的倒计时，时间到了自动打卡。";
 "A grown pet brings up to +5 a day" = "长大的宠物每天最多带来 +5";
+"A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it." = "家庭群组中有人添加或完成共享习惯时通知你。对方打卡后，你的相关提醒也会停止。";
 "A solid month. A little more and it'll be perfect." = "不错的一个月，再加把劲就完美了。";
 "A solid week. A little more and it'll be perfect." = "不错的一周，再加把劲就完美了。";
 "A solid year. Every month makes a difference." = "不错的一年，每个月都有收获。";
@@ -36,6 +41,7 @@
 "A week strong" = "坚持一周";
 "A whole year" = "整整一年";
 "Abstract ideas and news" = "抽象概念和新闻";
+"Achievement and %lld sparks" = "成就和 ✨ %lld";
 "Achievements" = "成就";
 "Achievements and rewards" = "成就与奖励";
 "Active" = "已启用";
@@ -52,6 +58,7 @@
 "Added" = "已添加";
 "Added %@: %@, at %@." = "已添加“%@”：%@，%@。";
 "Added %@: %@." = "已添加“%@”：%@。";
+"Added by %@" = "添加者：%@";
 "Adopt" = "领养";
 "Adopt a pet" = "领养一只宠物";
 "Advanced" = "高级";
@@ -127,6 +134,8 @@
 "Cancel" = "取消";
 "Cat" = "小猫";
 "Chain reaction" = "连锁反应";
+"Challenge complete!" = "挑战完成！";
+"Challenge reminders" = "挑战提醒";
 "Changes from your family now show up within seconds while the app is open. Pull down on Today to update right away." = "应用打开时，家人的更改几秒内就会显示。在“今天”下拉可立即更新。";
 "Changes sync through iCloud with everyone in the group." = "更改会通过 iCloud 同步给组内所有人。";
 "Check off 10 habits after 10 pm" = "在 22 点后打卡 10 次";
@@ -135,20 +144,28 @@
 "Check off 50 habits before 8 am" = "早上 8 点前打卡 50 次";
 "Check off a habit" = "打卡习惯";
 "Check off a habit for the first time" = "第一次打卡";
+"Check off a habit on 21 days in January and get a penguin. There are rewards at 7 and 14 days too." = "在1月完成习惯满21天即可获得企鹅。7天和14天也有奖励。";
 "Check off a habit right from Control Center or the Action button." = "直接在控制中心或操作按钮中打卡习惯。";
+"Check off at least one habit on any 21 days in January." = "在一月的任意 21 天里，每天至少完成一个习惯。";
 "Check off by" = "自动打卡依据";
 "Check off habits 100 times" = "打卡 100 次";
 "Check off habits 1000 times" = "打卡 1000 次";
 "Check off habits 50 times" = "打卡 50 次";
 "Check off habits 500 times" = "打卡 500 次";
 "Check off habits by Apple Health" = "根据 Apple 健康自动打卡";
+"Check off habits on 14 days in January 2027" = "在2027年1月的14天里完成习惯";
+"Check off habits on 21 days in January 2027" = "2027 年 1 月中有 21 天完成习惯";
 "Check off habits on 30 different days" = "在 30 个不同的日子打卡";
 "Check off habits on 365 different days" = "在 365 个不同的日子打卡";
+"Check off habits on 7 days in January 2027" = "在2027年1月的7天里完成习惯";
 "Check off habits to earn more." = "完成习惯即可获得更多。";
 "Check off without the timer" = "不计时直接打卡";
 "Check your internet connection and try again, or send it by email." = "请检查网络连接后重试，或通过邮件发送。";
 "Check-ins" = "打卡";
+"Check-offs reach your family group even when the app is closed. You get a notification about check-offs and new habits." = "即使应用已关闭，打卡也会同步到家庭群组。打卡和新习惯都会通知你。";
 "Checked off" = "已打卡";
+"Checked off by %@" = "%@ 已打卡";
+"Checked off in your family group" = "已在家庭群组中打卡";
 "Chick" = "小鸡";
 "Choose an icon" = "选择图标";
 "Choose how many times and how often each reminder repeats." = "自行设置每个提醒重复的次数和间隔。";
@@ -204,7 +221,9 @@
 "Date" = "日期";
 "Day" = "日";
 "Day summary" = "今日小结";
+"Days left to your next reward: %lld. Check off a habit today." = "距离下一个奖励还有%lld天。今天完成一个习惯吧。";
 "Days: %@" = "日期：%@";
+"Days: %lld of %lld" = "天数：%lld/%lld";
 "Delete" = "删除";
 "Delete entry" = "删除记录";
 "Delete habit" = "删除习惯";
@@ -225,6 +244,7 @@
 "Duration" = "时长";
 "During a pause the habit is hidden and sends no reminders, and your streak is kept." = "暂停期间习惯会隐藏且不提醒，连续记录会保留。";
 "Each pet keeps its own name. Growth and mood stay shared." = "每只宠物都有自己的名字，成长和心情是共享的。";
+"Each step also gives %lld sparks." = "每一步还可获得%lld点火花。";
 "Early bird" = "早起鸟";
 "Earn achievements to unlock avatars and backgrounds, and level up with every check-in." = "获得成就解锁头像和背景，每次打卡都会升级。";
 "Earn sparks for check-ins, spend them in the shop and raise a pet that grows with your habits." = "打卡赚火花，在商店里使用，并养一只随习惯成长的宠物。";
@@ -264,9 +284,12 @@
 "Extra freezes this month: %lld/%lld. Avatars and backgrounds for sparks are in your profile." = "本月额外冻结：%lld/%lld。可用火花购买的头像和背景在个人资料中。";
 "Face ID lock" = "面容 ID 锁";
 "Family" = "家庭";
+"Family check-offs" = "家人打卡";
 "Family groups" = "家庭分组";
 "Family groups work in the App Store version of ZenHab." = "家庭分组仅在 App Store 版 ZenHab 中可用。";
+"Family habits updated" = "家庭习惯已更新";
 "Family members will lose this group. The habits stay with you." = "家人将失去这个分组，习惯会保留在你这里。";
+"Family updates right away" = "家庭动态即时同步";
 "Faster family groups" = "家庭群组更快了";
 "Feed" = "喂食";
 "Feed pet" = "喂宠物";
@@ -277,6 +300,7 @@
 "Finance" = "理财";
 "Finish and check off" = "结束并打卡";
 "First check-in done!" = "完成第一次打卡！";
+"First snow" = "初雪";
 "First step" = "第一步";
 "First time" = "首次";
 "First year of Pro %@ off" = "Pro 首年立减 %@";
@@ -295,6 +319,7 @@
 "Free version" = "免费版";
 "Freeze" = "冻结";
 "Freezes this month" = "本月冻结";
+"Fresh start" = "全新开始";
 "Full for today" = "今天吃饱了";
 "Full mood journal" = "完整心情日记";
 "Get Pro on your iPhone to use the timer on Apple Watch." = "在 iPhone 上开通 Pro，即可在 Apple Watch 上使用计时器。";
@@ -429,6 +454,7 @@
 "Mark habit" = "打卡习惯";
 "Marks a habit as done for today." = "将习惯标记为今天已完成。";
 "Meditate" = "冥想";
+"Meet the penguin" = "认识企鹅";
 "Message a friend" = "给朋友发消息";
 "Midnight" = "午夜";
 "Mindful minutes" = "正念分钟数";
@@ -469,11 +495,13 @@
 "N times a week" = "每周 N 次";
 "Name" = "名称";
 "Never" = "从未";
+"New Year challenge" = "新年挑战";
 "New Year offer" = "新年优惠";
 "New achievement!" = "新成就！";
 "New app icons" = "新的应用图标";
 "New group" = "新分组";
 "New habit" = "新习惯";
+"New habit in your family group" = "家庭群组中有新习惯";
 "New icons are part of Pro." = "新图标属于 Pro。";
 "New schedules" = "新的频率";
 "New word" = "新单词";
@@ -498,6 +526,7 @@
 "No habits yet" = "还没有习惯";
 "No impulse purchases" = "不冲动消费";
 "No mail account" = "未设置邮件账户";
+"No more than three in January." = "1月最多三次。";
 "No phone before bed" = "睡前不玩手机";
 "No purchases found for this Apple Account." = "此 Apple 账户没有购买记录。";
 "No smoking" = "不吸烟";
@@ -515,6 +544,7 @@
 "Nothing yet. Add a note by swiping a habit left on the Today screen or by pressing and holding a day in the calendar." = "暂无内容。在“今天”页向左滑动习惯，或长按日历中的某天即可添加备注。";
 "Notification" = "通知";
 "Notifications" = "通知";
+"Notifications are off, so reminders won't arrive. Turn them on in Settings." = "通知已关闭，收不到提醒。请在设置中开启。";
 "Notifications are turned off in iOS Settings, so reminders won't arrive." = "iOS 设置中已关闭通知，因此不会收到提醒。";
 "Now" = "当前";
 "Number on the app icon" = "应用图标上的数字";
@@ -557,6 +587,8 @@
 "Paste the message into any mail app and send it to %@." = "将消息粘贴到任意邮件应用并发送到 %@。";
 "Pause" = "暂停";
 "Paused until %@" = "暂停至%@";
+"Penguin" = "企鹅";
+"Penguin for your pet" = "企鹅宠物";
 "Per week" = "每周";
 "Perfect day" = "完美的一天";
 "Perfect days" = "完美日";
@@ -678,6 +710,8 @@
 "Small steps every day" = "每天一小步";
 "Smart reminder time" = "智能提醒时间";
 "Smart time" = "智能时间";
+"Snowball" = "雪球";
+"Snowman avatar" = "雪人头像";
 "Some days" = "指定日";
 "Sort the Today screen by groups in Settings, and hold the Today widget to show one group." = "在设置中按分组排列“今天”页面；长按“今天”小组件可只显示一个分组。";
 "Sparks" = "火花";
@@ -696,6 +730,7 @@
 "Start timer" = "开始计时";
 "Start with one check-in today. Small steps count." = "今天先打一次卡。小步也算数。";
 "Starts a countdown with a Live Activity. When time's up, the habit is checked off." = "开始倒计时并显示实时活动。时间到后，习惯自动打卡。";
+"Starts on %@" = "开始日期：%@";
 "Statistics" = "统计";
 "Statistics will appear once you start checking off habits." = "开始打卡后就会显示统计。";
 "Status" = "状态";
@@ -742,6 +777,7 @@
 "That's how a streak starts. Want a gentle reminder so you don't forget tomorrow?" = "连续打卡就是这样开始的。要不要设置提醒，明天别忘了？";
 "The Pro screen now lists everything it includes, and opens on the feature you tapped." = "Pro 页面现在列出全部内容，并直接定位到你点按的功能。";
 "The backup in iCloud: %@, %@, habits: %lld. It updates by itself when you leave the app. Photos for the avatar and background aren't included." = "iCloud 中的备份：%@，%@，习惯：%lld。离开应用时会自动更新。不包含头像和背景照片。";
+"The challenge is over." = "挑战已结束。";
 "The code won't work if your friend already has Pro." = "如果好友已有 Pro，代码无效。";
 "The free version has reached its habit limit. Open ZenHab to get Pro." = "免费版的习惯数量已达上限。打开 ZenHab 获取 Pro。";
 "The free version has up to 5 active habits." = "免费版最多 5 个进行中的习惯。";
@@ -761,6 +797,7 @@
 "The widget will update after unlocking." = "解锁后小组件会更新。";
 "There are no purchases yet: this switch turns Pro features on for testing." = "暂无购买功能：此开关用于测试 Pro 功能。";
 "There's a backup in your iCloud from %@. Habits in it: %lld." = "你的 iCloud 中有一份 %@ 的备份，包含 %lld 个习惯。";
+"This January you can still reach the reward for %lld days." = "今年1月你仍可达成%lld天的奖励。";
 "This group and its habits will be removed from this iPhone." = "该分组及其习惯将从此 iPhone 移除。";
 "This is a pattern in your entries, not proof that the habit is the cause." = "这是你记录中的规律，并不能证明是这个习惯带来的。";
 "Tidy up for 10 minutes" = "整理 10 分钟";
@@ -850,6 +887,7 @@
 "When you come back to the app, it asks for %@ first." = "回到应用时，会先要求%@。";
 "Which habit?" = "哪个习惯？";
 "Widget" = "小组件";
+"Winter background" = "冬日背景";
 "With Pro, ZenHab asks for Face ID or your passcode when you open it, so your habits and journal stay private. Turn it on in Settings." = "开通 Pro 后，打开 ZenHab 时会要求面容 ID 或密码，让你的习惯和日记保持私密。在设置中开启。";
 "With Pro, export all check-ins with notes and mood as a table for Numbers, Excel or Google Sheets." = "开通 Pro 后，可将所有打卡连同备注和心情导出为表格，用于 Numbers、Excel 或 Google 表格。";
 "With Pro, give a habit a duration. The countdown runs on the Lock Screen and in the Dynamic Island and checks the habit off when time is up." = "开通 Pro 后，可为习惯设定时长。倒计时显示在锁定屏幕和灵动岛上，时间到后自动打卡。";
@@ -872,6 +910,7 @@
 "Yesterday" = "昨天";
 "Yoga" = "瑜伽";
 "You can allow or deny access to each type of data in Settings → Privacy & Security → Health → ZenHab." = "你可以在“设置”→“隐私与安全性”→“健康”→ZenHab 中允许或拒绝访问每种数据。";
+"You have the whole month, so a missed day is fine." = "你有整整一个月，漏掉一天也没关系。";
 "You usually check it off around %@" = "你通常在 %@ 左右打卡";
 "You usually check it off around %@. The reminder will move to %@." = "你通常在 %@ 左右打卡。提醒将改到 %@。";
 "You're doing great!" = "你做得很棒！";
@@ -892,6 +931,8 @@
 "Your pet's mood and feeding right from the Home Screen." = "直接在主屏幕查看宠物心情并喂食。";
 "Your photo" = "自己的照片";
 "Your plan is ready" = "你的计划已就绪";
+"Your reward" = "你的奖励";
+"Your rewards" = "你的奖励";
 "Your week in review" = "你的一周回顾";
 "Your whole mood history, a monthly chart and which habits lift your mood." = "完整的心情历史、月度图表，以及让你心情变好的习惯。";
 "Your year in review" = "你的年度回顾";

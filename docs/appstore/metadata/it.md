@@ -49,6 +49,6 @@ Termini d'uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacy: https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Offerta di Capodanno: dal 20 dicembre al 10 gennaio, il primo anno di ZenHab Pro costa il 50% in meno.
-• Nuova schermata Pro: piani e prezzi a colpo d’occhio.
-• Piccoli miglioramenti e correzioni.
+• Sfida di Capodanno: spunta un’abitudine in 21 giorni di gennaio e ottieni un pinguino. Premi anche a 7 e 14 giorni.
+• Gruppi famiglia: le spunte arrivano anche ad app chiusa, con notifiche su spunte e nuove abitudini.
+• Con Pro non compaiono più i badge PRO.

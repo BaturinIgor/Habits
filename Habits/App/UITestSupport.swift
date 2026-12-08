@@ -109,6 +109,13 @@ enum UITestSupport {
         if TestMode.has("-design") {
             DesignGallery.enrich(&data, day: day, start: start, ru: ru)
         }
+        // Челлендж засчитывает только честные отметки: в макетах история поставлена в свой день.
+        if TestMode.has("-uitest-challenge") || TestMode.has("-uitest-challenge-done") {
+            for key in data.checkIns.keys {
+                guard let day = key.split(separator: "|").last, let date = DayKey.date(String(day)) else { continue }
+                data.checkIns[key]?.updatedAt = min(now, date.addingTimeInterval(12 * 3600))
+            }
+        }
         return data
     }
 }

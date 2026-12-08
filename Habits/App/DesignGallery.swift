@@ -17,6 +17,8 @@ enum DesignScreen: String, CaseIterable, Identifiable {
     case offerPaywall
     // 1.7.1, KAN-228: «Пригласи друга»
     case inviteFriend
+    // 1.7.4: челлендж «21 день в январе»
+    case challenge
     // Во весь экран
     case onboarding, words
     // 1.7, KAN-121/KAN-122: шаги онбординга с выбранной целью «Энергия»
@@ -87,6 +89,7 @@ enum DesignScreen: String, CaseIterable, Identifiable {
         case .offerPaywall: PaywallView(source: .newYearOffer)
         case .feedback: FeedbackView()
         case .inviteFriend: InviteFriendView()
+        case .challenge: NewYearChallengeView()
         case .voice: VoiceHabitSheet { _ in }
         case .note: NoteEditorView(target: NoteTarget(habitID: UITestSupport.id(1), day: DayKey.make(Date())))
         case .whatsNew: WhatsNewView {}

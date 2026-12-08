@@ -493,6 +493,11 @@ enum ProFeature: String, CaseIterable, Identifiable {
 /// Небольшая метка "PRO" рядом с платными функциями.
 struct ProBadge: View {
     var body: some View {
+        // У купивших Pro значок не нужен: всё уже открыто.
+        if !HabitStore.shared.data.isPro { label }
+    }
+
+    private var label: some View {
         Text(verbatim: "PRO")
             .font(.caption2.weight(.heavy))
             .foregroundStyle(.white)

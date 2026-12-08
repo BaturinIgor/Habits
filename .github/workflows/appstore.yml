@@ -63,6 +63,9 @@ jobs:
           xcodebuild -version
 
       - name: Enable family groups (iCloud)
+        env:
+          # 1, когда Apple выдаст право прятать служебные push (usernotifications.filtering).
+          FAMILY_PUSH_FILTERING: ${{ vars.FAMILY_PUSH_FILTERING }}
         run: tools/appstore/enable_family.sh
 
       - name: Apply App Store identifiers
@@ -143,6 +146,22 @@ jobs:
           install_profile "$PROFILE_WATCH" "$APP_ID.watchkitapp" WATCH_PROFILE_NAME
           install_profile "$PROFILE_WATCH_WIDGET" "$APP_ID.watchkitapp.widget" WATCH_WIDGET_PROFILE_NAME
 
+      - name: Install notification extension profile
+        # Профиль расширения уведомлений (семейные группы) берём через App Store Connect API:
+        # bundle ID, App Groups и iCloud готовит workflow «App Store provisioning».
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          DIST_CERT_P12: ${{ secrets.DIST_CERT_P12 }}
+          DIST_CERT_PASSWORD: ${{ secrets.DIST_CERT_PASSWORD }}
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/asc-venv"
+          "$RUNNER_TEMP/asc-venv/bin/pip" install -q -r tools/appstore/requirements.txt
+          APP_BUNDLE_ID="$APP_ID" "$RUNNER_TEMP/asc-venv/bin/python" tools/appstore/asc_provision_watch.py \
+            --targets notifications --install
+
       - name: Archive
         run: |
           set +e
@@ -161,6 +180,7 @@ jobs:
             WIDGET_PROFILE_NAME="$WIDGET_PROFILE_NAME" \
             WATCH_PROFILE_NAME="$WATCH_PROFILE_NAME" \
             WATCH_WIDGET_PROFILE_NAME="$WATCH_WIDGET_PROFILE_NAME" \
+            NOTIFICATIONS_PROFILE_NAME="$NOTIFICATIONS_PROFILE_NAME" \
             OTHER_CODE_SIGN_FLAGS="--keychain $KEYCHAIN" \
             MARKETING_VERSION="$VERSION" \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
@@ -192,6 +212,7 @@ jobs:
               <key>$APP_ID.widget</key><string>$WIDGET_PROFILE_NAME</string>
               <key>$APP_ID.watchkitapp</key><string>$WATCH_PROFILE_NAME</string>
               <key>$APP_ID.watchkitapp.widget</key><string>$WATCH_WIDGET_PROFILE_NAME</string>
+              <key>$APP_ID.notifications</key><string>$NOTIFICATIONS_PROFILE_NAME</string>
             </dict>
             <key>iCloudContainerEnvironment</key><string>Production</string>
             <key>uploadSymbols</key><true/>

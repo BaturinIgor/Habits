@@ -23,12 +23,17 @@
 "+3 sparks every active day and +1 streak freeze a month" = "+3 faíscas a cada dia ativo e +1 congelamento de sequência por mês";
 "+5 sparks every active day and +2 streak freezes a month" = "+5 faíscas a cada dia ativo e +2 congelamentos de sequência por mês";
 "1 spark for each check-in, up to %lld a day" = "1 faísca por marcação, até %lld por dia";
+"14 days" = "14 dias";
+"21 days" = "21 dias";
+"21 days done!" = "21 dias concluídos!";
 "30 perfect days in a row" = "30 dias perfeitos seguidos";
+"7 days" = "7 dias";
 "7 perfect days in a row" = "7 dias perfeitos seguidos";
 "A calm evening and a steady routine" = "Uma noite tranquila e uma rotina estável";
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "Uma cópia dos seus hábitos e do histórico é salva sozinha no seu iCloud quando você sai do app. Ao trocar de celular, nada se perde.";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "Uma contagem regressiva na Tela Bloqueada e na Dynamic Island que marca o hábito quando o tempo acaba.";
 "A grown pet brings up to +5 a day" = "Um bichinho crescido traz até +5 por dia";
+"A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it." = "Uma notificação quando alguém do seu grupo familiar adiciona ou marca um hábito compartilhado. A marcação também interrompe seus lembretes.";
 "A solid month. A little more and it'll be perfect." = "Um bom mês. Mais um pouco e fica perfeito.";
 "A solid week. A little more and it'll be perfect." = "Uma boa semana. Mais um pouco e fica perfeita.";
 "A solid year. Every month makes a difference." = "Um bom ano. Cada mês fez diferença.";
@@ -36,6 +41,7 @@
 "A week strong" = "Uma semana firme";
 "A whole year" = "Um ano inteiro";
 "Abstract ideas and news" = "Ideias abstratas e notícias";
+"Achievement and %lld sparks" = "Conquista e ✨ %lld";
 "Achievements" = "Conquistas";
 "Achievements and rewards" = "Conquistas e recompensas";
 "Active" = "Ativo";
@@ -52,6 +58,7 @@
 "Added" = "Adicionado";
 "Added %@: %@, at %@." = "“%@” adicionado: %@, às %@.";
 "Added %@: %@." = "“%@” adicionado: %@.";
+"Added by %@" = "Adicionado por %@";
 "Adopt" = "Adotar";
 "Adopt a pet" = "Adotar um bichinho";
 "Advanced" = "Avançado";
@@ -127,6 +134,8 @@
 "Cancel" = "Cancelar";
 "Cat" = "Gato";
 "Chain reaction" = "Reação em cadeia";
+"Challenge complete!" = "Desafio concluído!";
+"Challenge reminders" = "Lembretes do desafio";
 "Changes from your family now show up within seconds while the app is open. Pull down on Today to update right away." = "Com o app aberto, as mudanças da família aparecem em segundos. Puxe Hoje para baixo para atualizar na hora.";
 "Changes sync through iCloud with everyone in the group." = "As alterações são sincronizadas pelo iCloud com todos do grupo.";
 "Check off 10 habits after 10 pm" = "Marque 10 hábitos depois das 22h";
@@ -135,20 +144,28 @@
 "Check off 50 habits before 8 am" = "Marque 50 hábitos antes das 8h";
 "Check off a habit" = "Marcar hábito";
 "Check off a habit for the first time" = "Marque um hábito pela primeira vez";
+"Check off a habit on 21 days in January and get a penguin. There are rewards at 7 and 14 days too." = "Marque um hábito em 21 dias de janeiro e ganhe um pinguim. Há recompensas também aos 7 e 14 dias.";
 "Check off a habit right from Control Center or the Action button." = "Marque um hábito direto da Central de Controle ou do botão de Ação.";
+"Check off at least one habit on any 21 days in January." = "Marque pelo menos um hábito em 21 dias quaisquer de janeiro.";
 "Check off by" = "Marcar por";
 "Check off habits 100 times" = "Marque hábitos 100 vezes";
 "Check off habits 1000 times" = "Marque hábitos 1000 vezes";
 "Check off habits 50 times" = "Marque hábitos 50 vezes";
 "Check off habits 500 times" = "Marque hábitos 500 vezes";
 "Check off habits by Apple Health" = "Marcar hábitos pelo Apple Saúde";
+"Check off habits on 14 days in January 2027" = "Marque hábitos em 14 dias de janeiro de 2027";
+"Check off habits on 21 days in January 2027" = "Marque hábitos em 21 dias de janeiro de 2027";
 "Check off habits on 30 different days" = "Marque hábitos em 30 dias diferentes";
 "Check off habits on 365 different days" = "Marque hábitos em 365 dias diferentes";
+"Check off habits on 7 days in January 2027" = "Marque hábitos em 7 dias de janeiro de 2027";
 "Check off habits to earn more." = "Marque hábitos para ganhar mais.";
 "Check off without the timer" = "Marcar sem timer";
 "Check your internet connection and try again, or send it by email." = "Verifique sua conexão com a internet e tente de novo, ou envie por e-mail.";
 "Check-ins" = "Marcações";
+"Check-offs reach your family group even when the app is closed. You get a notification about check-offs and new habits." = "As marcações chegam ao grupo familiar mesmo com o app fechado. Você recebe avisos de marcações e hábitos novos.";
 "Checked off" = "Marcados";
+"Checked off by %@" = "Marcado por %@";
+"Checked off in your family group" = "Marcado no seu grupo familiar";
 "Chick" = "Pintinho";
 "Choose an icon" = "Escolher ícone";
 "Choose how many times and how often each reminder repeats." = "Escolha quantas vezes e com que frequência cada lembrete se repete.";
@@ -204,7 +221,9 @@
 "Date" = "Data";
 "Day" = "Dia";
 "Day summary" = "Resumo do dia";
+"Days left to your next reward: %lld. Check off a habit today." = "Dias para a próxima recompensa: %lld. Marque um hábito hoje.";
 "Days: %@" = "Dias: %@";
+"Days: %lld of %lld" = "Dias: %lld de %lld";
 "Delete" = "Excluir";
 "Delete entry" = "Apagar registro";
 "Delete habit" = "Excluir hábito";
@@ -225,6 +244,7 @@
 "Duration" = "Duração";
 "During a pause the habit is hidden and sends no reminders, and your streak is kept." = "Durante a pausa o hábito fica oculto e não envia lembretes, e sua sequência é mantida.";
 "Each pet keeps its own name. Growth and mood stay shared." = "Cada pet tem seu próprio nome. O crescimento e o humor são compartilhados.";
+"Each step also gives %lld sparks." = "Cada etapa também dá %lld faíscas.";
 "Early bird" = "Madrugador";
 "Earn achievements to unlock avatars and backgrounds, and level up with every check-in." = "Ganhe conquistas para desbloquear avatares e fundos, e suba de nível a cada marcação.";
 "Earn sparks for check-ins, spend them in the shop and raise a pet that grows with your habits." = "Ganhe faíscas com marcações, gaste na loja e crie um bichinho que cresce com seus hábitos.";
@@ -264,9 +284,12 @@
 "Extra freezes this month: %lld/%lld. Avatars and backgrounds for sparks are in your profile." = "Congelamentos extras neste mês: %lld/%lld. Avatares e fundos por faíscas estão no seu perfil.";
 "Face ID lock" = "Bloqueio com Face ID";
 "Family" = "Família";
+"Family check-offs" = "Marcações da família";
 "Family groups" = "Grupos familiares";
 "Family groups work in the App Store version of ZenHab." = "Grupos familiares funcionam na versão do ZenHab da App Store.";
+"Family habits updated" = "Hábitos da família atualizados";
 "Family members will lose this group. The habits stay with you." = "Sua família perderá este grupo. Os hábitos ficam com você.";
+"Family updates right away" = "Família atualizada na hora";
 "Faster family groups" = "Grupos de família mais rápidos";
 "Feed" = "Alimentar";
 "Feed pet" = "Alimentar bichinho";
@@ -277,6 +300,7 @@
 "Finance" = "Finanças";
 "Finish and check off" = "Encerrar e marcar";
 "First check-in done!" = "Primeira marcação feita!";
+"First snow" = "Primeira neve";
 "First step" = "Primeiro passo";
 "First time" = "Primeira vez";
 "First year of Pro %@ off" = "Primeiro ano do Pro com %@ de desconto";
@@ -295,6 +319,7 @@
 "Free version" = "Versão gratuita";
 "Freeze" = "Congelamento";
 "Freezes this month" = "Congelamentos neste mês";
+"Fresh start" = "Novo começo";
 "Full for today" = "Satisfeito por hoje";
 "Full mood journal" = "Diário de humor completo";
 "Get Pro on your iPhone to use the timer on Apple Watch." = "Assine o Pro no iPhone para usar o timer no Apple Watch.";
@@ -429,6 +454,7 @@
 "Mark habit" = "Marcar hábito";
 "Marks a habit as done for today." = "Marca um hábito como feito hoje.";
 "Meditate" = "Meditar";
+"Meet the penguin" = "Conhecer o pinguim";
 "Message a friend" = "Mandar mensagem a um amigo";
 "Midnight" = "Meia-noite";
 "Mindful minutes" = "Minutos de atenção plena";
@@ -469,11 +495,13 @@
 "N times a week" = "N vezes por semana";
 "Name" = "Nome";
 "Never" = "Nunca";
+"New Year challenge" = "Desafio de Ano-Novo";
 "New Year offer" = "Oferta de Ano Novo";
 "New achievement!" = "Nova conquista!";
 "New app icons" = "Novos ícones do app";
 "New group" = "Novo grupo";
 "New habit" = "Novo hábito";
+"New habit in your family group" = "Novo hábito no seu grupo familiar";
 "New icons are part of Pro." = "Os novos ícones fazem parte do Pro.";
 "New schedules" = "Novas frequências";
 "New word" = "Palavra nova";
@@ -498,6 +526,7 @@
 "No habits yet" = "Ainda não há hábitos";
 "No impulse purchases" = "Sem compras por impulso";
 "No mail account" = "Nenhuma conta de e-mail";
+"No more than three in January." = "No máximo três em janeiro.";
 "No phone before bed" = "Sem celular antes de dormir";
 "No purchases found for this Apple Account." = "Nenhuma compra encontrada para esta Conta Apple.";
 "No smoking" = "Não fumar";
@@ -515,6 +544,7 @@
 "Nothing yet. Add a note by swiping a habit left on the Today screen or by pressing and holding a day in the calendar." = "Nada ainda. Adicione uma nota deslizando um hábito para a esquerda na tela Hoje ou tocando e segurando um dia no calendário.";
 "Notification" = "Notificação";
 "Notifications" = "Notificações";
+"Notifications are off, so reminders won't arrive. Turn them on in Settings." = "As notificações estão desativadas e os lembretes não chegarão. Ative-as nos Ajustes.";
 "Notifications are turned off in iOS Settings, so reminders won't arrive." = "As notificações estão desativadas nos Ajustes do iOS, então os lembretes não vão chegar.";
 "Now" = "Agora";
 "Number on the app icon" = "Número no ícone do app";
@@ -557,6 +587,8 @@
 "Paste the message into any mail app and send it to %@." = "Cole a mensagem em qualquer app de e-mail e envie para %@.";
 "Pause" = "Pausa";
 "Paused until %@" = "Em pausa até %@";
+"Penguin" = "Pinguim";
+"Penguin for your pet" = "Pinguim de estimação";
 "Per week" = "Por semana";
 "Perfect day" = "Dia perfeito";
 "Perfect days" = "Dias perfeitos";
@@ -678,6 +710,8 @@
 "Small steps every day" = "Pequenos passos todos os dias";
 "Smart reminder time" = "Horário inteligente dos lembretes";
 "Smart time" = "Horário inteligente";
+"Snowball" = "Bola de neve";
+"Snowman avatar" = "Avatar de boneco de neve";
 "Some days" = "Alguns dias";
 "Sort the Today screen by groups in Settings, and hold the Today widget to show one group." = "Organize a tela Hoje por grupos em Ajustes e toque e segure o widget Hoje para mostrar um grupo.";
 "Sparks" = "Faíscas";
@@ -696,6 +730,7 @@
 "Start timer" = "Iniciar timer";
 "Start with one check-in today. Small steps count." = "Comece com uma marcação hoje. Pequenos passos contam.";
 "Starts a countdown with a Live Activity. When time's up, the habit is checked off." = "Inicia uma contagem regressiva com Atividade ao Vivo. Quando o tempo acabar, o hábito é marcado.";
+"Starts on %@" = "Início: %@";
 "Statistics" = "Estatísticas";
 "Statistics will appear once you start checking off habits." = "As estatísticas vão aparecer quando você começar a marcar hábitos.";
 "Status" = "Status";
@@ -742,6 +777,7 @@
 "That's how a streak starts. Want a gentle reminder so you don't forget tomorrow?" = "É assim que uma sequência começa. Quer um lembrete para não esquecer amanhã?";
 "The Pro screen now lists everything it includes, and opens on the feature you tapped." = "A tela do Pro agora mostra tudo o que inclui e abre no recurso que você tocou.";
 "The backup in iCloud: %@, %@, habits: %lld. It updates by itself when you leave the app. Photos for the avatar and background aren't included." = "Backup no iCloud: %@, %@, hábitos: %lld. Ele se atualiza sozinho quando você sai do app. Fotos do avatar e do fundo não estão incluídas.";
+"The challenge is over." = "O desafio terminou.";
 "The code won't work if your friend already has Pro." = "O código não funciona se seu amigo já tiver o Pro.";
 "The free version has reached its habit limit. Open ZenHab to get Pro." = "A versão gratuita atingiu o limite de hábitos. Abra o ZenHab para assinar o Pro.";
 "The free version has up to 5 active habits." = "A versão gratuita tem até 5 hábitos ativos.";
@@ -761,6 +797,7 @@
 "The widget will update after unlocking." = "O widget será atualizado após o desbloqueio.";
 "There are no purchases yet: this switch turns Pro features on for testing." = "Ainda não há compras: este botão ativa os recursos Pro para teste.";
 "There's a backup in your iCloud from %@. Habits in it: %lld." = "Há um backup no seu iCloud de %@. Hábitos nele: %lld.";
+"This January you can still reach the reward for %lld days." = "Neste janeiro você ainda pode alcançar a recompensa de %lld dias.";
 "This group and its habits will be removed from this iPhone." = "O grupo e seus hábitos serão removidos deste iPhone.";
 "This is a pattern in your entries, not proof that the habit is the cause." = "É um padrão nos seus registros, não prova de que o hábito seja a causa.";
 "Tidy up for 10 minutes" = "Arrumar por 10 minutos";
@@ -850,6 +887,7 @@
 "When you come back to the app, it asks for %@ first." = "Quando você volta ao app, ele pede %@ primeiro.";
 "Which habit?" = "Qual hábito?";
 "Widget" = "Widget";
+"Winter background" = "Fundo de inverno";
 "With Pro, ZenHab asks for Face ID or your passcode when you open it, so your habits and journal stay private. Turn it on in Settings." = "Com o Pro, o ZenHab pede Face ID ou seu código ao abrir, para manter seus hábitos e diário privados. Ative em Ajustes.";
 "With Pro, export all check-ins with notes and mood as a table for Numbers, Excel or Google Sheets." = "Com o Pro, exporte todas as marcações com notas e humor em uma tabela para Numbers, Excel ou Planilhas Google.";
 "With Pro, give a habit a duration. The countdown runs on the Lock Screen and in the Dynamic Island and checks the habit off when time is up." = "Com o Pro, dê uma duração a um hábito. A contagem regressiva aparece na Tela Bloqueada e na Dynamic Island e marca o hábito no final.";
@@ -872,6 +910,7 @@
 "Yesterday" = "Ontem";
 "Yoga" = "Ioga";
 "You can allow or deny access to each type of data in Settings → Privacy & Security → Health → ZenHab." = "Você pode permitir ou negar o acesso a cada tipo de dado em Ajustes → Privacidade e Segurança → Saúde → ZenHab.";
+"You have the whole month, so a missed day is fine." = "Você tem o mês inteiro, então perder um dia não é problema.";
 "You usually check it off around %@" = "Você costuma marcar por volta das %@";
 "You usually check it off around %@. The reminder will move to %@." = "Você costuma marcar por volta das %@. O lembrete vai passar para %@.";
 "You're doing great!" = "Você está indo muito bem!";
@@ -892,6 +931,8 @@
 "Your pet's mood and feeding right from the Home Screen." = "O humor do seu bichinho e a alimentação direto na Tela de Início.";
 "Your photo" = "Sua foto";
 "Your plan is ready" = "Seu plano está pronto";
+"Your reward" = "Sua recompensa";
+"Your rewards" = "Suas recompensas";
 "Your week in review" = "Seu resumo da semana";
 "Your whole mood history, a monthly chart and which habits lift your mood." = "Todo o histórico de humor, um gráfico mensal e quais hábitos o melhoram.";
 "Your year in review" = "Seu resumo do ano";

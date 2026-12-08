@@ -27,6 +27,12 @@ struct RootView: View {
                 set: { if !$0 { store.updateSettings { $0.onboardingDone = true } } })
     }
 
+    /// Экран челленджа: из карточки или по ссылке события App Store. До конца онбординга не открываем.
+    private var challengeBinding: Binding<Bool> {
+        Binding(get: { DeepLink.shared.challenge && !onboardingBinding.wrappedValue },
+                set: { DeepLink.shared.challenge = $0 })
+    }
+
     var body: some View {
         TabView(selection: $selection) {
             TodayView()
@@ -90,10 +96,13 @@ struct RootView: View {
         .sheet(isPresented: $showingNewHabit) {
             HabitEditorView(habit: nil)
         }
+        .sheet(isPresented: challengeBinding) {
+            NewYearChallengeView()
+        }
         .task {
             // Тем, кто обновился, один раз показываем новые возможности.
             let settings = store.data.settings
-            if settings.onboardingDone && settings.whatsNewSeen != WhatsNewView.version {
+            if settings.onboardingDone && settings.whatsNewSeen != WhatsNewView.version && !DeepLink.shared.challenge {
                 try? await Task.sleep(for: .seconds(1))
                 showingWhatsNew = true
             }

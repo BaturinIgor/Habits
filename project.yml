@@ -16,7 +16,7 @@ packages:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.7.3"
+    MARKETING_VERSION: "1.8.0"
     CURRENT_PROJECT_VERSION: "1"
     TARGETED_DEVICE_FAMILY: "1"
     CODE_SIGN_STYLE: Manual
@@ -33,6 +33,7 @@ targets:
     sources:
       - path: Habits
       - path: Shared
+      - path: FamilyShared
       - path: WatchShared
       - path: Localization
     entitlements:
@@ -50,6 +51,10 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSRequiresIPhoneOS: true
+        # zenhab://challenge — ссылка встроенного события App Store (1.8).
+        CFBundleURLTypes:
+          - CFBundleURLName: com.personal.habits
+            CFBundleURLSchemes: [zenhab]
         UILaunchScreen: {}
         UIApplicationSupportsIndirectInputEvents: true
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
@@ -105,6 +110,9 @@ targets:
     dependencies:
       - target: HabitsWidget
         embed: true
+      # Расширение уведомлений для семейных групп: забирает изменения родных на каждый push от iCloud.
+      - target: HabitsNotifications
+        embed: true
       # Приложение для Apple Watch лежит внутри приложения для iPhone (папка Watch).
       - target: HabitsWatch
         embed: true
@@ -143,6 +151,45 @@ targets:
         PRODUCT_NAME: HabitsWidget
         TARGETED_DEVICE_FAMILY: "1"
         PROVISIONING_PROFILE_SPECIFIER: $(WIDGET_PROFILE_NAME)
+        SKIP_INSTALL: "YES"
+
+  # Расширение уведомлений (1.7.3): iOS запускает его на каждый push от iCloud об изменениях
+  # в семейной группе, даже если приложение закрыто. Права iCloud добавляет
+  # tools/appstore/enable_family.sh в сборке для App Store.
+  HabitsNotifications:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: HabitsNotifications
+      - path: Shared
+      - path: FamilyShared
+      - path: Localization
+        excludes:
+          - "**/AppShortcuts.strings"
+    entitlements:
+      path: HabitsNotifications/HabitsNotifications.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.personal.habits
+    info:
+      path: HabitsNotifications/Info.plist
+      properties:
+        CFBundleDisplayName: ZenHab
+        CFBundleDevelopmentRegion: en
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CloudKitContainer: iCloud.com.personal.habits
+        # Право Apple прятать служебные push (по заявке). Включает enable_family.sh при FAMILY_PUSH_FILTERING=1.
+        FamilyPushFiltering: false
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.usernotifications.service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).NotificationService
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.personal.habits.notifications
+        PRODUCT_NAME: HabitsNotifications
+        TARGETED_DEVICE_FAMILY: "1"
+        PROVISIONING_PROFILE_SPECIFIER: $(NOTIFICATIONS_PROFILE_NAME)
         SKIP_INSTALL: "YES"
 
   # Приложение для Apple Watch: привычки на сегодня, отметка в одно касание, таймер (Pro).
@@ -262,6 +309,7 @@ schemes:
       targets:
         Habits: all
         HabitsWidget: all
+        HabitsNotifications: all
     run:
       config: Debug
       # Покупки в симуляторе и макетах — из локального StoreKit-конфига, без App Store Connect.
