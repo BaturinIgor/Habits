@@ -29,7 +29,7 @@
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "Una copia de tus hábitos e historial se guarda sola en tu iCloud al salir de la app. Si cambias de teléfono, no pierdes nada.";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "Una cuenta atrás en la pantalla de bloqueo y en la Dynamic Island que marca el hábito al terminar.";
 "A grown pet brings up to +5 a day" = "Una mascota crecida da hasta +5 al día";
-"A notification when someone in your family group checks off a shared habit. Their check-off also stops your reminders for it." = "Una notificación cuando alguien de tu grupo familiar marca un hábito compartido. Eso también detiene tus recordatorios.";
+"A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it." = "Una notificación cuando alguien de tu grupo familiar añade o marca un hábito compartido. Su marca también detiene tus recordatorios.";
 "A solid month. A little more and it'll be perfect." = "Un buen mes. Un poco más y será perfecto.";
 "A solid week. A little more and it'll be perfect." = "Una buena semana. Un poco más y será perfecta.";
 "A solid year. Every month makes a difference." = "Un buen año. Cada mes ha contado.";
@@ -54,6 +54,7 @@
 "Added" = "Añadido";
 "Added %@: %@, at %@." = "Añadido «%@»: %@, a las %@.";
 "Added %@: %@." = "Añadido «%@»: %@.";
+"Added by %@" = "Añadido por %@";
 "Adopt" = "Adoptar";
 "Adopt a pet" = "Adopta una mascota";
 "Advanced" = "Avanzado";
@@ -487,6 +488,7 @@
 "New app icons" = "Nuevos iconos";
 "New group" = "Nuevo grupo";
 "New habit" = "Nuevo hábito";
+"New habit in your family group" = "Nuevo hábito en tu grupo familiar";
 "New icons are part of Pro." = "Los nuevos iconos son parte de Pro.";
 "New schedules" = "Nuevos horarios";
 "New word" = "Palabra nueva";

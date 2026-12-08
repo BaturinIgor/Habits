@@ -29,7 +29,7 @@
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "Una copia delle tue abitudini e della cronologia viene salvata da sola nel tuo iCloud quando esci dall'app. Cambiando telefono non perdi nulla.";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "Un conto alla rovescia sulla schermata di blocco e nella Dynamic Island che spunta l'abitudine allo scadere del tempo.";
 "A grown pet brings up to +5 a day" = "Un cucciolo cresciuto porta fino a +5 al giorno";
-"A notification when someone in your family group checks off a shared habit. Their check-off also stops your reminders for it." = "Una notifica quando qualcuno del tuo gruppo famiglia segna un'abitudine condivisa. Questo ferma anche i tuoi promemoria.";
+"A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it." = "Una notifica quando qualcuno del tuo gruppo famiglia aggiunge o segna un'abitudine condivisa. La spunta ferma anche i tuoi promemoria.";
 "A solid month. A little more and it'll be perfect." = "Un buon mese. Ancora un po' e sarà perfetto.";
 "A solid week. A little more and it'll be perfect." = "Una buona settimana. Ancora un po' e sarà perfetta.";
 "A solid year. Every month makes a difference." = "Un buon anno. Ogni mese ha fatto la differenza.";
@@ -54,6 +54,7 @@
 "Added" = "Aggiunta";
 "Added %@: %@, at %@." = "“%@” aggiunto: %@, alle %@.";
 "Added %@: %@." = "“%@” aggiunto: %@.";
+"Added by %@" = "Aggiunta da %@";
 "Adopt" = "Adotta";
 "Adopt a pet" = "Adotta un cucciolo";
 "Advanced" = "Avanzato";
@@ -487,6 +488,7 @@
 "New app icons" = "Nuove icone dell'app";
 "New group" = "Nuovo gruppo";
 "New habit" = "Nuova abitudine";
+"New habit in your family group" = "Nuova abitudine nel tuo gruppo famiglia";
 "New icons are part of Pro." = "Le nuove icone fanno parte di Pro.";
 "New schedules" = "Nuove frequenze";
 "New word" = "Parola nuova";

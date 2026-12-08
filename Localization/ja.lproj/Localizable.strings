@@ -29,7 +29,7 @@
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "アプリを閉じると、習慣と履歴のコピーが自動で iCloud に保存されます。機種変更でもデータは失われません。";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "ロック画面とDynamic Islandでカウントダウンし、時間になると習慣を自動でチェックします。";
 "A grown pet brings up to +5 a day" = "育ったペットは1日最大 +5 くれます";
-"A notification when someone in your family group checks off a shared habit. Their check-off also stops your reminders for it." = "家族グループの誰かが共有の習慣をチェックすると通知します。あなたへのリマインダーも止まります。";
+"A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it." = "家族グループの誰かが共有の習慣を追加またはチェックすると通知します。チェックされると、あなたへのリマインダーも止まります。";
 "A solid month. A little more and it'll be perfect." = "いい1か月でした。あと少しで完璧です。";
 "A solid week. A little more and it'll be perfect." = "いい1週間でした。あと少しで完璧です。";
 "A solid year. Every month makes a difference." = "いい1年でした。毎月の積み重ねが力になっています。";
@@ -54,6 +54,7 @@
 "Added" = "追加済み";
 "Added %@: %@, at %@." = "「%@」を追加しました：%@、%@。";
 "Added %@: %@." = "「%@」を追加しました：%@。";
+"Added by %@" = "追加した人：%@";
 "Adopt" = "迎える";
 "Adopt a pet" = "ペットを迎えよう";
 "Advanced" = "上級";
@@ -487,6 +488,7 @@
 "New app icons" = "新しいアプリアイコン";
 "New group" = "新しいグループ";
 "New habit" = "新しい習慣";
+"New habit in your family group" = "家族グループに新しい習慣があります";
 "New icons are part of Pro." = "新しいアイコンはProの機能です。";
 "New schedules" = "新しいスケジュール";
 "New word" = "新しい単語";

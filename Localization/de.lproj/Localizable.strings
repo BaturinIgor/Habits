@@ -29,7 +29,7 @@
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "Eine Kopie deiner Gewohnheiten und deines Verlaufs wird automatisch in deiner iCloud gespeichert, wenn du die App verlässt. So geht beim Handywechsel nichts verloren.";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "Ein Countdown auf dem Sperrbildschirm und in der Dynamic Island, der die Gewohnheit abhakt, wenn die Zeit um ist.";
 "A grown pet brings up to +5 a day" = "Ein großes Haustier bringt bis zu +5 am Tag";
-"A notification when someone in your family group checks off a shared habit. Their check-off also stops your reminders for it." = "Eine Mitteilung, wenn jemand aus deiner Familiengruppe eine gemeinsame Gewohnheit abhakt. Das stoppt auch deine Erinnerungen daran.";
+"A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it." = "Eine Mitteilung, wenn jemand aus deiner Familiengruppe eine gemeinsame Gewohnheit hinzufügt oder abhakt. Das Abhaken stoppt auch deine Erinnerungen daran.";
 "A solid month. A little more and it'll be perfect." = "Ein solider Monat. Noch ein bisschen, dann ist er perfekt.";
 "A solid week. A little more and it'll be perfect." = "Eine solide Woche. Noch ein bisschen, dann ist sie perfekt.";
 "A solid year. Every month makes a difference." = "Ein solides Jahr. Jeder Monat hat etwas bewirkt.";
@@ -54,6 +54,7 @@
 "Added" = "Hinzugefügt";
 "Added %@: %@, at %@." = "„%@“ hinzugefügt: %@, um %@.";
 "Added %@: %@." = "„%@“ hinzugefügt: %@.";
+"Added by %@" = "Hinzugefügt von %@";
 "Adopt" = "Aufnehmen";
 "Adopt a pet" = "Hol dir ein Haustier";
 "Advanced" = "Fortgeschritten";
@@ -487,6 +488,7 @@
 "New app icons" = "Neue App-Symbole";
 "New group" = "Neue Gruppe";
 "New habit" = "Neue Gewohnheit";
+"New habit in your family group" = "Neue Gewohnheit in deiner Familiengruppe";
 "New icons are part of Pro." = "Neue Symbole gehören zu Pro.";
 "New schedules" = "Neue Zeitpläne";
 "New word" = "Neues Wort";

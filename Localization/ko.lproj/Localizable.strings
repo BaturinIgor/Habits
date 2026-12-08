@@ -29,7 +29,7 @@
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "앱을 나가면 습관과 기록의 사본이 자동으로 iCloud에 저장돼요. 휴대폰을 바꿔도 잃어버리지 않아요.";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "잠금 화면과 Dynamic Island에 카운트다운이 표시되고, 시간이 끝나면 습관이 자동으로 체크돼요.";
 "A grown pet brings up to +5 a day" = "자란 펫은 하루 최대 +5를 가져와요";
-"A notification when someone in your family group checks off a shared habit. Their check-off also stops your reminders for it." = "가족 그룹의 누군가가 공유 습관을 체크하면 알려 드려요. 내 알림도 함께 멈춰요.";
+"A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it." = "가족 그룹의 누군가가 공유 습관을 추가하거나 체크하면 알려 드려요. 체크하면 내 알림도 함께 멈춰요.";
 "A solid month. A little more and it'll be perfect." = "좋은 한 달이었어요. 조금만 더 하면 완벽해요.";
 "A solid week. A little more and it'll be perfect." = "좋은 한 주였어요. 조금만 더 하면 완벽해요.";
 "A solid year. Every month makes a difference." = "좋은 한 해였어요. 매달이 의미 있었어요.";
@@ -54,6 +54,7 @@
 "Added" = "추가됨";
 "Added %@: %@, at %@." = "'%@' 추가됨: %@, %@.";
 "Added %@: %@." = "'%@' 추가됨: %@.";
+"Added by %@" = "%@님이 추가함";
 "Adopt" = "데려오기";
 "Adopt a pet" = "펫을 데려와요";
 "Advanced" = "고급";
@@ -487,6 +488,7 @@
 "New app icons" = "새 앱 아이콘";
 "New group" = "새 그룹";
 "New habit" = "새 습관";
+"New habit in your family group" = "가족 그룹에 새 습관이 생겼어요";
 "New icons are part of Pro." = "새 아이콘은 Pro에 포함돼요.";
 "New schedules" = "새 일정";
 "New word" = "새 단어";

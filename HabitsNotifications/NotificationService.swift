@@ -56,31 +56,43 @@ enum FamilyAlertText {
     }
 
     static func content(for result: FamilyPull.Result, original: UNNotificationContent) async -> UNNotificationContent {
-        guard result.settings.familyAlerts, !result.marks.isEmpty else {
+        let all = result.added + result.marks
+        guard result.settings.familyAlerts, !all.isEmpty else {
             await removeOldQuiet()
             return quiet(original: original)
         }
         let content = UNMutableNotificationContent()
-        let titles = result.marks.map { mark -> String in
+        content.title = all.map { mark -> String in
             if case .emoji(let emoji) = mark.habit.icon { return "\(emoji) \(mark.habit.name)" }
             return mark.habit.name
+        }.joined(separator: ", ")
+        var lines: [String] = []
+        if !result.added.isEmpty {
+            let people = names(result.added)
+            lines.append(people.isEmpty
+                ? String(localized: "New habit in your family group")
+                : String(localized: "Added by \(people)"))
         }
-        content.title = titles.joined(separator: ", ")
-        let people = Array(Set(result.marks.compactMap(\.by))).sorted()
-        if people.isEmpty {
-            content.body = String(localized: "Checked off in your family group")
-        } else {
-            content.body = String(localized: "Checked off by \(people.joined(separator: ", "))")
+        if !result.marks.isEmpty {
+            let people = names(result.marks)
+            lines.append(people.isEmpty
+                ? String(localized: "Checked off in your family group")
+                : String(localized: "Checked off by \(people)"))
         }
+        content.body = lines.joined(separator: "\n")
         content.sound = .default
         content.threadIdentifier = FamilyCloud.marksThread
         content.interruptionLevel = .active
         var info = original.userInfo
-        if result.marks.count == 1 {
-            info["habitID"] = result.marks[0].habit.id.uuidString
+        if all.count == 1 {
+            info["habitID"] = all[0].habit.id.uuidString
         }
         content.userInfo = info
         return content
+    }
+
+    private static func names(_ marks: [FamilyPull.Mark]) -> String {
+        Set(marks.compactMap(\.by)).sorted().joined(separator: ", ")
     }
 
     /// Служебное обновление (правка привычки, своя отметка с другого устройства, отключённые уведомления).

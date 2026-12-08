@@ -17,6 +17,8 @@ enum FamilyPull {
 
     struct Result {
         var marks: [Mark] = []
+        /// Привычки, которые родные добавили в группу.
+        var added: [Mark] = []
         var settings = AppSettings()
     }
 
@@ -47,8 +49,20 @@ enum FamilyPull {
             anyChanges = true
 
             let before = data.checkIns
+            let knownHabits = Set(data.habits.map(\.id))
             var updated = data
             let fromCloud = FamilyCloud.applyChanges(fetched, groupID: groupID, lastSynced: state.synced, to: &updated)
+
+            for record in fetched.changed where record.recordType == FamilyCloud.RecordType.habit {
+                let name = record.recordID.recordName
+                guard fromCloud.contains(name),
+                      let habit = updated.habits.first(where: { FamilyCloud.habitName($0.id) == name }),
+                      !knownHabits.contains(habit.id) else { continue }
+                let author = authorName(of: record, family: family, me: me)
+                if let author, author == me { continue }
+                let by = await displayName(of: author, groupID: groupID, family: family, database: database)
+                result.added.append(Mark(habit: habit, by: by))
+            }
 
             for record in fetched.changed where record.recordType == FamilyCloud.RecordType.checkIn {
                 let name = record.recordID.recordName
@@ -59,11 +73,7 @@ enum FamilyPull {
                 guard parts.count == 2, parts[1] == today,
                       let habitID = UUID(uuidString: parts[0]),
                       let habit = updated.habits.first(where: { $0.id == habitID }) else { continue }
-                // В зоне владельца его собственные правки подписаны как «__defaultOwner__».
-                var author = record.lastModifiedUserRecordID?.recordName
-                if author == CKCurrentUserDefaultName {
-                    author = family.isOwner ? me : family.ownerName
-                }
+                let author = authorName(of: record, family: family, me: me)
                 // Своя отметка с другого устройства: сообщать не о чем.
                 if let author, author == me { continue }
                 let by = await displayName(of: author, groupID: groupID, family: family, database: database)
@@ -112,6 +122,13 @@ enum FamilyPull {
     }
 
     // MARK: Кто отметил
+
+    /// В зоне владельца его собственные правки подписаны как «__defaultOwner__».
+    private static func authorName(of record: CKRecord, family: FamilyShare, me: String?) -> String? {
+        let author = record.lastModifiedUserRecordID?.recordName
+        guard author == CKCurrentUserDefaultName else { return author }
+        return family.isOwner ? me : family.ownerName
+    }
 
     private static let myRecordKey = "familyMyRecordName"
     private static let namesKey = "familyMemberNames"

@@ -29,7 +29,7 @@
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "Uygulamadan çıktığında alışkanlıklarının ve geçmişinin bir kopyası iCloud'una kendiliğinden kaydedilir. Telefon değiştirince hiçbir şey kaybolmaz.";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "Kilit Ekranı'nda ve Dynamic Island'da geri sayım; süre dolunca alışkanlık kendiliğinden işaretlenir.";
 "A grown pet brings up to +5 a day" = "Büyümüş evcil hayvan günde +5'e kadar getirir";
-"A notification when someone in your family group checks off a shared habit. Their check-off also stops your reminders for it." = "Aile grubundan biri ortak bir alışkanlığı işaretlediğinde bildirim. Bu, o alışkanlık için hatırlatıcılarını da durdurur.";
+"A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it." = "Aile grubundan biri ortak bir alışkanlık eklediğinde veya işaretlediğinde bildirim gelir. İşaretlemesi senin hatırlatıcılarını da durdurur.";
 "A solid month. A little more and it'll be perfect." = "İyi bir ay. Biraz daha ve mükemmel olacak.";
 "A solid week. A little more and it'll be perfect." = "İyi bir hafta. Biraz daha ve mükemmel olacak.";
 "A solid year. Every month makes a difference." = "İyi bir yıl. Her ay bir fark yarattı.";
@@ -54,6 +54,7 @@
 "Added" = "Eklendi";
 "Added %@: %@, at %@." = "“%@” eklendi: %@, saat %@.";
 "Added %@: %@." = "“%@” eklendi: %@.";
+"Added by %@" = "Ekleyen: %@";
 "Adopt" = "Sahiplen";
 "Adopt a pet" = "Evcil hayvan sahiplen";
 "Advanced" = "İleri";
@@ -487,6 +488,7 @@
 "New app icons" = "Yeni uygulama simgeleri";
 "New group" = "Yeni grup";
 "New habit" = "Yeni alışkanlık";
+"New habit in your family group" = "Aile grubunda yeni alışkanlık";
 "New icons are part of Pro." = "Yeni simgeler Pro'ya dahildir.";
 "New schedules" = "Yeni programlar";
 "New word" = "Yeni kelime";

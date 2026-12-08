@@ -29,7 +29,7 @@
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "ऐप से बाहर जाने पर आपकी आदतों और इतिहास की कॉपी अपने आप आपके iCloud में सेव हो जाती है, ताकि फ़ोन बदलने पर कुछ न खोए।";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "लॉक स्क्रीन और Dynamic Island पर उलटी गिनती, जो समय पूरा होने पर आदत पर निशान लगा देती है।";
 "A grown pet brings up to +5 a day" = "बड़ा पालतू रोज़ +5 तक लाता है";
-"A notification when someone in your family group checks off a shared habit. Their check-off also stops your reminders for it." = "जब परिवार समूह में कोई साझा आदत पूरी करे, तो सूचना मिलेगी। इससे उस आदत के आपके रिमाइंडर भी रुक जाते हैं।";
+"A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it." = "जब परिवार समूह में कोई साझा आदत जोड़े या पूरी करे, तो सूचना मिलेगी। पूरी होने पर उस आदत के आपके रिमाइंडर भी रुक जाते हैं।";
 "A solid month. A little more and it'll be perfect." = "अच्छा महीना। थोड़ा और, और यह परफ़ेक्ट होगा।";
 "A solid week. A little more and it'll be perfect." = "अच्छा हफ़्ता। थोड़ा और, और यह परफ़ेक्ट होगा।";
 "A solid year. Every month makes a difference." = "अच्छा साल। हर महीने ने फ़र्क डाला।";
@@ -54,6 +54,7 @@
 "Added" = "जोड़ा गया";
 "Added %@: %@, at %@." = "“%@” जोड़ा गया: %@, %@ बजे।";
 "Added %@: %@." = "“%@” जोड़ा गया: %@।";
+"Added by %@" = "%@ ने जोड़ी";
 "Adopt" = "अपनाएँ";
 "Adopt a pet" = "एक पालतू अपनाएँ";
 "Advanced" = "उन्नत";
@@ -487,6 +488,7 @@
 "New app icons" = "नए ऐप आइकन";
 "New group" = "नया समूह";
 "New habit" = "नई आदत";
+"New habit in your family group" = "परिवार समूह में नई आदत";
 "New icons are part of Pro." = "नए आइकन Pro का हिस्सा हैं।";
 "New schedules" = "नई समय-सारणी";
 "New word" = "नया शब्द";

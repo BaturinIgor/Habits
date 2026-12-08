@@ -29,7 +29,7 @@
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "离开应用时，习惯和历史记录的副本会自动保存到你的 iCloud，换手机也不会丢失。";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "锁定屏幕和灵动岛上的倒计时，时间到了自动打卡。";
 "A grown pet brings up to +5 a day" = "长大的宠物每天最多带来 +5";
-"A notification when someone in your family group checks off a shared habit. Their check-off also stops your reminders for it." = "家庭群组中有人完成共享习惯时通知你。对方打卡后，你的相关提醒也会停止。";
+"A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it." = "家庭群组中有人添加或完成共享习惯时通知你。对方打卡后，你的相关提醒也会停止。";
 "A solid month. A little more and it'll be perfect." = "不错的一个月，再加把劲就完美了。";
 "A solid week. A little more and it'll be perfect." = "不错的一周，再加把劲就完美了。";
 "A solid year. Every month makes a difference." = "不错的一年，每个月都有收获。";
@@ -54,6 +54,7 @@
 "Added" = "已添加";
 "Added %@: %@, at %@." = "已添加“%@”：%@，%@。";
 "Added %@: %@." = "已添加“%@”：%@。";
+"Added by %@" = "添加者：%@";
 "Adopt" = "领养";
 "Adopt a pet" = "领养一只宠物";
 "Advanced" = "高级";
@@ -487,6 +488,7 @@
 "New app icons" = "新的应用图标";
 "New group" = "新分组";
 "New habit" = "新习惯";
+"New habit in your family group" = "家庭群组中有新习惯";
 "New icons are part of Pro." = "新图标属于 Pro。";
 "New schedules" = "新的频率";
 "New word" = "新单词";

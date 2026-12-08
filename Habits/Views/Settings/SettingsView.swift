@@ -391,7 +391,7 @@ struct NotificationSettingsView: View {
                         Label("Family check-offs", systemImage: "person.2.fill")
                     }
                 } footer: {
-                    Text("A notification when someone in your family group checks off a shared habit. Their check-off also stops your reminders for it.")
+                    Text("A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it.")
                 }
             }
 

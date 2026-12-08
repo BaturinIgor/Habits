@@ -29,7 +29,7 @@
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "Копия привычек и истории сама сохраняется в твой iCloud, когда ты выходишь из приложения. При смене телефона ничего не потеряется.";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "Обратный отсчёт на экране блокировки и в Dynamic Island, а когда время выйдет, привычка отметится сама.";
 "A grown pet brings up to +5 a day" = "Подросший питомец приносит до +5 в день";
-"A notification when someone in your family group checks off a shared habit. Their check-off also stops your reminders for it." = "Уведомление, когда кто-то из семейной группы отмечает общую привычку. Его отметка также останавливает твои напоминания о ней.";
+"A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it." = "Уведомление, когда кто-то из семейной группы добавляет или отмечает общую привычку. Его отметка также останавливает твои напоминания о ней.";
 "A solid month. A little more and it'll be perfect." = "Хороший месяц. Ещё чуть-чуть, и будет идеально.";
 "A solid week. A little more and it'll be perfect." = "Хорошая неделя. Ещё чуть-чуть, и будет идеально.";
 "A solid year. Every month makes a difference." = "Хороший год. Каждый месяц был не зря.";
@@ -54,6 +54,7 @@
 "Added" = "Добавлено";
 "Added %@: %@, at %@." = "Добавил «%@»: %@, в %@.";
 "Added %@: %@." = "Добавил «%@»: %@.";
+"Added by %@" = "Добавил(а): %@";
 "Adopt" = "Завести";
 "Adopt a pet" = "Заведи питомца";
 "Advanced" = "Продвинутый";
@@ -487,6 +488,7 @@
 "New app icons" = "Новые иконки приложения";
 "New group" = "Новая группа";
 "New habit" = "Новая привычка";
+"New habit in your family group" = "Новая привычка в семейной группе";
 "New icons are part of Pro." = "Новые иконки входят в Pro.";
 "New schedules" = "Новые расписания";
 "New word" = "Новое слово";

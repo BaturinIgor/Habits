@@ -29,7 +29,7 @@
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "Salinan kebiasaan dan riwayatmu tersimpan otomatis ke iCloud saat kamu keluar dari aplikasi, jadi tidak ada yang hilang saat ganti ponsel.";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "Hitung mundur di Layar Terkunci dan Dynamic Island yang mencentang kebiasaan saat waktunya habis.";
 "A grown pet brings up to +5 a day" = "Hewan yang sudah besar memberi hingga +5 per hari";
-"A notification when someone in your family group checks off a shared habit. Their check-off also stops your reminders for it." = "Notifikasi saat seseorang di grup keluargamu mencentang kebiasaan bersama. Ini juga menghentikan pengingatmu untuk kebiasaan itu.";
+"A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it." = "Notifikasi saat seseorang di grup keluargamu menambahkan atau mencentang kebiasaan bersama. Centangnya juga menghentikan pengingatmu.";
 "A solid month. A little more and it'll be perfect." = "Bulan yang bagus. Sedikit lagi dan akan sempurna.";
 "A solid week. A little more and it'll be perfect." = "Minggu yang bagus. Sedikit lagi dan akan sempurna.";
 "A solid year. Every month makes a difference." = "Tahun yang bagus. Setiap bulan membawa perubahan.";
@@ -54,6 +54,7 @@
 "Added" = "Ditambahkan";
 "Added %@: %@, at %@." = "“%@” ditambahkan: %@, pukul %@.";
 "Added %@: %@." = "“%@” ditambahkan: %@.";
+"Added by %@" = "Ditambahkan oleh %@";
 "Adopt" = "Adopsi";
 "Adopt a pet" = "Adopsi hewan";
 "Advanced" = "Mahir";
@@ -487,6 +488,7 @@
 "New app icons" = "Ikon aplikasi baru";
 "New group" = "Grup baru";
 "New habit" = "Kebiasaan baru";
+"New habit in your family group" = "Kebiasaan baru di grup keluargamu";
 "New icons are part of Pro." = "Ikon baru termasuk dalam Pro.";
 "New schedules" = "Jadwal baru";
 "New word" = "Kata baru";

@@ -935,4 +935,6 @@ Family habits updated||Nawyki rodziny zaktualizowane
 Checked off in your family group||Odhaczone w grupie rodzinnej
 Checked off by %@||Odhaczył(a): %@
 Family check-offs||Odhaczenia rodziny
-A notification when someone in your family group checks off a shared habit. Their check-off also stops your reminders for it.||Powiadomienie, gdy ktoś z grupy rodzinnej odhaczy wspólny nawyk. To zatrzymuje też twoje przypomnienia o nim.
+A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it.||Powiadomienie, gdy ktoś z grupy rodzinnej doda lub odhaczy wspólny nawyk. Odhaczenie zatrzymuje też twoje przypomnienia.
+Added by %@||Dodane przez: %@
+New habit in your family group||Nowy nawyk w grupie rodzinnej

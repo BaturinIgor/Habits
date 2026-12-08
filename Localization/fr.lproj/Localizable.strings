@@ -29,7 +29,7 @@
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "Une copie de tes habitudes et de ton historique est enregistrée automatiquement dans ton iCloud quand tu quittes l'app. Rien n'est perdu si tu changes de téléphone.";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "Un compte à rebours sur l'écran verrouillé et dans la Dynamic Island qui coche l'habitude à la fin.";
 "A grown pet brings up to +5 a day" = "Un compagnon qui grandit rapporte jusqu'à +5 par jour";
-"A notification when someone in your family group checks off a shared habit. Their check-off also stops your reminders for it." = "Une notification quand un membre de ton groupe familial valide une habitude partagée. Cela arrête aussi tes rappels pour celle-ci.";
+"A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it." = "Une notification quand un membre de ton groupe familial ajoute ou valide une habitude partagée. Sa validation arrête aussi tes rappels pour celle-ci.";
 "A solid month. A little more and it'll be perfect." = "Un bon mois. Encore un petit effort et ce sera parfait.";
 "A solid week. A little more and it'll be perfect." = "Une bonne semaine. Encore un petit effort et ce sera parfait.";
 "A solid year. Every month makes a difference." = "Une bonne année. Chaque mois a compté.";
@@ -54,6 +54,7 @@
 "Added" = "Ajoutée";
 "Added %@: %@, at %@." = "« %@ » ajouté : %@, à %@.";
 "Added %@: %@." = "« %@ » ajouté : %@.";
+"Added by %@" = "Ajoutée par %@";
 "Adopt" = "Adopter";
 "Adopt a pet" = "Adopte un compagnon";
 "Advanced" = "Avancé";
@@ -487,6 +488,7 @@
 "New app icons" = "Nouvelles icônes";
 "New group" = "Nouveau groupe";
 "New habit" = "Nouvelle habitude";
+"New habit in your family group" = "Nouvelle habitude dans ton groupe familial";
 "New icons are part of Pro." = "Les nouvelles icônes font partie de Pro.";
 "New schedules" = "Nouveaux rythmes";
 "New word" = "Nouveau mot";

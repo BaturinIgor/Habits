@@ -935,4 +935,6 @@ Family habits updated||Abitudini di famiglia aggiornate
 Checked off in your family group||Segnato nel tuo gruppo famiglia
 Checked off by %@||Segnato da %@
 Family check-offs||Spunte della famiglia
-A notification when someone in your family group checks off a shared habit. Their check-off also stops your reminders for it.||Una notifica quando qualcuno del tuo gruppo famiglia segna un'abitudine condivisa. Questo ferma anche i tuoi promemoria.
+A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it.||Una notifica quando qualcuno del tuo gruppo famiglia aggiunge o segna un'abitudine condivisa. La spunta ferma anche i tuoi promemoria.
+Added by %@||Aggiunta da %@
+New habit in your family group||Nuova abitudine nel tuo gruppo famiglia
