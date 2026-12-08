@@ -544,6 +544,7 @@
 "Nothing yet. Add a note by swiping a habit left on the Today screen or by pressing and holding a day in the calendar." = "Noch nichts. Füge eine Notiz hinzu, indem du eine Gewohnheit auf dem Startbildschirm nach links wischst oder einen Tag im Kalender gedrückt hältst.";
 "Notification" = "Mitteilung";
 "Notifications" = "Mitteilungen";
+"Notifications are off, so reminders won't arrive. Turn them on in Settings." = "Mitteilungen sind aus, Erinnerungen kommen nicht an. Aktiviere sie in den Einstellungen.";
 "Notifications are turned off in iOS Settings, so reminders won't arrive." = "Mitteilungen sind in den iOS-Einstellungen deaktiviert, daher kommen keine Erinnerungen an.";
 "Now" = "Jetzt";
 "Number on the app icon" = "Zahl auf dem App-Symbol";

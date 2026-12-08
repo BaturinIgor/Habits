@@ -544,6 +544,7 @@
 "Nothing yet. Add a note by swiping a habit left on the Today screen or by pressing and holding a day in the calendar." = "暂无内容。在“今天”页向左滑动习惯，或长按日历中的某天即可添加备注。";
 "Notification" = "通知";
 "Notifications" = "通知";
+"Notifications are off, so reminders won't arrive. Turn them on in Settings." = "通知已关闭，收不到提醒。请在设置中开启。";
 "Notifications are turned off in iOS Settings, so reminders won't arrive." = "iOS 设置中已关闭通知，因此不会收到提醒。";
 "Now" = "当前";
 "Number on the app icon" = "应用图标上的数字";

@@ -544,6 +544,7 @@
 "Nothing yet. Add a note by swiping a habit left on the Today screen or by pressing and holding a day in the calendar." = "まだありません。「今日」画面で習慣を左にスワイプするか、カレンダーの日を長押ししてメモを追加できます。";
 "Notification" = "通知";
 "Notifications" = "通知";
+"Notifications are off, so reminders won't arrive. Turn them on in Settings." = "通知がオフのためリマインダーは届きません。設定でオンにしてください。";
 "Notifications are turned off in iOS Settings, so reminders won't arrive." = "iOSの設定で通知がオフのため、リマインダーは届きません。";
 "Now" = "現在";
 "Number on the app icon" = "アプリアイコンのバッジ";

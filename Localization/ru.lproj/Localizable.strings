@@ -544,6 +544,7 @@
 "Nothing yet. Add a note by swiping a habit left on the Today screen or by pressing and holding a day in the calendar." = "Пока пусто. Добавь заметку, смахнув привычку влево на главном экране, или удерживая день в календаре.";
 "Notification" = "Уведомление";
 "Notifications" = "Уведомления";
+"Notifications are off, so reminders won't arrive. Turn them on in Settings." = "Уведомления выключены, напоминания не придут. Включи их в настройках.";
 "Notifications are turned off in iOS Settings, so reminders won't arrive." = "Уведомления выключены в настройках iOS, поэтому напоминания не придут.";
 "Now" = "Сейчас";
 "Number on the app icon" = "Число на иконке приложения";

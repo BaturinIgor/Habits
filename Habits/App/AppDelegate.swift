@@ -40,7 +40,25 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         // (LiveActivityIntent) и сразу уходят родным.
         IntentHooks.afterMark = {
             HabitStore.shared.reloadFromDisk()
-            await FamilySync.shared.syncAll(reload: false)
+            // Кнопка в виджете не должна ждать сеть: ждём недолго, отправка продолжается в фоне.
+            let app = UIApplication.shared
+            var taskID = UIBackgroundTaskIdentifier.invalid
+            var finished = false
+            func end() {
+                if taskID != .invalid {
+                    app.endBackgroundTask(taskID)
+                    taskID = .invalid
+                }
+            }
+            taskID = app.beginBackgroundTask(withName: "FamilySyncIntent") { end() }
+            Task { @MainActor in
+                await FamilySync.shared.syncAll(reload: false)
+                finished = true
+                end()
+            }
+            for _ in 0..<30 where !finished {
+                try? await Task.sleep(for: .milliseconds(100))
+            }
         }
         return true
     }
@@ -67,6 +85,12 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
             return
         }
         Task { @MainActor in
+            // В фоне изменения забирает расширение уведомлений, если ему есть на чём запуститься.
+            let status = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
+            if status == .authorized && UIApplication.shared.applicationState == .background {
+                completionHandler(.noData)
+                return
+            }
             await FamilySync.shared.syncAll()
             completionHandler(.newData)
         }

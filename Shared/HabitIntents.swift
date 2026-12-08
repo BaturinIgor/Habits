@@ -22,12 +22,14 @@ struct ToggleHabitIntent: AppIntent, LiveActivityIntent {
     }
 
     func perform() async throws -> some IntentResult {
-        guard let uuid = UUID(uuidString: habitID),
-              var data = DataFile.loadIfAvailable() else {
-            return .result()
+        guard let uuid = UUID(uuidString: habitID) else { return .result() }
+        let saved: AppData? = DataFile.locked {
+            guard var data = DataFile.loadIfAvailable() else { return nil }
+            data.tap(habitID: uuid, day: day)
+            DataFile.save(data)
+            return data
         }
-        data.tap(habitID: uuid, day: day)
-        DataFile.save(data)
+        guard let data = saved else { return .result() }
         WidgetCenter.shared.reloadAllTimelines()
         await NotificationPlanner.clearDelivered(habitID: uuid, day: day)
         await NotificationPlanner.reschedule(data: data)

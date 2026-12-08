@@ -544,6 +544,7 @@
 "Nothing yet. Add a note by swiping a habit left on the Today screen or by pressing and holding a day in the calendar." = "अभी कुछ नहीं। आज स्क्रीन पर आदत को बाएँ स्वाइप करके या कैलेंडर में किसी दिन को दबाकर रखकर नोट जोड़ें।";
 "Notification" = "सूचना";
 "Notifications" = "सूचनाएँ";
+"Notifications are off, so reminders won't arrive. Turn them on in Settings." = "सूचनाएँ बंद हैं, रिमाइंडर नहीं आएँगे। सेटिंग्स में चालू करें।";
 "Notifications are turned off in iOS Settings, so reminders won't arrive." = "iOS सेटिंग्स में सूचनाएँ बंद हैं, इसलिए रिमाइंडर नहीं आएँगे।";
 "Now" = "अभी";
 "Number on the app icon" = "ऐप आइकन पर संख्या";

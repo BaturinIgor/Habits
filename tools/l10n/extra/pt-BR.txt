@@ -956,3 +956,4 @@ Check off a habit on 21 days in January and get a penguin. There are rewards at 
 Family updates right away||Família atualizada na hora
 Check-offs reach your family group even when the app is closed. You get a notification about check-offs and new habits.||As marcações chegam ao grupo familiar mesmo com o app fechado. Você recebe avisos de marcações e hábitos novos.
 Your rewards||Suas recompensas
+Notifications are off, so reminders won't arrive. Turn them on in Settings.||As notificações estão desativadas e os lembretes não chegarão. Ative-as nos Ajustes.

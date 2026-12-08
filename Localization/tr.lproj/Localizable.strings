@@ -544,6 +544,7 @@
 "Nothing yet. Add a note by swiping a habit left on the Today screen or by pressing and holding a day in the calendar." = "Henüz bir şey yok. Bugün ekranında bir alışkanlığı sola kaydırarak veya takvimde bir güne basılı tutarak not ekle.";
 "Notification" = "Bildirim";
 "Notifications" = "Bildirimler";
+"Notifications are off, so reminders won't arrive. Turn them on in Settings." = "Bildirimler kapalı, hatırlatıcılar gelmeyecek. Ayarlardan aç.";
 "Notifications are turned off in iOS Settings, so reminders won't arrive." = "Bildirimler iOS Ayarları'nda kapalı, bu yüzden hatırlatmalar gelmeyecek.";
 "Now" = "Şimdi";
 "Number on the app icon" = "Uygulama simgesinde sayı";

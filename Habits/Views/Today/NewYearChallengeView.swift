@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 
 private let frost = LinearGradient(
     colors: [Color(red: 0.25, green: 0.45, blue: 0.95), Color(red: 0.35, green: 0.75, blue: 0.95)],
@@ -55,6 +56,7 @@ struct NewYearChallengeView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     @State private var showingPet = false
+    @State private var notificationsDenied = false
 
     var body: some View {
         let state = NewYearChallenge.state(store.data)
@@ -94,7 +96,7 @@ struct NewYearChallengeView: View {
         VStack(spacing: 10) {
             // Награда сразу видна: пингвин радуется, когда челлендж пройден.
             if let style = PetStyle.style(for: NewYearChallenge.petID) {
-                PetArtView(style: style, stage: 1, mood: .happy, size: 150)
+                PetArtView(style: style, stage: 2, mood: .happy, size: 150)
                     .accessibilityHidden(true)
             }
             Text("New Year challenge")
@@ -149,12 +151,20 @@ struct NewYearChallengeView: View {
         Toggle(isOn: store.settingBinding(\.challengeReminders)) {
             VStack(alignment: .leading, spacing: 3) {
                 Text("Challenge reminders")
-                Text("No more than three in January.")
+                Text(notificationsDenied || !store.data.settings.remindersEnabled
+                     ? String(localized: "Notifications are off, so reminders won't arrive. Turn them on in Settings.")
+                     : String(localized: "No more than three in January."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
         }
         .card(padding: 18, cornerRadius: 24)
+        .task(id: store.data.settings.challengeReminders) {
+            if store.data.settings.challengeReminders && !TestMode.isUITest {
+                await NotificationPlanner.requestAuthorizationIfNeeded()
+            }
+            notificationsDenied = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .denied
+        }
     }
 
     private var shareButton: some View {

@@ -544,6 +544,7 @@
 "Nothing yet. Add a note by swiping a habit left on the Today screen or by pressing and holding a day in the calendar." = "아직 없어요. 오늘 화면에서 습관을 왼쪽으로 밀거나 달력의 날짜를 길게 눌러 메모를 추가하세요.";
 "Notification" = "알림";
 "Notifications" = "알림";
+"Notifications are off, so reminders won't arrive. Turn them on in Settings." = "알림이 꺼져 있어 리마인더가 오지 않아요. 설정에서 켜 주세요.";
 "Notifications are turned off in iOS Settings, so reminders won't arrive." = "iOS 설정에서 알림이 꺼져 있어 알림을 받을 수 없어요.";
 "Now" = "현재";
 "Number on the app icon" = "앱 아이콘 배지";

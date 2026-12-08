@@ -56,7 +56,9 @@ enum FamilyAlertText {
     }
 
     static func content(for result: FamilyPull.Result, original: UNNotificationContent) async -> UNNotificationContent {
-        let all = result.added + result.marks
+        // Привычку могли и добавить, и отметить: в заголовке она одна.
+        var seen = Set<UUID>()
+        let all = (result.added + result.marks).filter { seen.insert($0.habit.id).inserted }
         guard result.settings.familyAlerts, !all.isEmpty else {
             await removeOldQuiet()
             return quiet(original: original)

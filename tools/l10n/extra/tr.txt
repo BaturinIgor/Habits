@@ -956,3 +956,4 @@ Check off a habit on 21 days in January and get a penguin. There are rewards at 
 Family updates right away||Aile güncellemeleri anında
 Check-offs reach your family group even when the app is closed. You get a notification about check-offs and new habits.||İşaretlemeler uygulama kapalıyken de aile grubuna ulaşır. İşaretlemeler ve yeni alışkanlıklar için bildirim alırsın.
 Your rewards||Ödüllerin
+Notifications are off, so reminders won't arrive. Turn them on in Settings.||Bildirimler kapalı, hatırlatıcılar gelmeyecek. Ayarlardan aç.

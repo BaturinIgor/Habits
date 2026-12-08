@@ -159,6 +159,21 @@ enum DataFile {
         (try? FileManager.default.attributesOfItem(atPath: url.path))?[.modificationDate] as? Date
     }
 
+    /// Замок между процессами (приложение, расширение уведомлений) на «прочитал — изменил — записал».
+    /// Внутри нельзя ждать сеть: iOS убивает приложение, заснувшее с замком на общем файле.
+    static func locked<T>(_ body: () throws -> T) rethrows -> T {
+        let path = url.deletingLastPathComponent().appendingPathComponent("habits-data.lock").path
+        let descriptor = open(path, O_CREAT | O_RDWR, 0o644)
+        if descriptor >= 0 { flock(descriptor, LOCK_EX) }
+        defer {
+            if descriptor >= 0 {
+                flock(descriptor, LOCK_UN)
+                close(descriptor)
+            }
+        }
+        return try body()
+    }
+
     static func save(_ data: AppData) {
         do {
             let raw = try JSONEncoder().encode(data)

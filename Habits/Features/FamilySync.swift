@@ -72,7 +72,8 @@ final class FamilySync {
             }
             try? await Task.sleep(for: .seconds(2))
             guard !Task.isCancelled else { return }
-            await syncAll()
+            // Отдельная задача: следующая отметка отменяет только ожидание, не саму отправку.
+            await Task { await self.syncAll() }.value
         }
     }
 
@@ -89,7 +90,8 @@ final class FamilySync {
         if isSyncing {
             needsAnotherPass = true
             while isSyncing {
-                try? await Task.sleep(for: .milliseconds(200))
+                // В отменённой задаче sleep возвращается сразу: без выхода цикл занял бы главный поток.
+                do { try await Task.sleep(for: .milliseconds(200)) } catch { return }
             }
             return
         }
@@ -180,7 +182,9 @@ final class FamilySync {
         let zoneID = CKRecordZone.ID(zoneName: family.zoneName, ownerName: family.ownerName)
         let database = family.isOwner ? container.privateCloudDatabase : container.sharedCloudDatabase
         let key = FamilyCloud.stateKey(zoneID)
+        store.reloadIfChangedOnDisk()
         var state = states[key] ?? ZoneState()
+        let startToken = state.token
 
         do {
             // 1. Что изменилось в iCloud.
@@ -192,6 +196,14 @@ final class FamilySync {
                 fetched = try await FamilyCloud.fetchChanges(database: database, zoneID: zoneID, token: nil)
             }
             let token = fetched.token
+
+            // Пока шёл запрос, расширение уведомлений могло записать файл и состояние.
+            // Старой копией из памяти пользоваться нельзя: недостающие в ней записи ушли бы в iCloud как удаления.
+            store.reloadIfChangedOnDisk()
+            if states[key]?.token != startToken {
+                needsAnotherPass = true
+                return false
+            }
 
             // 2. Применяем чужие изменения. Если запись поменяли или удалили и здесь, побеждает телефон.
             // Локальные правки считаем только сейчас, после загрузки: пока шёл запрос,
@@ -402,9 +414,9 @@ final class FamilySync {
         let info = CKSubscription.NotificationInfo()
         info.alertLocalizationKey = FamilyCloud.fallbackAlertKey
         info.shouldSendMutableContent = true
-        // Без content-available: иначе приложение в фоне синхронизировалось бы одновременно
-        // с расширением и они переписывали бы файл друг за другом.
-        info.shouldSendContentAvailable = false
+        // content-available нужен тем, кто не разрешил уведомления: расширение у них не запускается.
+        // Где разрешил, приложение в фоне такой push пропускает (AppDelegate), чтобы не мешать расширению.
+        info.shouldSendContentAvailable = true
         var ok = true
         let ids = FamilyCloud.subscriptionIDs
         for (database, id) in [(container.privateCloudDatabase, ids.private), (container.sharedCloudDatabase, ids.shared)] {

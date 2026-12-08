@@ -956,3 +956,4 @@ Check off a habit on 21 days in January and get a penguin. There are rewards at 
 Family updates right away||Kabar keluarga langsung
 Check-offs reach your family group even when the app is closed. You get a notification about check-offs and new habits.||Centang sampai ke grup keluarga meski aplikasi ditutup. Kamu mendapat notifikasi soal centang dan kebiasaan baru.
 Your rewards||Hadiahmu
+Notifications are off, so reminders won't arrive. Turn them on in Settings.||Notifikasi mati, pengingat tidak akan masuk. Nyalakan di Pengaturan.
