@@ -1,0 +1,9 @@
+# Habits 1.8.0: снимки только новых и изменённых экранов (см. design/README.md).
+challenge-01-today        # карточка на «Сегодня»
+challenge-02-sheet
+challenge-03-upcoming     # до 1 января
+challenge-04-done
+challenge-05-sheet-large  # Accessibility XL
+challenge-06-sheet-bottom # награды и напоминания
+challenge-07-profile
+11-whats-new

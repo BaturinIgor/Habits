@@ -431,8 +431,8 @@ struct PetScene {
         if S.winter && stage >= 1 {
             let ny = headY + hr * 0.8, w = hr * (stage >= 2 ? 0.74 : 0.7)
             let scarf = Color(petHex: 0xe8505b), rim = Color(petHex: 0xb83743)
-            add("M\(100 + w * 0.35) \(ny + 8) l20 4 l-4 30 l-18 -3z", fill: color(scarf), stroke: Stroke(color: rim, width: 2, join: .round))
-            add("M\(100 + w * 0.35 + 1) \(ny + 27) l17 3", stroke: Stroke(color: .white, width: 4))
+            add("M\(100 + w * 0.35) \(ny) l20 4 l-3 18 l-18 -3z", fill: color(scarf), stroke: Stroke(color: rim, width: 2, join: .round))
+            add("M\(100 + w * 0.35 + 1) \(ny + 11) l17 3", stroke: Stroke(color: .white, width: 4))
             add("M\(100 - w) \(ny - 6) Q100 \(ny + 18) \(100 + w) \(ny - 6)", stroke: Stroke(color: rim, width: 16, cap: .round))
             add("M\(100 - w) \(ny - 6) Q100 \(ny + 18) \(100 + w) \(ny - 6)", stroke: Stroke(color: scarf, width: 12, cap: .round))
         }

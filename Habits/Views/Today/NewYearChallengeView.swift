@@ -172,7 +172,7 @@ struct NewYearChallengeView: View {
 
     private func reward(_ state: NewYearChallenge.State) -> some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Your reward").font(.headline)
+            Text("Your rewards").font(.headline)
             let layout = typeSize.isAccessibilitySize
                 ? AnyLayout(VStackLayout(spacing: 16)) : AnyLayout(HStackLayout(alignment: .top, spacing: 10))
             layout {

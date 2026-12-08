@@ -143,6 +143,8 @@ final class DesignCatalogUITests: XCTestCase {
         Shot(name: "challenge-03-upcoming", screen: "challenge"),
         Shot(name: "challenge-04-done", screen: "challenge", flags: ["-uitest-challenge-done"]),
         Shot(name: "challenge-05-sheet-large", screen: "challenge", flags: ["-uitest-challenge"] + xl),
+        Shot(name: "challenge-06-sheet-bottom", screen: "challenge", flags: ["-uitest-challenge"], swipes: 2),
+        Shot(name: "challenge-07-profile", screen: "profile", flags: ["-uitest-challenge"]),
         // 1.7, KAN-114 и KAN-116: крупный шрифт (Accessibility XL) и дни недели в тепловой карте
         Shot(name: "a11y-01-stats-xl", screen: "stats", flags: xl),
         Shot(name: "a11y-02-stats-scrolled-xl", screen: "stats", flags: xl, swipes: 2),

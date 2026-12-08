@@ -955,3 +955,4 @@ No more than three in January.||No máximo três em janeiro.
 Check off a habit on 21 days in January and get a penguin. There are rewards at 7 and 14 days too.||Marque um hábito em 21 dias de janeiro e ganhe um pinguim. Há recompensas também aos 7 e 14 dias.
 Family updates right away||Família atualizada na hora
 Check-offs reach your family group even when the app is closed. You get a notification about check-offs and new habits.||As marcações chegam ao grupo familiar mesmo com o app fechado. Você recebe avisos de marcações e hábitos novos.
+Your rewards||Suas recompensas

@@ -89,6 +89,6 @@ Privacy Policy: https://baturinigor.github.io/Habits/privacy.html
 Available in 14 languages: English, Russian, German, French, Spanish, Portuguese, Italian, Turkish, Polish, Indonesian, Chinese, Japanese, Korean and Hindi.
 
 ## What's New
-• New Year offer: from December 20 to January 10, your first year of ZenHab Pro is 50% off.
-• New Pro screen: plans and prices at a glance.
-• Small improvements and fixes.
+• New Year challenge: check off a habit on 21 days in January and get a penguin. Rewards at 7 and 14 days too.
+• Family groups: check-offs reach your family even when the app is closed, with notifications about check-offs and new habits.
+• Pro owners no longer see PRO badges.

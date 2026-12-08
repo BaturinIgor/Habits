@@ -955,3 +955,4 @@ No more than three in January.||Tidak lebih dari tiga di Januari.
 Check off a habit on 21 days in January and get a penguin. There are rewards at 7 and 14 days too.||Centang kebiasaan selama 21 hari di Januari dan dapatkan penguin. Ada hadiah juga di hari ke-7 dan ke-14.
 Family updates right away||Kabar keluarga langsung
 Check-offs reach your family group even when the app is closed. You get a notification about check-offs and new habits.||Centang sampai ke grup keluarga meski aplikasi ditutup. Kamu mendapat notifikasi soal centang dan kebiasaan baru.
+Your rewards||Hadiahmu

@@ -955,3 +955,4 @@ No more than three in January.||Non più di tre a gennaio.
 Check off a habit on 21 days in January and get a penguin. There are rewards at 7 and 14 days too.||Spunta un'abitudine in 21 giorni di gennaio e ottieni un pinguino. Ci sono premi anche a 7 e 14 giorni.
 Family updates right away||Novità di famiglia subito
 Check-offs reach your family group even when the app is closed. You get a notification about check-offs and new habits.||Le spunte arrivano al gruppo famiglia anche ad app chiusa. Ricevi notifiche su spunte e nuove abitudini.
+Your rewards||Le tue ricompense

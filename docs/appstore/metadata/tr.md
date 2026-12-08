@@ -49,6 +49,6 @@ Kullanım Koşulları: https://www.apple.com/legal/internet-services/itunes/dev/
 Gizlilik: https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Yılbaşı teklifi: 20 Aralık'tan 10 Ocak'a kadar ZenHab Pro'nun ilk yılı %50 indirimli.
-• Yeni Pro ekranı: planlar ve fiyatlar tek bakışta.
-• Küçük iyileştirmeler ve hata düzeltmeleri.
+• Yılbaşı meydan okuması: ocakta 21 gün alışkanlık işaretle, penguen kazan. 7. ve 14. günlerde de ödül var.
+• Aile grupları: işaretlemeler uygulama kapalıyken de ulaşır; işaretlemeler ve yeni alışkanlıklar bildirilir.
+• Pro kullanıcıları artık PRO rozetlerini görmüyor.

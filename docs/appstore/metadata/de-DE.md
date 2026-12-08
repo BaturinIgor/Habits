@@ -49,6 +49,6 @@ Nutzungsbedingungen: https://www.apple.com/legal/internet-services/itunes/dev/st
 Datenschutz: https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Neujahrsangebot: Vom 20. Dezember bis 10. Januar kostet das erste Jahr ZenHab Pro 50 % weniger.
-• Neuer Pro-Bildschirm: Tarife und Preise auf einen Blick.
-• Kleine Verbesserungen und Fehlerbehebungen.
+• Neujahrs-Challenge: Hake an 21 Tagen im Januar eine Gewohnheit ab und erhalte einen Pinguin. Belohnungen auch nach 7 und 14 Tagen.
+• Familiengruppen: Häkchen kommen auch bei geschlossener App an, mit Mitteilungen über Häkchen und neue Gewohnheiten.
+• Mit Pro sind keine PRO-Abzeichen mehr zu sehen.
