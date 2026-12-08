@@ -146,18 +146,22 @@ struct NewYearChallengeView: View {
             let layout = typeSize.isAccessibilitySize
                 ? AnyLayout(VStackLayout(spacing: 16)) : AnyLayout(HStackLayout(alignment: .top, spacing: 10))
             layout {
+                // По порядку получения: фон, снеговик, пингвин.
+                rewardTile {
+                    BackgroundSwatch(reward: Rewards.background(NewYearChallenge.backgroundID)).frame(width: 56, height: 72)
+                } label: { Text("7 days") + Text(verbatim: "\n") + Text("Winter background") }
+                rewardTile {
+                    Text(verbatim: "⛄️").font(.system(size: 52)).frame(height: 72)
+                } label: { Text("14 days") + Text(verbatim: "\n") + Text("Snowman avatar") }
                 rewardTile {
                     if let style = PetStyle.style(for: NewYearChallenge.petID) {
                         PetArtView(style: style, stage: 0, mood: .happy, size: 72, motion: .none)
                     }
-                } label: { Text("Penguin for your pet") }
-                rewardTile {
-                    BackgroundSwatch(reward: Rewards.background(NewYearChallenge.backgroundID)).frame(width: 56, height: 72)
-                } label: { Text("Winter background") }
-                rewardTile {
-                    Image(systemName: "snowflake.circle.fill").font(.system(size: 52)).foregroundStyle(frost).frame(height: 72)
-                } label: { Text("Achievement and \(Sparks.achievementBonus) sparks") }
+                } label: { Text("21 days") + Text(verbatim: "\n") + Text("Penguin for your pet") }
             }
+            Text("Each step also gives \(Sparks.achievementBonus) sparks.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .card(padding: 18, cornerRadius: 24)

@@ -938,3 +938,12 @@ Family check-offs||Aile işaretlemeleri
 A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it.||Aile grubundan biri ortak bir alışkanlık eklediğinde veya işaretlediğinde bildirim gelir. İşaretlemesi senin hatırlatıcılarını da durdurur.
 Added by %@||Ekleyen: %@
 New habit in your family group||Aile grubunda yeni alışkanlık
+First snow||İlk kar
+Snowball||Kartopu
+Check off habits on 7 days in January 2027||Ocak 2027'de 7 gün alışkanlık işaretle
+Check off habits on 14 days in January 2027||Ocak 2027'de 14 gün alışkanlık işaretle
+7 days||7 gün
+14 days||14 gün
+21 days||21 gün
+Snowman avatar||Kardan adam avatarı
+Each step also gives %lld sparks.||Her adım ayrıca %lld kıvılcım verir.

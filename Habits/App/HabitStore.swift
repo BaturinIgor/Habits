@@ -316,7 +316,12 @@ final class HabitStore {
     func adoptPet(species: String, name: String) {
         let clean = name.trimmingCharacters(in: .whitespacesAndNewlines)
         let petName = clean.isEmpty ? String(localized: "Buddy") : clean
-        data.wallet.pet = PetState(species: species, name: petName, adoptedAt: Date(), names: [species: petName])
+        // Пингвина получают в конце января: опыт считаем с начала челленджа, иначе вместо него будет яйцо.
+        var adoptedAt = Date()
+        if species == NewYearChallenge.petID, let start = NewYearChallenge.interval()?.start {
+            adoptedAt = min(adoptedAt, start)
+        }
+        data.wallet.pet = PetState(species: species, name: petName, adoptedAt: adoptedAt, names: [species: petName])
         data.wallet.keptPetXP = 0
         Analytics.shared.send(.petAdopted(species: species))
         commit()

@@ -301,7 +301,7 @@ struct PetView: View {
 
     /// Вид за достижение челленджа вне января видят только те, кто его получил.
     private var listedSpecies: [PetSpecies] {
-        Pets.all.filter { $0.achievement == nil || Pets.isOwned($0, data: store.data) || NewYearChallenge.isCardShown() }
+        Pets.all.filter { $0.achievement == nil || Pets.isOwned($0, data: store.data) || NewYearChallenge.isSeason() }
     }
 
     /// Сменить вид; если этот вид ещё не называли, спросить имя.

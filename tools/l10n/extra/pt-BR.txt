@@ -938,3 +938,12 @@ Family check-offs||Marcações da família
 A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it.||Uma notificação quando alguém do seu grupo familiar adiciona ou marca um hábito compartilhado. A marcação também interrompe seus lembretes.
 Added by %@||Adicionado por %@
 New habit in your family group||Novo hábito no seu grupo familiar
+First snow||Primeira neve
+Snowball||Bola de neve
+Check off habits on 7 days in January 2027||Marque hábitos em 7 dias de janeiro de 2027
+Check off habits on 14 days in January 2027||Marque hábitos em 14 dias de janeiro de 2027
+7 days||7 dias
+14 days||14 dias
+21 days||21 dias
+Snowman avatar||Avatar de boneco de neve
+Each step also gives %lld sparks.||Cada etapa também dá %lld faíscas.

@@ -23,7 +23,10 @@
 "+3 sparks every active day and +1 streak freeze a month" = "+3 percikan setiap hari aktif dan +1 pembekuan rangkaian per bulan";
 "+5 sparks every active day and +2 streak freezes a month" = "+5 percikan setiap hari aktif dan +2 pembekuan rangkaian per bulan";
 "1 spark for each check-in, up to %lld a day" = "1 percikan untuk setiap centang, hingga %lld per hari";
+"14 days" = "14 hari";
+"21 days" = "21 hari";
 "30 perfect days in a row" = "30 hari sempurna berturut-turut";
+"7 days" = "7 hari";
 "7 perfect days in a row" = "7 hari sempurna berturut-turut";
 "A calm evening and a steady routine" = "Malam yang tenang dan rutinitas teratur";
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "Salinan kebiasaan dan riwayatmu tersimpan otomatis ke iCloud saat kamu keluar dari aplikasi, jadi tidak ada yang hilang saat ganti ponsel.";
@@ -147,9 +150,11 @@
 "Check off habits 50 times" = "Centang kebiasaan 50 kali";
 "Check off habits 500 times" = "Centang kebiasaan 500 kali";
 "Check off habits by Apple Health" = "Centang kebiasaan lewat Apple Kesehatan";
+"Check off habits on 14 days in January 2027" = "Centang kebiasaan pada 14 hari di Januari 2027";
 "Check off habits on 21 days in January 2027" = "Centang kebiasaan pada 21 hari di Januari 2027";
 "Check off habits on 30 different days" = "Centang kebiasaan di 30 hari berbeda";
 "Check off habits on 365 different days" = "Centang kebiasaan di 365 hari berbeda";
+"Check off habits on 7 days in January 2027" = "Centang kebiasaan pada 7 hari di Januari 2027";
 "Check off habits to earn more." = "Centang kebiasaan untuk mendapat lebih banyak.";
 "Check off without the timer" = "Centang tanpa pengatur waktu";
 "Check your internet connection and try again, or send it by email." = "Periksa koneksi internet dan coba lagi, atau kirim lewat email.";
@@ -234,6 +239,7 @@
 "Duration" = "Durasi";
 "During a pause the habit is hidden and sends no reminders, and your streak is kept." = "Selama jeda, kebiasaan disembunyikan dan tidak mengirim pengingat, dan rentetanmu tetap terjaga.";
 "Each pet keeps its own name. Growth and mood stay shared." = "Setiap peliharaan punya namanya sendiri. Pertumbuhan dan suasana hati tetap sama.";
+"Each step also gives %lld sparks." = "Setiap tahap juga memberi %lld percikan.";
 "Early bird" = "Bangun pagi";
 "Earn achievements to unlock avatars and backgrounds, and level up with every check-in." = "Raih pencapaian untuk membuka avatar dan latar, dan naik level setiap kali mencentang.";
 "Earn sparks for check-ins, spend them in the shop and raise a pet that grows with your habits." = "Dapatkan percikan dari centang, belanjakan di toko, dan besarkan hewan yang tumbuh bersama kebiasaanmu.";
@@ -288,6 +294,7 @@
 "Finance" = "Keuangan";
 "Finish and check off" = "Selesai dan centang";
 "First check-in done!" = "Centang pertama selesai!";
+"First snow" = "Salju pertama";
 "First step" = "Langkah pertama";
 "First time" = "Pertama kali";
 "First year of Pro %@ off" = "Tahun pertama Pro diskon %@";
@@ -695,6 +702,8 @@
 "Small steps every day" = "Langkah kecil setiap hari";
 "Smart reminder time" = "Waktu pengingat pintar";
 "Smart time" = "Waktu pintar";
+"Snowball" = "Bola salju";
+"Snowman avatar" = "Avatar manusia salju";
 "Some days" = "Beberapa hari";
 "Sort the Today screen by groups in Settings, and hold the Today widget to show one group." = "Urutkan layar Hari Ini per grup di Pengaturan, dan tahan widget Hari Ini untuk menampilkan satu grup.";
 "Sparks" = "Percikan";

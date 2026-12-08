@@ -4,11 +4,13 @@ import Foundation
 ///
 /// Прогресс нигде не хранится, он считается из отметок. Засчитываются только честные отметки
 /// (в тот же или на следующий день), поэтому заполнить январь задним числом нельзя. Пропуски ничего не обнуляют.
-/// Награда: достижение `newYear21` (искры за него начисляются как за любое), питомец пингвин и фон «Зима».
+/// Награды по пути (`Milestone`): 7 дней — фон «Зима», 14 — аватар-снеговик, 21 — пингвин.
+/// Каждая — обычное достижение, искры за него начисляются как за любое.
 enum NewYearChallenge {
     static let goal = 21
     static let achievementID = Pets.winterAchievement
     static let petID = "penguin"
+    static let avatarID = "snowman"
     static let backgroundID = "winter"
     static let year = 2027
     static let month = 1
@@ -16,6 +18,22 @@ enum NewYearChallenge {
     static let teaserDays = 7
 
     enum Phase { case upcoming, active, ended }
+
+    /// Награды по пути, по возрастанию.
+    enum Milestone: Int, CaseIterable {
+        case background = 7, avatar = 14, penguin = 21
+
+        var days: Int { rawValue }
+        var achievementID: String {
+            switch self {
+            case .background: return "newYear7"
+            case .avatar: return "newYear14"
+            case .penguin: return Pets.winterAchievement
+            }
+        }
+    }
+
+    static let achievementIDs = Set(Milestone.allCases.map(\.achievementID))
 
     struct State: Equatable {
         var phase: Phase
@@ -65,16 +83,32 @@ enum NewYearChallenge {
         return result
     }
 
-    /// Показывать ли карточку на «Сегодня»: за неделю до начала и пока идёт. После выполнения — до конца месяца.
-    static func isCardShown(now: Date = Date(), calendar: Calendar = .app) -> Bool {
+    /// Идут ли дни челленджа: неделя до начала и весь январь.
+    static func isSeason(now: Date = Date(), calendar: Calendar = .app) -> Bool {
         guard let interval = interval(now: now, calendar: calendar),
               let teaser = calendar.date(byAdding: .day, value: -teaserDays, to: interval.start) else { return false }
         return now >= teaser && now < interval.end
     }
 
-    /// Есть ли смысл показывать достижение и фон в профиле тем, кто их ещё не получил.
-    static func isListed(unlocked: Set<String>, now: Date = Date()) -> Bool {
-        unlocked.contains(achievementID) || isCardShown(now: now)
+    /// Самая большая награда, до которой ещё можно дойти: засчитанные дни плюс оставшиеся в январе.
+    /// nil - уже ни до одной.
+    static func reachable(_ data: AppData, now: Date = Date(), calendar: Calendar = .app) -> Milestone? {
+        guard let interval = interval(now: now, calendar: calendar), now < interval.end else { return nil }
+        let counted = days(data, in: interval, calendar: calendar)
+        let from = max(calendar.startOfDay(for: now), interval.start)
+        var left = calendar.dateComponents([.day], from: from, to: interval.end).day ?? 0
+        if counted.contains(DayKey.make(from, calendar: calendar)) { left -= 1 }
+        return Milestone.allCases.last { $0.days <= counted.count + left }
+    }
+
+    /// Показывать ли карточку на «Сегодня»: в сезон и пока есть до чего дойти или что уже получено.
+    static func isCardShown(_ data: AppData, now: Date = Date(), calendar: Calendar = .app) -> Bool {
+        isSeason(now: now, calendar: calendar) && reachable(data, now: now, calendar: calendar) != nil
+    }
+
+    /// Достижение и награду вне сезона видят только те, кто их получил: иначе их уже не открыть.
+    static func isListed(_ achievementID: String, unlocked: Set<String>, now: Date = Date()) -> Bool {
+        !achievementIDs.contains(achievementID) || unlocked.contains(achievementID) || isSeason(now: now)
     }
 
     /// Ссылка для события в App Store: zenhab://challenge.

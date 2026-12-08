@@ -938,3 +938,12 @@ Family check-offs||Centang keluarga
 A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it.||Notifikasi saat seseorang di grup keluargamu menambahkan atau mencentang kebiasaan bersama. Centangnya juga menghentikan pengingatmu.
 Added by %@||Ditambahkan oleh %@
 New habit in your family group||Kebiasaan baru di grup keluargamu
+First snow||Salju pertama
+Snowball||Bola salju
+Check off habits on 7 days in January 2027||Centang kebiasaan pada 7 hari di Januari 2027
+Check off habits on 14 days in January 2027||Centang kebiasaan pada 14 hari di Januari 2027
+7 days||7 hari
+14 days||14 hari
+21 days||21 hari
+Snowman avatar||Avatar manusia salju
+Each step also gives %lld sparks.||Setiap tahap juga memberi %lld percikan.

@@ -23,7 +23,10 @@
 "+3 sparks every active day and +1 streak freeze a month" = "アクティブな日ごとに +3 スパーク、毎月フリーズ +1";
 "+5 sparks every active day and +2 streak freezes a month" = "アクティブな日ごとに +5 スパーク、毎月フリーズ +2";
 "1 spark for each check-in, up to %lld a day" = "チェックごとに1スパーク、1日最大%lld";
+"14 days" = "14日";
+"21 days" = "21日";
 "30 perfect days in a row" = "完璧な日を30日連続";
+"7 days" = "7日";
 "7 perfect days in a row" = "7日連続でパーフェクト";
 "A calm evening and a steady routine" = "穏やかな夜と規則正しい生活";
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "アプリを閉じると、習慣と履歴のコピーが自動で iCloud に保存されます。機種変更でもデータは失われません。";
@@ -147,9 +150,11 @@
 "Check off habits 50 times" = "習慣を50回チェック";
 "Check off habits 500 times" = "習慣を500回チェック";
 "Check off habits by Apple Health" = "Appleヘルスケアで習慣をチェック";
+"Check off habits on 14 days in January 2027" = "2027年1月の14日間に習慣をチェック";
 "Check off habits on 21 days in January 2027" = "2027年1月に21日間習慣をチェックする";
 "Check off habits on 30 different days" = "30日間チェック";
 "Check off habits on 365 different days" = "365日間チェック";
+"Check off habits on 7 days in January 2027" = "2027年1月の7日間に習慣をチェック";
 "Check off habits to earn more." = "習慣をチェックしてもっと集めよう。";
 "Check off without the timer" = "タイマーなしでチェック";
 "Check your internet connection and try again, or send it by email." = "インターネット接続を確認してもう一度お試しいただくか、メールで送信してください。";
@@ -234,6 +239,7 @@
 "Duration" = "時間";
 "During a pause the habit is hidden and sends no reminders, and your streak is kept." = "一時停止中は習慣が非表示になり通知も届かず、連続記録は保たれます。";
 "Each pet keeps its own name. Growth and mood stay shared." = "ペットごとに名前を付けられます。成長と気分は共通です。";
+"Each step also gives %lld sparks." = "各ステップでスパークも%lld個もらえます。";
 "Early bird" = "早起き";
 "Earn achievements to unlock avatars and backgrounds, and level up with every check-in." = "実績でアバターや背景を解放し、チェックするたびにレベルアップ。";
 "Earn sparks for check-ins, spend them in the shop and raise a pet that grows with your habits." = "チェックでスパークを集めてショップで使い、習慣と一緒に育つペットを育てよう。";
@@ -288,6 +294,7 @@
 "Finance" = "お金";
 "Finish and check off" = "終了してチェック";
 "First check-in done!" = "初めてのチェック完了！";
+"First snow" = "初雪";
 "First step" = "最初の一歩";
 "First time" = "初回";
 "First year of Pro %@ off" = "Pro の最初の1年が %@ オフ";
@@ -695,6 +702,8 @@
 "Small steps every day" = "毎日の小さな一歩";
 "Smart reminder time" = "スマートなリマインダー時刻";
 "Smart time" = "スマート時刻";
+"Snowball" = "雪玉";
+"Snowman avatar" = "雪だるまのアバター";
 "Some days" = "曜日指定";
 "Sort the Today screen by groups in Settings, and hold the Today widget to show one group." = "設定で「今日」画面をグループ別に並べられます。「今日」ウィジェットを長押しすると1つのグループを表示できます。";
 "Sparks" = "スパーク";

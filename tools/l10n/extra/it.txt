@@ -938,3 +938,12 @@ Family check-offs||Spunte della famiglia
 A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it.||Una notifica quando qualcuno del tuo gruppo famiglia aggiunge o segna un'abitudine condivisa. La spunta ferma anche i tuoi promemoria.
 Added by %@||Aggiunta da %@
 New habit in your family group||Nuova abitudine nel tuo gruppo famiglia
+First snow||Prima neve
+Snowball||Palla di neve
+Check off habits on 7 days in January 2027||Spunta abitudini in 7 giorni di gennaio 2027
+Check off habits on 14 days in January 2027||Spunta abitudini in 14 giorni di gennaio 2027
+7 days||7 giorni
+14 days||14 giorni
+21 days||21 giorni
+Snowman avatar||Avatar pupazzo di neve
+Each step also gives %lld sparks.||Ogni tappa dà anche %lld scintille.

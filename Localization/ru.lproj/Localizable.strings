@@ -23,7 +23,10 @@
 "+3 sparks every active day and +1 streak freeze a month" = "+3 искры за каждый активный день и +1 заморозка серии в месяц";
 "+5 sparks every active day and +2 streak freezes a month" = "+5 искр за каждый активный день и +2 заморозки серии в месяц";
 "1 spark for each check-in, up to %lld a day" = "1 искра за каждую отметку, до %lld в день";
+"14 days" = "14 дней";
+"21 days" = "21 день";
 "30 perfect days in a row" = "30 идеальных дней подряд";
+"7 days" = "7 дней";
 "7 perfect days in a row" = "7 идеальных дней подряд";
 "A calm evening and a steady routine" = "Спокойный вечер и ровный режим";
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "Копия привычек и истории сама сохраняется в твой iCloud, когда ты выходишь из приложения. При смене телефона ничего не потеряется.";
@@ -147,9 +150,11 @@
 "Check off habits 50 times" = "Отметь привычки 50 раз";
 "Check off habits 500 times" = "Отметь привычки 500 раз";
 "Check off habits by Apple Health" = "Отмечать привычки по Apple Health";
+"Check off habits on 14 days in January 2027" = "Отмечай привычки 14 дней в январе 2027";
 "Check off habits on 21 days in January 2027" = "Отмечай привычки в 21 день января 2027";
 "Check off habits on 30 different days" = "Отмечай привычки 30 разных дней";
 "Check off habits on 365 different days" = "Отмечай привычки 365 разных дней";
+"Check off habits on 7 days in January 2027" = "Отмечай привычки 7 дней в январе 2027";
 "Check off habits to earn more." = "Отмечай привычки, чтобы заработать ещё.";
 "Check off without the timer" = "Отметить без таймера";
 "Check your internet connection and try again, or send it by email." = "Проверь подключение к интернету и попробуй ещё раз или отправь письмом.";
@@ -234,6 +239,7 @@
 "Duration" = "Длительность";
 "During a pause the habit is hidden and sends no reminders, and your streak is kept." = "Во время паузы привычка скрыта и не напоминает о себе, а серия сохраняется.";
 "Each pet keeps its own name. Growth and mood stay shared." = "У каждого питомца своё имя. Рост и настроение — общие.";
+"Each step also gives %lld sparks." = "Каждый шаг даёт ещё искры: %lld.";
 "Early bird" = "Ранняя пташка";
 "Earn achievements to unlock avatars and backgrounds, and level up with every check-in." = "Получай ачивки, открывай аватарки и фоны, а с каждой отметкой расти в уровне.";
 "Earn sparks for check-ins, spend them in the shop and raise a pet that grows with your habits." = "Получай искры за отметки, трать их в магазине и расти питомца, который растёт вместе с твоими привычками.";
@@ -288,6 +294,7 @@
 "Finance" = "Финансы";
 "Finish and check off" = "Закончить и отметить";
 "First check-in done!" = "Первая отметка есть!";
+"First snow" = "Первый снег";
 "First step" = "Первый шаг";
 "First time" = "Первый раз";
 "First year of Pro %@ off" = "Первый год Pro со скидкой %@";
@@ -695,6 +702,8 @@
 "Small steps every day" = "Маленькие шаги каждый день";
 "Smart reminder time" = "Умное время напоминаний";
 "Smart time" = "Умное время";
+"Snowball" = "Снежный ком";
+"Snowman avatar" = "Аватар-снеговик";
 "Some days" = "По дням";
 "Sort the Today screen by groups in Settings, and hold the Today widget to show one group." = "Разложи экран «Сегодня» по группам в Настройках, а виджет «Сегодня» зажми, чтобы выбрать одну группу.";
 "Sparks" = "Искры";

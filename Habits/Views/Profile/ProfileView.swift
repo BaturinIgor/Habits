@@ -88,7 +88,7 @@ struct ProfileView: View {
                         case .avatars:
                             LazyVGrid(columns: smallGrid, spacing: 12) {
                                 PhotoRewardTile(slot: .avatar) { showingPaywall = true }
-                                ForEach(Rewards.avatars) { reward in
+                                ForEach(seasonal(Rewards.avatars, unlocked)) { reward in
                                     rewardButton(reward, unlocked: unlocked, isPro: isPro,
                                                  selected: store.data.settings.avatarID == reward.id) {
                                         AvatarView(reward: reward, size: 60)
@@ -98,8 +98,7 @@ struct ProfileView: View {
                         case .backgrounds:
                             LazyVGrid(columns: smallGrid, spacing: 12) {
                                 PhotoRewardTile(slot: .background) { showingPaywall = true }
-                                ForEach(Rewards.backgrounds.filter { $0.id != NewYearChallenge.backgroundID
-                                    || NewYearChallenge.isListed(unlocked: unlocked) }) { reward in
+                                ForEach(seasonal(Rewards.backgrounds, unlocked)) { reward in
                                     rewardButton(reward, unlocked: unlocked, isPro: isPro,
                                                  selected: store.data.settings.backgroundID == reward.id) {
                                         BackgroundSwatch(reward: reward).frame(height: 84)
@@ -136,9 +135,15 @@ struct ProfileView: View {
         }
     }
 
-    /// Достижение челленджа вне января видят только те, кто его получил: иначе его уже не открыть.
     private func listed(_ all: [Achievement], _ unlocked: Set<String>) -> [Achievement] {
-        all.filter { $0.id != NewYearChallenge.achievementID || NewYearChallenge.isListed(unlocked: unlocked) }
+        all.filter { NewYearChallenge.isListed($0.id, unlocked: unlocked) }
+    }
+
+    private func seasonal(_ all: [Reward], _ unlocked: Set<String>) -> [Reward] {
+        all.filter { reward in
+            guard case .achievement(let id) = reward.unlock else { return true }
+            return NewYearChallenge.isListed(id, unlocked: unlocked)
+        }
     }
 
     private func rewardButton<Content: View>(_ reward: Reward, unlocked: Set<String>, isPro: Bool,

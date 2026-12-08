@@ -23,7 +23,10 @@
 "+3 sparks every active day and +1 streak freeze a month" = "+3 scintille ogni giorno attivo e +1 congelamento della serie al mese";
 "+5 sparks every active day and +2 streak freezes a month" = "+5 scintille ogni giorno attivo e +2 congelamenti della serie al mese";
 "1 spark for each check-in, up to %lld a day" = "1 scintilla per ogni spunta, fino a %lld al giorno";
+"14 days" = "14 giorni";
+"21 days" = "21 giorni";
 "30 perfect days in a row" = "30 giorni perfetti di fila";
+"7 days" = "7 giorni";
 "7 perfect days in a row" = "7 giorni perfetti di fila";
 "A calm evening and a steady routine" = "Una serata tranquilla e una routine regolare";
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "Una copia delle tue abitudini e della cronologia viene salvata da sola nel tuo iCloud quando esci dall'app. Cambiando telefono non perdi nulla.";
@@ -147,9 +150,11 @@
 "Check off habits 50 times" = "Segna abitudini 50 volte";
 "Check off habits 500 times" = "Segna abitudini 500 volte";
 "Check off habits by Apple Health" = "Spunta le abitudini con Apple Salute";
+"Check off habits on 14 days in January 2027" = "Spunta abitudini in 14 giorni di gennaio 2027";
 "Check off habits on 21 days in January 2027" = "Spunta abitudini in 21 giorni di gennaio 2027";
 "Check off habits on 30 different days" = "Segna abitudini in 30 giorni diversi";
 "Check off habits on 365 different days" = "Segna abitudini in 365 giorni diversi";
+"Check off habits on 7 days in January 2027" = "Spunta abitudini in 7 giorni di gennaio 2027";
 "Check off habits to earn more." = "Segna abitudini per guadagnarne altre.";
 "Check off without the timer" = "Spunta senza timer";
 "Check your internet connection and try again, or send it by email." = "Controlla la connessione a internet e riprova, oppure invialo via e-mail.";
@@ -234,6 +239,7 @@
 "Duration" = "Durata";
 "During a pause the habit is hidden and sends no reminders, and your streak is kept." = "Durante la pausa l'abitudine è nascosta e non invia promemoria, e la serie resta.";
 "Each pet keeps its own name. Growth and mood stay shared." = "Ogni animaletto ha il suo nome. Crescita e umore restano condivisi.";
+"Each step also gives %lld sparks." = "Ogni tappa dà anche %lld scintille.";
 "Early bird" = "Mattiniero";
 "Earn achievements to unlock avatars and backgrounds, and level up with every check-in." = "Ottieni traguardi per sbloccare avatar e sfondi, e sali di livello a ogni spunta.";
 "Earn sparks for check-ins, spend them in the shop and raise a pet that grows with your habits." = "Guadagna scintille con le spunte, spendile nel negozio e cresci un cucciolo che cresce con le tue abitudini.";
@@ -288,6 +294,7 @@
 "Finance" = "Finanze";
 "Finish and check off" = "Termina e spunta";
 "First check-in done!" = "Prima spunta fatta!";
+"First snow" = "Prima neve";
 "First step" = "Primo passo";
 "First time" = "Prima volta";
 "First year of Pro %@ off" = "Il primo anno di Pro scontato del %@";
@@ -695,6 +702,8 @@
 "Small steps every day" = "Piccoli passi ogni giorno";
 "Smart reminder time" = "Orario intelligente dei promemoria";
 "Smart time" = "Orario intelligente";
+"Snowball" = "Palla di neve";
+"Snowman avatar" = "Avatar pupazzo di neve";
 "Some days" = "Alcuni giorni";
 "Sort the Today screen by groups in Settings, and hold the Today widget to show one group." = "Ordina la schermata Oggi per gruppi in Impostazioni e tieni premuto il widget Oggi per mostrare un gruppo.";
 "Sparks" = "Scintille";

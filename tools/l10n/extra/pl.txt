@@ -938,3 +938,12 @@ Family check-offs||Odhaczenia rodziny
 A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it.||Powiadomienie, gdy ktoś z grupy rodzinnej doda lub odhaczy wspólny nawyk. Odhaczenie zatrzymuje też twoje przypomnienia.
 Added by %@||Dodane przez: %@
 New habit in your family group||Nowy nawyk w grupie rodzinnej
+First snow||Pierwszy śnieg
+Snowball||Śnieżna kula
+Check off habits on 7 days in January 2027||Odhacz nawyki w 7 dni stycznia 2027
+Check off habits on 14 days in January 2027||Odhacz nawyki w 14 dni stycznia 2027
+7 days||7 dni
+14 days||14 dni
+21 days||21 dni
+Snowman avatar||Awatar bałwanka
+Each step also gives %lld sparks.||Każdy etap daje też iskry: %lld.

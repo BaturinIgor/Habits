@@ -46,10 +46,28 @@ final class NewYearChallengeTests: XCTestCase {
         XCTAssertEqual(NewYearChallenge.state(empty, now: date(2027, 1, 1, hour: 0)).phase, .active)
         XCTAssertEqual(NewYearChallenge.state(empty, now: date(2027, 1, 31, hour: 23)).phase, .active)
         XCTAssertEqual(NewYearChallenge.state(empty, now: date(2027, 2, 1, hour: 0)).phase, .ended)
-        XCTAssertFalse(NewYearChallenge.isCardShown(now: date(2026, 12, 24)))
-        XCTAssertTrue(NewYearChallenge.isCardShown(now: date(2026, 12, 25)))
-        XCTAssertTrue(NewYearChallenge.isCardShown(now: date(2027, 1, 31)))
-        XCTAssertFalse(NewYearChallenge.isCardShown(now: date(2027, 2, 1)))
+        XCTAssertFalse(NewYearChallenge.isCardShown(empty, now: date(2026, 12, 24)))
+        XCTAssertTrue(NewYearChallenge.isCardShown(empty, now: date(2026, 12, 25)))
+        XCTAssertFalse(NewYearChallenge.isCardShown(empty, now: date(2027, 2, 1)))
+    }
+
+    func testNewcomerSeesReachableReward() {
+        let empty = AppData()
+        XCTAssertEqual(NewYearChallenge.reachable(empty, now: date(2027, 1, 11)), .penguin)
+        XCTAssertEqual(NewYearChallenge.reachable(empty, now: date(2027, 1, 12)), .avatar)
+        XCTAssertEqual(NewYearChallenge.reachable(empty, now: date(2027, 1, 18)), .avatar)
+        XCTAssertEqual(NewYearChallenge.reachable(empty, now: date(2027, 1, 19)), .background)
+        XCTAssertEqual(NewYearChallenge.reachable(empty, now: date(2027, 1, 25)), .background)
+        XCTAssertNil(NewYearChallenge.reachable(empty, now: date(2027, 1, 26)))
+        XCTAssertTrue(NewYearChallenge.isCardShown(data(days: Array(1...7)), now: date(2027, 1, 31)), "уже получил награду")
+    }
+
+    func testMilestonesUnlockInOrder() {
+        let facts = AchievementFacts(data: data(days: Array(1...14)), now: date(2027, 1, 20))
+        let unlocked = NewYearChallenge.Milestone.allCases.map { step in
+            Achievements.all.first { $0.id == step.achievementID }?.isUnlocked(facts)
+        }
+        XCTAssertEqual(unlocked, [true, true, false])
     }
 
     func testAchievementUnlocksAndPenguinIsNotForSale() {

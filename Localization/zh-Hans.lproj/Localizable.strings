@@ -23,7 +23,10 @@
 "+3 sparks every active day and +1 streak freeze a month" = "每个活跃日 +3 火花，每月 +1 次连续冻结";
 "+5 sparks every active day and +2 streak freezes a month" = "每个活跃日 +5 火花，每月 +2 次连续冻结";
 "1 spark for each check-in, up to %lld a day" = "每次打卡 1 个火花，每天最多 %lld 个";
+"14 days" = "14天";
+"21 days" = "21天";
 "30 perfect days in a row" = "连续 30 个完美日";
+"7 days" = "7天";
 "7 perfect days in a row" = "连续 7 个完美日";
 "A calm evening and a steady routine" = "安静的夜晚和规律的作息";
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "离开应用时，习惯和历史记录的副本会自动保存到你的 iCloud，换手机也不会丢失。";
@@ -147,9 +150,11 @@
 "Check off habits 50 times" = "打卡 50 次";
 "Check off habits 500 times" = "打卡 500 次";
 "Check off habits by Apple Health" = "根据 Apple 健康自动打卡";
+"Check off habits on 14 days in January 2027" = "在2027年1月的14天里完成习惯";
 "Check off habits on 21 days in January 2027" = "2027 年 1 月中有 21 天完成习惯";
 "Check off habits on 30 different days" = "在 30 个不同的日子打卡";
 "Check off habits on 365 different days" = "在 365 个不同的日子打卡";
+"Check off habits on 7 days in January 2027" = "在2027年1月的7天里完成习惯";
 "Check off habits to earn more." = "完成习惯即可获得更多。";
 "Check off without the timer" = "不计时直接打卡";
 "Check your internet connection and try again, or send it by email." = "请检查网络连接后重试，或通过邮件发送。";
@@ -234,6 +239,7 @@
 "Duration" = "时长";
 "During a pause the habit is hidden and sends no reminders, and your streak is kept." = "暂停期间习惯会隐藏且不提醒，连续记录会保留。";
 "Each pet keeps its own name. Growth and mood stay shared." = "每只宠物都有自己的名字，成长和心情是共享的。";
+"Each step also gives %lld sparks." = "每一步还可获得%lld点火花。";
 "Early bird" = "早起鸟";
 "Earn achievements to unlock avatars and backgrounds, and level up with every check-in." = "获得成就解锁头像和背景，每次打卡都会升级。";
 "Earn sparks for check-ins, spend them in the shop and raise a pet that grows with your habits." = "打卡赚火花，在商店里使用，并养一只随习惯成长的宠物。";
@@ -288,6 +294,7 @@
 "Finance" = "理财";
 "Finish and check off" = "结束并打卡";
 "First check-in done!" = "完成第一次打卡！";
+"First snow" = "初雪";
 "First step" = "第一步";
 "First time" = "首次";
 "First year of Pro %@ off" = "Pro 首年立减 %@";
@@ -695,6 +702,8 @@
 "Small steps every day" = "每天一小步";
 "Smart reminder time" = "智能提醒时间";
 "Smart time" = "智能时间";
+"Snowball" = "雪球";
+"Snowman avatar" = "雪人头像";
 "Some days" = "指定日";
 "Sort the Today screen by groups in Settings, and hold the Today widget to show one group." = "在设置中按分组排列“今天”页面；长按“今天”小组件可只显示一个分组。";
 "Sparks" = "火花";

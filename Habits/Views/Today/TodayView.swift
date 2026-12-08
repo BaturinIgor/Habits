@@ -188,7 +188,7 @@ struct TodayView: View {
                 }
 
                 // Челлендж «21 день в январе» (1.7.4): в первый день после онбординга не отвлекаем.
-                if isToday && NewYearChallenge.isCardShown() && OnboardingPlan.firstDay(store.data) == nil {
+                if isToday && NewYearChallenge.isCardShown(store.data) && OnboardingPlan.firstDay(store.data) == nil {
                     NewYearChallengeCard(state: NewYearChallenge.state(store.data)) {
                         DeepLink.shared.challenge = true
                     }

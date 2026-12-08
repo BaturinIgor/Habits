@@ -23,7 +23,10 @@
 "+3 sparks every active day and +1 streak freeze a month" = "Her aktif gün +3 kıvılcım ve ayda +1 seri dondurma";
 "+5 sparks every active day and +2 streak freezes a month" = "Her aktif gün +5 kıvılcım ve ayda +2 seri dondurma";
 "1 spark for each check-in, up to %lld a day" = "Her işaretleme için 1 kıvılcım, günde en fazla %lld";
+"14 days" = "14 gün";
+"21 days" = "21 gün";
 "30 perfect days in a row" = "Üst üste 30 kusursuz gün";
+"7 days" = "7 gün";
 "7 perfect days in a row" = "Üst üste 7 kusursuz gün";
 "A calm evening and a steady routine" = "Sakin bir akşam ve düzenli bir rutin";
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "Uygulamadan çıktığında alışkanlıklarının ve geçmişinin bir kopyası iCloud'una kendiliğinden kaydedilir. Telefon değiştirince hiçbir şey kaybolmaz.";
@@ -147,9 +150,11 @@
 "Check off habits 50 times" = "Alışkanlıkları 50 kez işaretle";
 "Check off habits 500 times" = "Alışkanlıkları 500 kez işaretle";
 "Check off habits by Apple Health" = "Alışkanlıkları Apple Sağlık ile işaretle";
+"Check off habits on 14 days in January 2027" = "Ocak 2027'de 14 gün alışkanlık işaretle";
 "Check off habits on 21 days in January 2027" = "Ocak 2027'de 21 gün alışkanlık işaretle";
 "Check off habits on 30 different days" = "30 farklı günde alışkanlık işaretle";
 "Check off habits on 365 different days" = "365 farklı günde alışkanlık işaretle";
+"Check off habits on 7 days in January 2027" = "Ocak 2027'de 7 gün alışkanlık işaretle";
 "Check off habits to earn more." = "Daha fazla kazanmak için alışkanlık işaretle.";
 "Check off without the timer" = "Zamanlayıcı olmadan işaretle";
 "Check your internet connection and try again, or send it by email." = "İnternet bağlantını kontrol edip tekrar dene ya da e-postayla gönder.";
@@ -234,6 +239,7 @@
 "Duration" = "Süre";
 "During a pause the habit is hidden and sends no reminders, and your streak is kept." = "Mola sırasında alışkanlık gizlenir ve hatırlatma göndermez, serin korunur.";
 "Each pet keeps its own name. Growth and mood stay shared." = "Her evcil hayvanın kendi adı olur. Gelişim ve ruh hali ortaktır.";
+"Each step also gives %lld sparks." = "Her adım ayrıca %lld kıvılcım verir.";
 "Early bird" = "Erkenci";
 "Earn achievements to unlock avatars and backgrounds, and level up with every check-in." = "Avatar ve arka plan açmak için başarı kazan, her işaretlemeyle seviye atla.";
 "Earn sparks for check-ins, spend them in the shop and raise a pet that grows with your habits." = "İşaretlemelerle kıvılcım kazan, mağazada harca ve alışkanlıklarınla büyüyen bir evcil hayvan yetiştir.";
@@ -288,6 +294,7 @@
 "Finance" = "Finans";
 "Finish and check off" = "Bitir ve işaretle";
 "First check-in done!" = "İlk işaret tamam!";
+"First snow" = "İlk kar";
 "First step" = "İlk adım";
 "First time" = "İlk kez";
 "First year of Pro %@ off" = "Pro'nun ilk yılı %@ indirimli";
@@ -695,6 +702,8 @@
 "Small steps every day" = "Her gün küçük adımlar";
 "Smart reminder time" = "Akıllı hatırlatma saati";
 "Smart time" = "Akıllı saat";
+"Snowball" = "Kartopu";
+"Snowman avatar" = "Kardan adam avatarı";
 "Some days" = "Bazı günler";
 "Sort the Today screen by groups in Settings, and hold the Today widget to show one group." = "Ayarlar'da Bugün ekranını gruplara göre sıralayın, tek bir grup göstermek için Bugün widget'ına basılı tutun.";
 "Sparks" = "Kıvılcımlar";

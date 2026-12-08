@@ -23,7 +23,10 @@
 "+3 sparks every active day and +1 streak freeze a month" = "हर सक्रिय दिन +3 चिंगारियाँ और हर महीने +1 स्ट्रीक फ़्रीज़";
 "+5 sparks every active day and +2 streak freezes a month" = "हर सक्रिय दिन +5 चिंगारियाँ और हर महीने +2 स्ट्रीक फ़्रीज़";
 "1 spark for each check-in, up to %lld a day" = "हर पूरी आदत पर 1 चिंगारी, दिन में अधिकतम %lld";
+"14 days" = "14 दिन";
+"21 days" = "21 दिन";
 "30 perfect days in a row" = "लगातार 30 परफ़ेक्ट दिन";
+"7 days" = "7 दिन";
 "7 perfect days in a row" = "लगातार 7 परफ़ेक्ट दिन";
 "A calm evening and a steady routine" = "शांत शाम और नियमित दिनचर्या";
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "ऐप से बाहर जाने पर आपकी आदतों और इतिहास की कॉपी अपने आप आपके iCloud में सेव हो जाती है, ताकि फ़ोन बदलने पर कुछ न खोए।";
@@ -147,9 +150,11 @@
 "Check off habits 50 times" = "आदतें 50 बार पूरी करें";
 "Check off habits 500 times" = "आदतें 500 बार पूरी करें";
 "Check off habits by Apple Health" = "Apple Health से आदतें पूरी करें";
+"Check off habits on 14 days in January 2027" = "जनवरी 2027 में 14 दिन आदतें पूरी करें";
 "Check off habits on 21 days in January 2027" = "जनवरी 2027 में 21 दिन आदतें पूरी करें";
 "Check off habits on 30 different days" = "30 अलग-अलग दिनों में आदतें पूरी करें";
 "Check off habits on 365 different days" = "365 अलग-अलग दिनों में आदतें पूरी करें";
+"Check off habits on 7 days in January 2027" = "जनवरी 2027 में 7 दिन आदतें पूरी करें";
 "Check off habits to earn more." = "और कमाने के लिए आदतें पूरी करें।";
 "Check off without the timer" = "टाइमर के बिना पूरा करें";
 "Check your internet connection and try again, or send it by email." = "इंटरनेट कनेक्शन जाँचें और फिर से कोशिश करें, या ईमेल से भेजें।";
@@ -234,6 +239,7 @@
 "Duration" = "अवधि";
 "During a pause the habit is hidden and sends no reminders, and your streak is kept." = "विराम के दौरान आदत छिपी रहती है, रिमाइंडर नहीं आते और आपकी लगातार गिनती बनी रहती है।";
 "Each pet keeps its own name. Growth and mood stay shared." = "हर पालतू का अपना नाम होता है। बढ़त और मूड साझा रहते हैं।";
+"Each step also gives %lld sparks." = "हर पड़ाव पर %lld स्पार्क भी मिलते हैं।";
 "Early bird" = "जल्दी उठने वाला";
 "Earn achievements to unlock avatars and backgrounds, and level up with every check-in." = "उपलब्धियाँ पाएँ, अवतार और पृष्ठभूमि खोलें, और हर बार पूरा करने पर लेवल बढ़ाएँ।";
 "Earn sparks for check-ins, spend them in the shop and raise a pet that grows with your habits." = "आदतें पूरी करके चिंगारियाँ कमाएँ, दुकान में खर्च करें और अपनी आदतों के साथ बढ़ने वाला पालतू पालें।";
@@ -288,6 +294,7 @@
 "Finance" = "पैसा";
 "Finish and check off" = "खत्म करें और पूरा करें";
 "First check-in done!" = "पहला निशान लग गया!";
+"First snow" = "पहली बर्फ़";
 "First step" = "पहला कदम";
 "First time" = "पहली बार";
 "First year of Pro %@ off" = "Pro का पहला साल %@ छूट पर";
@@ -695,6 +702,8 @@
 "Small steps every day" = "हर दिन छोटे कदम";
 "Smart reminder time" = "स्मार्ट रिमाइंडर समय";
 "Smart time" = "स्मार्ट समय";
+"Snowball" = "बर्फ़ का गोला";
+"Snowman avatar" = "स्नोमैन अवतार";
 "Some days" = "कुछ दिन";
 "Sort the Today screen by groups in Settings, and hold the Today widget to show one group." = "सेटिंग्स में \"आज\" स्क्रीन को समूहों के अनुसार सजाएँ, और एक समूह दिखाने के लिए \"आज\" विजेट को दबाकर रखें।";
 "Sparks" = "चिंगारियाँ";

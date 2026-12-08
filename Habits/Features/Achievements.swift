@@ -121,7 +121,7 @@ enum Achievements {
                      "perfectDay", "perfectWeek", "perfectTen", "perfectMonth",
                      "regular", "veteran", "earlyBird", "lark", "nightOwl", "weekend",
                      "comeback", "resilient", "frozen", "minimalist", "weeklyHero", "goalGetter", "chainReaction",
-                     "collector", "architect", "organizer", "writer", "reflective", "chronicler", "newYear21"]
+                     "collector", "architect", "organizer", "writer", "reflective", "chronicler", "newYear7", "newYear14", "newYear21"]
         return raw.sorted { (order.firstIndex(of: $0.id) ?? 999) < (order.firstIndex(of: $1.id) ?? 999) }
     }()
 
@@ -198,6 +198,10 @@ enum Achievements {
                     detail: "Write 50 notes", goal: 50) { $0.notes },
         Achievement(id: "reflective", icon: "text.bubble.fill", color: .purple, title: "Reflective",
                     detail: "Add a note to 20 completed habits", goal: 20) { $0.notedChecks },
+        Achievement(id: NewYearChallenge.Milestone.background.achievementID, icon: "snowflake", color: .blue, title: "First snow",
+                    detail: "Check off habits on 7 days in January 2027", goal: 7) { $0.challengeDays },
+        Achievement(id: NewYearChallenge.Milestone.avatar.achievementID, icon: "snowflake.circle", color: .blue, title: "Snowball",
+                    detail: "Check off habits on 14 days in January 2027", goal: 14) { $0.challengeDays },
         Achievement(id: NewYearChallenge.achievementID, icon: "snowflake.circle.fill", color: .blue, title: "Fresh start",
                     detail: "Check off habits on 21 days in January 2027", goal: NewYearChallenge.goal) { $0.challengeDays },
     ]
@@ -290,7 +294,7 @@ enum Rewards {
                colors: [c(0.5, 0.9, 0.75), c(0.75, 0.95, 0.9)]),
         Reward(id: "candy", kind: .background, unlock: .achievement("collector"), needsPro: false, emoji: "",
                colors: [c(1, 0.6, 0.8), c(0.75, 0.7, 1)]),
-        Reward(id: NewYearChallenge.backgroundID, kind: .background, unlock: .achievement(NewYearChallenge.achievementID),
+        Reward(id: NewYearChallenge.backgroundID, kind: .background, unlock: .achievement(NewYearChallenge.Milestone.background.achievementID),
                needsPro: false, emoji: "", colors: [c(0.35, 0.55, 0.95), c(0.65, 0.85, 1), c(0.93, 0.97, 1)]),
         Reward(id: "ocean", kind: .background, unlock: .achievement("hundredChecks"), needsPro: true, emoji: "",
                colors: [c(0.1, 0.45, 0.85), c(0.3, 0.85, 0.9)]),
@@ -347,6 +351,7 @@ enum Rewards {
     ]
 
     private static let rawAvatars: [Reward] = [
+        avatar(NewYearChallenge.avatarID, "⛄️", .achievement(NewYearChallenge.Milestone.avatar.achievementID)),
         avatar("sprout", "🌱", .free), avatar("smile", "🙂", .free), avatar("chick", "🐣", .free),
         avatar("star", "🌟", .achievement("first")),
         avatar("fox", "🦊", .achievement("streak7")),

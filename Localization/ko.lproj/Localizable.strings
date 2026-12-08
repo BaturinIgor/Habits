@@ -23,7 +23,10 @@
 "+3 sparks every active day and +1 streak freeze a month" = "활동한 날마다 스파크 +3, 매달 연속 기록 동결 +1";
 "+5 sparks every active day and +2 streak freezes a month" = "활동한 날마다 스파크 +5, 매달 연속 기록 동결 +2";
 "1 spark for each check-in, up to %lld a day" = "체크마다 1 스파크, 하루 최대 %lld";
+"14 days" = "14일";
+"21 days" = "21일";
 "30 perfect days in a row" = "30일 연속 완벽한 날";
+"7 days" = "7일";
 "7 perfect days in a row" = "7일 연속 완벽한 하루";
 "A calm evening and a steady routine" = "차분한 저녁과 규칙적인 생활";
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "앱을 나가면 습관과 기록의 사본이 자동으로 iCloud에 저장돼요. 휴대폰을 바꿔도 잃어버리지 않아요.";
@@ -147,9 +150,11 @@
 "Check off habits 50 times" = "습관 50번 체크";
 "Check off habits 500 times" = "습관 500번 체크";
 "Check off habits by Apple Health" = "Apple 건강으로 습관 체크";
+"Check off habits on 14 days in January 2027" = "2027년 1월에 14일 동안 습관 체크하기";
 "Check off habits on 21 days in January 2027" = "2027년 1월 중 21일 동안 습관 체크하기";
 "Check off habits on 30 different days" = "30일 동안 체크";
 "Check off habits on 365 different days" = "365일 동안 체크";
+"Check off habits on 7 days in January 2027" = "2027년 1월에 7일 동안 습관 체크하기";
 "Check off habits to earn more." = "습관을 체크해서 더 모아요.";
 "Check off without the timer" = "타이머 없이 체크";
 "Check your internet connection and try again, or send it by email." = "인터넷 연결을 확인하고 다시 시도하거나 메일로 보내 주세요.";
@@ -234,6 +239,7 @@
 "Duration" = "시간";
 "During a pause the habit is hidden and sends no reminders, and your streak is kept." = "일시 정지 중에는 습관이 숨겨지고 알림이 오지 않으며 연속 기록은 유지돼요.";
 "Each pet keeps its own name. Growth and mood stay shared." = "펫마다 이름이 따로 있어요. 성장과 기분은 함께 이어져요.";
+"Each step also gives %lld sparks." = "단계마다 스파크 %lld개도 받아요.";
 "Early bird" = "얼리버드";
 "Earn achievements to unlock avatars and backgrounds, and level up with every check-in." = "업적으로 아바타와 배경을 열고, 체크할 때마다 레벨업하세요.";
 "Earn sparks for check-ins, spend them in the shop and raise a pet that grows with your habits." = "체크로 스파크를 모아 상점에서 쓰고, 습관과 함께 자라는 펫을 키워요.";
@@ -288,6 +294,7 @@
 "Finance" = "재정";
 "Finish and check off" = "끝내고 체크하기";
 "First check-in done!" = "첫 체크 완료!";
+"First snow" = "첫눈";
 "First step" = "첫걸음";
 "First time" = "첫 날짜";
 "First year of Pro %@ off" = "Pro 첫 1년 %@ 할인";
@@ -695,6 +702,8 @@
 "Small steps every day" = "매일 작은 한 걸음";
 "Smart reminder time" = "스마트 알림 시간";
 "Smart time" = "스마트 시간";
+"Snowball" = "눈덩이";
+"Snowman avatar" = "눈사람 아바타";
 "Some days" = "요일 선택";
 "Sort the Today screen by groups in Settings, and hold the Today widget to show one group." = "설정에서 '오늘' 화면을 그룹별로 정렬하고, '오늘' 위젯을 길게 눌러 그룹 하나만 표시하세요.";
 "Sparks" = "스파크";

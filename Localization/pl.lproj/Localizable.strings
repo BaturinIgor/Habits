@@ -23,7 +23,10 @@
 "+3 sparks every active day and +1 streak freeze a month" = "+3 iskry za każdy aktywny dzień i +1 zamrożenie serii w miesiącu";
 "+5 sparks every active day and +2 streak freezes a month" = "+5 iskier za każdy aktywny dzień i +2 zamrożenia serii w miesiącu";
 "1 spark for each check-in, up to %lld a day" = "1 iskra za każde odhaczenie, do %lld dziennie";
+"14 days" = "14 dni";
+"21 days" = "21 dni";
 "30 perfect days in a row" = "30 idealnych dni z rzędu";
+"7 days" = "7 dni";
 "7 perfect days in a row" = "7 idealnych dni z rzędu";
 "A calm evening and a steady routine" = "Spokojny wieczór i stały rytm dnia";
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "Kopia nawyków i historii zapisuje się sama w Twoim iCloud, gdy wychodzisz z aplikacji. Przy zmianie telefonu nic nie zginie.";
@@ -147,9 +150,11 @@
 "Check off habits 50 times" = "Odhacz nawyki 50 razy";
 "Check off habits 500 times" = "Odhacz nawyki 500 razy";
 "Check off habits by Apple Health" = "Odhaczaj nawyki według Apple Zdrowie";
+"Check off habits on 14 days in January 2027" = "Odhacz nawyki w 14 dni stycznia 2027";
 "Check off habits on 21 days in January 2027" = "Odhaczaj nawyki przez 21 dni w styczniu 2027";
 "Check off habits on 30 different days" = "Odhaczaj nawyki w 30 różnych dniach";
 "Check off habits on 365 different days" = "Odhaczaj nawyki w 365 różnych dniach";
+"Check off habits on 7 days in January 2027" = "Odhacz nawyki w 7 dni stycznia 2027";
 "Check off habits to earn more." = "Odhaczaj nawyki, aby zdobyć więcej.";
 "Check off without the timer" = "Odhacz bez minutnika";
 "Check your internet connection and try again, or send it by email." = "Sprawdź połączenie z internetem i spróbuj ponownie albo wyślij e-mailem.";
@@ -234,6 +239,7 @@
 "Duration" = "Czas trwania";
 "During a pause the habit is hidden and sends no reminders, and your streak is kept." = "Podczas przerwy nawyk jest ukryty i nie wysyła przypomnień, a seria zostaje zachowana.";
 "Each pet keeps its own name. Growth and mood stay shared." = "Każdy zwierzak ma własne imię. Rozwój i nastrój są wspólne.";
+"Each step also gives %lld sparks." = "Każdy etap daje też iskry: %lld.";
 "Early bird" = "Ranny ptaszek";
 "Earn achievements to unlock avatars and backgrounds, and level up with every check-in." = "Zdobywaj osiągnięcia, aby odblokować awatary i tła, i awansuj z każdym odhaczeniem.";
 "Earn sparks for check-ins, spend them in the shop and raise a pet that grows with your habits." = "Zdobywaj iskry za odhaczenia, wydawaj je w sklepie i wychowuj zwierzaka, który rośnie razem z twoimi nawykami.";
@@ -288,6 +294,7 @@
 "Finance" = "Finanse";
 "Finish and check off" = "Zakończ i odhacz";
 "First check-in done!" = "Pierwsze odhaczenie zrobione!";
+"First snow" = "Pierwszy śnieg";
 "First step" = "Pierwszy krok";
 "First time" = "Pierwszy raz";
 "First year of Pro %@ off" = "Pierwszy rok Pro taniej o %@";
@@ -695,6 +702,8 @@
 "Small steps every day" = "Małe kroki każdego dnia";
 "Smart reminder time" = "Inteligentna godzina przypomnień";
 "Smart time" = "Inteligentna godzina";
+"Snowball" = "Śnieżna kula";
+"Snowman avatar" = "Awatar bałwanka";
 "Some days" = "Niektóre dni";
 "Sort the Today screen by groups in Settings, and hold the Today widget to show one group." = "Ułóż ekran Dziś według grup w Ustawieniach i przytrzymaj widżet Dziś, aby pokazać jedną grupę.";
 "Sparks" = "Iskry";
