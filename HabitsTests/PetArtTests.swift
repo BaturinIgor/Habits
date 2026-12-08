@@ -31,7 +31,7 @@ final class PetArtTests: XCTestCase {
         for species in Pets.all {
             XCTAssertNotNil(PetStyle.style(for: species.id), species.id)
         }
-        XCTAssertEqual(PetStyle.all.count, 11)
+        XCTAssertEqual(PetStyle.all.count, 12)
         XCTAssertNil(PetStyle.style(for: "unknown"))
     }
 

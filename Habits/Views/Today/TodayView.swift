@@ -187,6 +187,14 @@ struct TodayView: View {
                     .plainRow(top: 4, bottom: 6)
                 }
 
+                // Челлендж «21 день в январе» (1.7.4): в первый день после онбординга не отвлекаем.
+                if isToday && NewYearChallenge.isCardShown() && OnboardingPlan.firstDay(store.data) == nil {
+                    NewYearChallengeCard(state: NewYearChallenge.state(store.data)) {
+                        DeepLink.shared.challenge = true
+                    }
+                    .plainRow(top: 4, bottom: 6)
+                }
+
                 if store.data.wallet.pet != nil && isToday {
                     PetCard { showingPet = true }
                         .plainRow(top: 4, bottom: 6)

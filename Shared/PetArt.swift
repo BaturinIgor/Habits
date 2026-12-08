@@ -9,7 +9,7 @@ import SwiftUI
 struct PetStyle {
     enum Ears { case none, cat, flop, tuft, bunny, fox, round, owl, horns, horse, flame }
     enum Tail { case none, cat, stub, pom, fox, dragon, phoenix }
-    enum Face { case plain, cat, dog, beak, bunny, fox, panda, owl }
+    enum Face { case plain, cat, dog, beak, bunny, fox, panda, owl, penguin }
 
     let id: String
     let fur: Color
@@ -29,6 +29,8 @@ struct PetStyle {
     var spikes = false
     var horn = false
     var mane = false
+    /// Шапка с помпоном и шарф (пингвин, 1.7.4; в pets.js его нет).
+    var winter = false
 
     static let all: [PetStyle] = [
         PetStyle(id: "cat", fur: Color(petHex: 0xf5a04a), light: Color(petHex: 0xffd9a0), belly: Color(petHex: 0xfff3e0),
@@ -56,6 +58,9 @@ struct PetStyle {
                  horn: true, mane: true),
         PetStyle(id: "phoenix", fur: Color(petHex: 0xff6b3d), light: Color(petHex: 0xffc06a), belly: Color(petHex: 0xffe0a3),
                  line: Color(petHex: 0xd94a1e), beak: Color(petHex: 0xffd34d), ears: .flame, tail: .phoenix, face: .beak, wings: true),
+        PetStyle(id: "penguin", fur: Color(petHex: 0x47659a), light: Color(petHex: 0x86a8dc), belly: Color(petHex: 0xffffff),
+                 line: Color(petHex: 0x2f4670), beak: Color(petHex: 0xffa53c), ears: .none, tail: .none, face: .penguin,
+                 wings: true, winter: true),
     ]
 
     /// Нарисованный вид для id из Pets.all; nil - рисуем эмодзи.
@@ -308,6 +313,21 @@ struct PetScene {
                 addPath(ellipse(100 + sx * 24, headY - 8, 20, 20), fill: color(S.belly), stroke: Stroke(color: S.line, width: 1.5))
             }
         }
+        if S.face == .penguin {
+            // Белая маска сердечком.
+            add("M\(R(0, -0.32)) C\(R(-0.2, -0.72)) \(R(-0.82, -0.6)) \(R(-0.78, 0.0)) C\(R(-0.76, 0.5)) \(R(-0.4, 0.84)) \(R(0, 0.84)) "
+                + "C\(R(0.4, 0.84)) \(R(0.76, 0.5)) \(R(0.78, 0.0)) C\(R(0.82, -0.6)) \(R(0.2, -0.72)) \(R(0, -0.32))Z", fill: color(S.belly))
+        }
+        if S.winter && stage < 3 {
+            let red = Color(petHex: 0xe8505b), rim = Color(petHex: 0xb83743), snow = Color(petHex: 0xfff6f0)
+            add("M\(R(-0.72, -0.62)) C\(R(-0.66, -1.2)) \(R(-0.28, -1.36)) \(R(0, -1.36)) C\(R(0.28, -1.36)) \(R(0.66, -1.2)) \(R(0.72, -0.62))Z",
+                fill: color(red), stroke: Stroke(color: rim, width: 2.5, join: .round))
+            add("M\(R(-0.22, -1.28)) Q\(R(-0.34, -1.0)) \(R(-0.34, -0.75)) M\(R(0.22, -1.28)) Q\(R(0.34, -1.0)) \(R(0.34, -0.75))",
+                stroke: Stroke(color: rim, width: 2, cap: .round), opacity: 0.6)
+            addPath(Path(roundedRect: CGRect(x: 100 - hr * 0.82, y: headY - hr * 0.82, width: hr * 1.64, height: hr * 0.28), cornerRadius: hr * 0.14),
+                    fill: color(snow), stroke: Stroke(color: Color(petHex: 0xdccfc6), width: 2))
+            addPath(ellipse(100, headY - hr * 1.42, hr * 0.19, hr * 0.19), fill: color(snow), stroke: Stroke(color: Color(petHex: 0xdccfc6), width: 2))
+        }
         if S.mane {
             add("M\(R(-0.1, -1.0)) C\(R(-0.7, -1.05)) \(R(-1.1, -0.5)) \(R(-0.95, 0.15)) C\(R(-0.8, -0.3)) \(R(-0.6, -0.6)) \(R(-0.2, -0.72))Z",
                 fill: color(Color(petHex: 0xf7a8d8)))
@@ -333,7 +353,7 @@ struct PetScene {
 
         // Мордочка.
         let y = headY - 8
-        let beak = S.face == .beak || S.face == .owl
+        let beak = S.face == .beak || S.face == .owl || S.face == .penguin
         if !beak && S.face != .fox && S.face != .panda {
             addPath(ellipse(100, headY + (stage < 2 ? 24 : 20), stage < 2 ? 34 : 30, stage < 2 ? 24 : 20), fill: color(S.belly), opacity: 0.95)
         }
@@ -405,6 +425,16 @@ struct PetScene {
         }
         if S.spikes && stage >= 1 {
             add("M\(R(-0.08, -0.98)) l8 -14 l8 14z", fill: color(S.belly), stroke: Stroke(color: S.line, width: 2, join: .round))
+        }
+
+        // Шарф: поверх крыльев, под клювом.
+        if S.winter && stage >= 1 {
+            let ny = headY + hr * 0.8, w = hr * (stage >= 2 ? 0.74 : 0.7)
+            let scarf = Color(petHex: 0xe8505b), rim = Color(petHex: 0xb83743)
+            add("M\(100 + w * 0.35) \(ny + 8) l20 4 l-4 30 l-18 -3z", fill: color(scarf), stroke: Stroke(color: rim, width: 2, join: .round))
+            add("M\(100 + w * 0.35 + 1) \(ny + 27) l17 3", stroke: Stroke(color: .white, width: 4))
+            add("M\(100 - w) \(ny - 6) Q100 \(ny + 18) \(100 + w) \(ny - 6)", stroke: Stroke(color: rim, width: 16, cap: .round))
+            add("M\(100 - w) \(ny - 6) Q100 \(ny + 18) \(100 + w) \(ny - 6)", stroke: Stroke(color: scarf, width: 12, cap: .round))
         }
 
         // Лапы.

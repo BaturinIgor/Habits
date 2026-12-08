@@ -36,6 +36,7 @@
 "A week strong" = "Seminggu penuh";
 "A whole year" = "Setahun penuh";
 "Abstract ideas and news" = "Gagasan abstrak dan berita";
+"Achievement and %lld sparks" = "Pencapaian dan ✨ %lld";
 "Achievements" = "Pencapaian";
 "Achievements and rewards" = "Pencapaian dan hadiah";
 "Active" = "Aktif";
@@ -127,6 +128,7 @@
 "Cancel" = "Batal";
 "Cat" = "Kucing";
 "Chain reaction" = "Reaksi berantai";
+"Challenge complete!" = "Tantangan selesai!";
 "Changes from your family now show up within seconds while the app is open. Pull down on Today to update right away." = "Perubahan dari keluargamu kini muncul dalam hitungan detik saat aplikasi terbuka. Tarik layar Hari ini ke bawah untuk langsung memperbarui.";
 "Changes sync through iCloud with everyone in the group." = "Perubahan disinkronkan lewat iCloud dengan semua anggota grup.";
 "Check off 10 habits after 10 pm" = "Centang 10 kebiasaan setelah pukul 22.00";
@@ -136,12 +138,14 @@
 "Check off a habit" = "Centang kebiasaan";
 "Check off a habit for the first time" = "Centang kebiasaan untuk pertama kali";
 "Check off a habit right from Control Center or the Action button." = "Centang kebiasaan langsung dari Pusat Kontrol atau tombol Tindakan.";
+"Check off at least one habit on any 21 days in January." = "Centang minimal satu kebiasaan pada 21 hari mana pun di bulan Januari.";
 "Check off by" = "Centang berdasarkan";
 "Check off habits 100 times" = "Centang kebiasaan 100 kali";
 "Check off habits 1000 times" = "Centang kebiasaan 1000 kali";
 "Check off habits 50 times" = "Centang kebiasaan 50 kali";
 "Check off habits 500 times" = "Centang kebiasaan 500 kali";
 "Check off habits by Apple Health" = "Centang kebiasaan lewat Apple Kesehatan";
+"Check off habits on 21 days in January 2027" = "Centang kebiasaan pada 21 hari di Januari 2027";
 "Check off habits on 30 different days" = "Centang kebiasaan di 30 hari berbeda";
 "Check off habits on 365 different days" = "Centang kebiasaan di 365 hari berbeda";
 "Check off habits to earn more." = "Centang kebiasaan untuk mendapat lebih banyak.";
@@ -205,6 +209,7 @@
 "Day" = "Hari";
 "Day summary" = "Ringkasan hari";
 "Days: %@" = "Hari: %@";
+"Days: %lld of %lld" = "Hari: %lld dari %lld";
 "Delete" = "Hapus";
 "Delete entry" = "Hapus catatan";
 "Delete habit" = "Hapus kebiasaan";
@@ -295,6 +300,7 @@
 "Free version" = "Versi gratis";
 "Freeze" = "Pembekuan";
 "Freezes this month" = "Pembekuan bulan ini";
+"Fresh start" = "Awal baru";
 "Full for today" = "Kenyang untuk hari ini";
 "Full mood journal" = "Jurnal suasana hati lengkap";
 "Get Pro on your iPhone to use the timer on Apple Watch." = "Aktifkan Pro di iPhone untuk memakai timer di Apple Watch.";
@@ -429,6 +435,7 @@
 "Mark habit" = "Centang kebiasaan";
 "Marks a habit as done for today." = "Menandai kebiasaan selesai hari ini.";
 "Meditate" = "Bermeditasi";
+"Meet the penguin" = "Temui penguin";
 "Message a friend" = "Kirim pesan ke teman";
 "Midnight" = "Tengah malam";
 "Mindful minutes" = "Menit kesadaran";
@@ -469,6 +476,7 @@
 "N times a week" = "N kali seminggu";
 "Name" = "Nama";
 "Never" = "Belum pernah";
+"New Year challenge" = "Tantangan Tahun Baru";
 "New Year offer" = "Penawaran Tahun Baru";
 "New achievement!" = "Pencapaian baru!";
 "New app icons" = "Ikon aplikasi baru";
@@ -557,6 +565,8 @@
 "Paste the message into any mail app and send it to %@." = "Tempel pesan di aplikasi email apa pun dan kirim ke %@.";
 "Pause" = "Jeda";
 "Paused until %@" = "Dijeda hingga %@";
+"Penguin" = "Penguin";
+"Penguin for your pet" = "Penguin peliharaan";
 "Per week" = "Per minggu";
 "Perfect day" = "Hari sempurna";
 "Perfect days" = "Hari sempurna";
@@ -696,6 +706,7 @@
 "Start timer" = "Mulai timer";
 "Start with one check-in today. Small steps count." = "Mulai dengan satu centang hari ini. Langkah kecil pun berarti.";
 "Starts a countdown with a Live Activity. When time's up, the habit is checked off." = "Memulai hitung mundur dengan Aktivitas Langsung. Saat waktu habis, kebiasaan ditandai selesai.";
+"Starts on %@" = "Mulai: %@";
 "Statistics" = "Statistik";
 "Statistics will appear once you start checking off habits." = "Statistik akan muncul setelah kamu mulai mencentang kebiasaan.";
 "Status" = "Status";
@@ -742,6 +753,7 @@
 "That's how a streak starts. Want a gentle reminder so you don't forget tomorrow?" = "Begitulah rentetan dimulai. Mau pengingat supaya besok tidak lupa?";
 "The Pro screen now lists everything it includes, and opens on the feature you tapped." = "Layar Pro kini menampilkan semua isinya dan terbuka di fitur yang kamu ketuk.";
 "The backup in iCloud: %@, %@, habits: %lld. It updates by itself when you leave the app. Photos for the avatar and background aren't included." = "Cadangan di iCloud: %@, %@, kebiasaan: %lld. Diperbarui otomatis saat kamu keluar dari aplikasi. Foto avatar dan latar tidak termasuk.";
+"The challenge is over." = "Tantangan telah berakhir.";
 "The code won't work if your friend already has Pro." = "Kode tidak berlaku jika temanmu sudah punya Pro.";
 "The free version has reached its habit limit. Open ZenHab to get Pro." = "Versi gratis sudah mencapai batas kebiasaan. Buka ZenHab untuk mendapatkan Pro.";
 "The free version has up to 5 active habits." = "Versi gratis memiliki hingga 5 kebiasaan aktif.";
@@ -850,6 +862,7 @@
 "When you come back to the app, it asks for %@ first." = "Saat kembali ke aplikasi, kamu akan diminta %@ dulu.";
 "Which habit?" = "Kebiasaan yang mana?";
 "Widget" = "Widget";
+"Winter background" = "Latar musim dingin";
 "With Pro, ZenHab asks for Face ID or your passcode when you open it, so your habits and journal stay private. Turn it on in Settings." = "Dengan Pro, ZenHab meminta Face ID atau kode sandi saat dibuka agar kebiasaan dan jurnalmu tetap pribadi. Aktifkan di Pengaturan.";
 "With Pro, export all check-ins with notes and mood as a table for Numbers, Excel or Google Sheets." = "Dengan Pro, ekspor semua centang beserta catatan dan suasana hati sebagai tabel untuk Numbers, Excel, atau Google Sheets.";
 "With Pro, give a habit a duration. The countdown runs on the Lock Screen and in the Dynamic Island and checks the habit off when time is up." = "Dengan Pro, beri durasi pada kebiasaan. Hitung mundur tampil di Layar Terkunci dan Dynamic Island, lalu kebiasaan tercentang saat waktu habis.";
@@ -872,6 +885,7 @@
 "Yesterday" = "Kemarin";
 "Yoga" = "Yoga";
 "You can allow or deny access to each type of data in Settings → Privacy & Security → Health → ZenHab." = "Kamu bisa mengizinkan atau menolak akses ke setiap jenis data di Pengaturan → Privasi & Keamanan → Kesehatan → ZenHab.";
+"You have the whole month, so a missed day is fine." = "Kamu punya waktu sebulan penuh, jadi terlewat sehari tidak masalah.";
 "You usually check it off around %@" = "Kamu biasanya mencentangnya sekitar %@";
 "You usually check it off around %@. The reminder will move to %@." = "Kamu biasanya mencentangnya sekitar %@. Pengingat akan pindah ke %@.";
 "You're doing great!" = "Kamu hebat!";
@@ -892,6 +906,7 @@
 "Your pet's mood and feeding right from the Home Screen." = "Suasana hati dan makan hewanmu langsung dari Layar Utama.";
 "Your photo" = "Fotomu";
 "Your plan is ready" = "Rencanamu sudah siap";
+"Your reward" = "Hadiahmu";
 "Your week in review" = "Ringkasan minggumu";
 "Your whole mood history, a monthly chart and which habits lift your mood." = "Seluruh riwayat suasana hati, grafik bulanan, dan kebiasaan yang memperbaikinya.";
 "Your year in review" = "Ringkasan tahunmu";

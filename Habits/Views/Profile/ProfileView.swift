@@ -52,7 +52,7 @@ struct ProfileView: View {
                             .frame(maxWidth: 220)
                         HStack(spacing: 18) {
                             Label("\(facts.totalDone)", systemImage: "checkmark.circle.fill")
-                            Label("\(unlocked.count)/\(Achievements.all.count)", systemImage: "trophy.fill")
+                            Label("\(unlocked.count)/\(listed(Achievements.all, unlocked).count)", systemImage: "trophy.fill")
                             Label("\(facts.bestStreak)", systemImage: "flame.fill")
                         }
                         .font(.subheadline.weight(.semibold))
@@ -80,7 +80,7 @@ struct ProfileView: View {
                         switch tab {
                         case .achievements:
                             LazyVGrid(columns: grid, spacing: 12) {
-                                ForEach(Achievements.all) { achievement in
+                                ForEach(listed(Achievements.all, unlocked)) { achievement in
                                     AchievementTile(achievement: achievement, facts: facts,
                                                     unlocked: unlocked.contains(achievement.id))
                                 }
@@ -98,7 +98,8 @@ struct ProfileView: View {
                         case .backgrounds:
                             LazyVGrid(columns: smallGrid, spacing: 12) {
                                 PhotoRewardTile(slot: .background) { showingPaywall = true }
-                                ForEach(Rewards.backgrounds) { reward in
+                                ForEach(Rewards.backgrounds.filter { $0.id != NewYearChallenge.backgroundID
+                                    || NewYearChallenge.isListed(unlocked: unlocked) }) { reward in
                                     rewardButton(reward, unlocked: unlocked, isPro: isPro,
                                                  selected: store.data.settings.backgroundID == reward.id) {
                                         BackgroundSwatch(reward: reward).frame(height: 84)
@@ -133,6 +134,11 @@ struct ProfileView: View {
                 Text("Unlock: \(String(localized: hint?.detail ?? ""))")
             }
         }
+    }
+
+    /// Достижение челленджа вне января видят только те, кто его получил: иначе его уже не открыть.
+    private func listed(_ all: [Achievement], _ unlocked: Set<String>) -> [Achievement] {
+        all.filter { $0.id != NewYearChallenge.achievementID || NewYearChallenge.isListed(unlocked: unlocked) }
     }
 
     private func rewardButton<Content: View>(_ reward: Reward, unlocked: Set<String>, isPro: Bool,

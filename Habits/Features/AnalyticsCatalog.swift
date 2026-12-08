@@ -38,6 +38,7 @@ enum AnalyticsScreen: String, CaseIterable {
     case groups = "Groups"
     case groupDetail = "GroupDetail"
     case appIcon = "AppIcon"
+    case challenge = "Challenge"
 }
 
 /// Действия пользователя: каждое уходит своим событием с параметром screen.

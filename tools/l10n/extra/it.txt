@@ -916,3 +916,18 @@ I track my habits with ZenHab. Try it: a month of Pro is free with this link: %@
 After the free month: %@. Cancel anytime.||Dopo il mese gratuito: %@. Disdici quando vuoi.
 After the free month the subscription renews automatically. Cancel anytime.||Dopo il mese gratuito l'abbonamento si rinnova automaticamente. Disdici quando vuoi.
 The code won't work if your friend already has Pro.||Il codice non funziona se il tuo amico ha già Pro.
+New Year challenge||Sfida di Capodanno
+Days: %lld of %lld||Giorni: %lld di %lld
+Starts on %@||Inizio: %@
+Challenge complete!||Sfida completata!
+The challenge is over.||La sfida è finita.
+Check off at least one habit on any 21 days in January.||Spunta almeno un'abitudine in 21 giorni qualsiasi di gennaio.
+You have the whole month, so a missed day is fine.||Hai tutto il mese, quindi saltare un giorno non è un problema.
+Your reward||La tua ricompensa
+Winter background||Sfondo invernale
+Fresh start||Nuovo inizio
+Check off habits on 21 days in January 2027||Spunta abitudini in 21 giorni di gennaio 2027
+Meet the penguin||Conosci il pinguino
+Penguin||Pinguino
+Penguin for your pet||Un pinguino come animale
+Achievement and %lld sparks||Traguardo e ✨ %lld

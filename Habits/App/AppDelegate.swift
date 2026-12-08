@@ -8,6 +8,12 @@ final class SceneDelegate: NSObject, UIWindowSceneDelegate {
         if let metadata = connectionOptions.cloudKitShareMetadata {
             Task { await FamilySync.shared.accept(metadata) }
         }
+        DeepLink.shared.open(connectionOptions.urlContexts.map(\.url))
+    }
+
+    /// Ссылка zenhab://challenge из события App Store, когда приложение уже запущено.
+    func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+        DeepLink.shared.open(URLContexts.map(\.url))
     }
 
     func windowScene(_ windowScene: UIWindowScene, userDidAcceptCloudKitShareWith cloudKitShareMetadata: CKShare.Metadata) {

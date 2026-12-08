@@ -24,6 +24,8 @@ struct AchievementFacts {
     var notedChecks = 0
     var streakWeeks = 0
     var streakMonths = 0
+    /// Дни челленджа «21 день в январе» (1.7.4).
+    var challengeDays = 0
 
     init(data: AppData, now: Date = Date()) {
         let calendar = Calendar.app
@@ -67,6 +69,9 @@ struct AchievementFacts {
             }
         }
         activeDays = days.count
+        if let interval = NewYearChallenge.interval(now: now, calendar: calendar) {
+            challengeDays = NewYearChallenge.days(data, in: interval, calendar: calendar).count
+        }
         for habit in data.habits {
             let stats = Stats.habit(habit, in: data, now: now, calendar: calendar)
             if !stats.isWeekly { bestStreak = max(bestStreak, stats.bestStreak) }
@@ -116,7 +121,7 @@ enum Achievements {
                      "perfectDay", "perfectWeek", "perfectTen", "perfectMonth",
                      "regular", "veteran", "earlyBird", "lark", "nightOwl", "weekend",
                      "comeback", "resilient", "frozen", "minimalist", "weeklyHero", "goalGetter", "chainReaction",
-                     "collector", "architect", "organizer", "writer", "reflective", "chronicler"]
+                     "collector", "architect", "organizer", "writer", "reflective", "chronicler", "newYear21"]
         return raw.sorted { (order.firstIndex(of: $0.id) ?? 999) < (order.firstIndex(of: $1.id) ?? 999) }
     }()
 
@@ -193,6 +198,8 @@ enum Achievements {
                     detail: "Write 50 notes", goal: 50) { $0.notes },
         Achievement(id: "reflective", icon: "text.bubble.fill", color: .purple, title: "Reflective",
                     detail: "Add a note to 20 completed habits", goal: 20) { $0.notedChecks },
+        Achievement(id: NewYearChallenge.achievementID, icon: "snowflake.circle.fill", color: .blue, title: "Fresh start",
+                    detail: "Check off habits on 21 days in January 2027", goal: NewYearChallenge.goal) { $0.challengeDays },
     ]
 
     static func unlockedIDs(_ data: AppData) -> Set<String> {
@@ -283,6 +290,8 @@ enum Rewards {
                colors: [c(0.5, 0.9, 0.75), c(0.75, 0.95, 0.9)]),
         Reward(id: "candy", kind: .background, unlock: .achievement("collector"), needsPro: false, emoji: "",
                colors: [c(1, 0.6, 0.8), c(0.75, 0.7, 1)]),
+        Reward(id: NewYearChallenge.backgroundID, kind: .background, unlock: .achievement(NewYearChallenge.achievementID),
+               needsPro: false, emoji: "", colors: [c(0.35, 0.55, 0.95), c(0.65, 0.85, 1), c(0.93, 0.97, 1)]),
         Reward(id: "ocean", kind: .background, unlock: .achievement("hundredChecks"), needsPro: true, emoji: "",
                colors: [c(0.1, 0.45, 0.85), c(0.3, 0.85, 0.9)]),
         Reward(id: "aurora", kind: .background, unlock: .achievement("streak30"), needsPro: true, emoji: "",
