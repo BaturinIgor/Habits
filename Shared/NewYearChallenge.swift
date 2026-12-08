@@ -39,6 +39,10 @@ enum NewYearChallenge {
         var phase: Phase
         /// Засчитанные дни, yyyy-MM-dd.
         var days: Set<String>
+        /// До какой награды ещё можно дойти (или уже дошёл).
+        var target: Milestone = .penguin
+        /// Следующая награда на пути к `target`.
+        var next: Milestone? { Milestone.allCases.first { $0.days > days.count && $0.days <= target.days } }
         var isComplete: Bool { days.count >= NewYearChallenge.goal }
         var count: Int { min(days.count, NewYearChallenge.goal) }
     }
@@ -66,7 +70,8 @@ enum NewYearChallenge {
     static func state(_ data: AppData, now: Date = Date(), calendar: Calendar = .app) -> State {
         guard let interval = interval(now: now, calendar: calendar) else { return State(phase: .ended, days: []) }
         let phase: Phase = now < interval.start ? .upcoming : (now < interval.end ? .active : .ended)
-        return State(phase: phase, days: days(data, in: interval, calendar: calendar))
+        return State(phase: phase, days: days(data, in: interval, calendar: calendar),
+                     target: reachable(data, now: now, calendar: calendar) ?? .penguin)
     }
 
     static func days(_ data: AppData, in interval: DateInterval, calendar: Calendar = .app) -> Set<String> {
@@ -111,19 +116,31 @@ enum NewYearChallenge {
         !achievementIDs.contains(achievementID) || unlocked.contains(achievementID) || isSeason(now: now)
     }
 
+    /// Напоминания: не больше трёх за январь, в фиксированные дни вечером.
+    static let reminderDays = [9, 16, 23]
+    static let reminderHour = 19
+
+    /// Только тем, кто уже начал (есть хотя бы один день) и ещё может получить награду.
+    /// Если в этот день уже есть отметка, не напоминаем.
+    static func reminders(_ data: AppData, now: Date, calendar: Calendar = .app) -> [(date: Date, day: String, left: Int)] {
+        guard data.settings.challengeReminders,
+              let interval = interval(now: now, calendar: calendar) else { return [] }
+        let counted = days(data, in: interval, calendar: calendar)
+        guard !counted.isEmpty else { return [] }
+        return reminderDays.compactMap { number in
+            guard let day = calendar.date(byAdding: .day, value: number - 1, to: interval.start),
+                  let fire = calendar.date(byAdding: .hour, value: reminderHour, to: day),
+                  fire > now.addingTimeInterval(2), fire < interval.end else { return nil }
+            let key = DayKey.make(day, calendar: calendar)
+            guard !counted.contains(key), let target = reachable(data, now: fire, calendar: calendar),
+                  let next = Milestone.allCases.first(where: { $0.days > counted.count && $0.days <= target.days })
+            else { return nil }
+            return (fire, key, next.days - counted.count)
+        }
+    }
+
     /// Ссылка для события в App Store: zenhab://challenge.
     static func opens(_ url: URL) -> Bool {
         url.scheme?.lowercased() == "zenhab" && url.host?.lowercased() == "challenge"
-    }
-}
-
-/// Ссылка, по которой открыли приложение: её принимает SceneDelegate, а экран показывает RootView.
-@MainActor @Observable
-final class DeepLink {
-    static let shared = DeepLink()
-    var challenge = false
-
-    func open(_ urls: [URL]) {
-        if urls.contains(where: NewYearChallenge.opens) { challenge = true }
     }
 }

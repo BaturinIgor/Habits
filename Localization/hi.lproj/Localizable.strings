@@ -25,6 +25,7 @@
 "1 spark for each check-in, up to %lld a day" = "हर पूरी आदत पर 1 चिंगारी, दिन में अधिकतम %lld";
 "14 days" = "14 दिन";
 "21 days" = "21 दिन";
+"21 days done!" = "21 दिन पूरे!";
 "30 perfect days in a row" = "लगातार 30 परफ़ेक्ट दिन";
 "7 days" = "7 दिन";
 "7 perfect days in a row" = "लगातार 7 परफ़ेक्ट दिन";
@@ -134,6 +135,7 @@
 "Cat" = "बिल्ली";
 "Chain reaction" = "चेन रिएक्शन";
 "Challenge complete!" = "चैलेंज पूरा!";
+"Challenge reminders" = "चैलेंज रिमाइंडर";
 "Changes from your family now show up within seconds while the app is open. Pull down on Today to update right away." = "ऐप खुला होने पर परिवार के बदलाव अब कुछ सेकंड में दिखते हैं। तुरंत अपडेट के लिए “आज” को नीचे खींचें।";
 "Changes sync through iCloud with everyone in the group." = "बदलाव iCloud के ज़रिए समूह के सभी लोगों के साथ सिंक होते हैं।";
 "Check off 10 habits after 10 pm" = "रात 10 बजे के बाद 10 आदतें पूरी करें";
@@ -142,6 +144,7 @@
 "Check off 50 habits before 8 am" = "सुबह 8 बजे से पहले 50 आदतें पूरी करें";
 "Check off a habit" = "आदत पूरी करें";
 "Check off a habit for the first time" = "पहली बार कोई आदत पूरी करें";
+"Check off a habit on 21 days in January and get a penguin. There are rewards at 7 and 14 days too." = "जनवरी में 21 दिन आदत पूरी करें और पेंगुइन पाएँ। 7 और 14 दिन पर भी इनाम हैं।";
 "Check off a habit right from Control Center or the Action button." = "कंट्रोल सेंटर या ऐक्शन बटन से सीधे आदत पूरी करें।";
 "Check off at least one habit on any 21 days in January." = "जनवरी के किन्हीं भी 21 दिनों में कम से कम एक आदत पूरी करें।";
 "Check off by" = "इसके आधार पर पूरा करें";
@@ -159,6 +162,7 @@
 "Check off without the timer" = "टाइमर के बिना पूरा करें";
 "Check your internet connection and try again, or send it by email." = "इंटरनेट कनेक्शन जाँचें और फिर से कोशिश करें, या ईमेल से भेजें।";
 "Check-ins" = "पूरी की गई आदतें";
+"Check-offs reach your family group even when the app is closed. You get a notification about check-offs and new habits." = "ऐप बंद होने पर भी पूरी की गई आदतें परिवार समूह तक पहुँचती हैं। पूरी हुई और नई आदतों की सूचना मिलती है।";
 "Checked off" = "पूरे किए";
 "Checked off by %@" = "%@ ने पूरा किया";
 "Checked off in your family group" = "परिवार समूह में पूरा किया गया";
@@ -217,6 +221,7 @@
 "Date" = "तारीख़";
 "Day" = "दिन";
 "Day summary" = "दिन का सारांश";
+"Days left to your next reward: %lld. Check off a habit today." = "अगले इनाम तक %lld दिन। आज एक आदत पूरी करें।";
 "Days: %@" = "दिन: %@";
 "Days: %lld of %lld" = "दिन: %lld/%lld";
 "Delete" = "हटाएँ";
@@ -284,6 +289,7 @@
 "Family groups work in the App Store version of ZenHab." = "फ़ैमिली समूह ZenHab के App Store संस्करण में काम करते हैं।";
 "Family habits updated" = "परिवार की आदतें अपडेट हुईं";
 "Family members will lose this group. The habits stay with you." = "परिवार के लोगों से यह समूह हट जाएगा। आदतें आपके पास रहेंगी।";
+"Family updates right away" = "परिवार के अपडेट तुरंत";
 "Faster family groups" = "तेज़ फ़ैमिली ग्रुप";
 "Feed" = "खिलाएँ";
 "Feed pet" = "पालतू को खिलाएँ";
@@ -520,6 +526,7 @@
 "No habits yet" = "अभी कोई आदत नहीं";
 "No impulse purchases" = "बिना सोचे ख़रीदारी नहीं";
 "No mail account" = "मेल खाता नहीं है";
+"No more than three in January." = "जनवरी में तीन से ज़्यादा नहीं।";
 "No phone before bed" = "सोने से पहले फ़ोन नहीं";
 "No purchases found for this Apple Account." = "इस Apple खाते के लिए कोई खरीद नहीं मिली।";
 "No smoking" = "धूम्रपान नहीं";
@@ -789,6 +796,7 @@
 "The widget will update after unlocking." = "अनलॉक करने के बाद विजेट अपडेट होगा।";
 "There are no purchases yet: this switch turns Pro features on for testing." = "अभी खरीदारी नहीं है: यह स्विच टेस्ट के लिए Pro सुविधाएँ चालू करता है।";
 "There's a backup in your iCloud from %@. Habits in it: %lld." = "आपके iCloud में %@ का बैकअप है। इसमें आदतें: %lld।";
+"This January you can still reach the reward for %lld days." = "इस जनवरी में आप अभी भी %lld दिन का इनाम पा सकते हैं।";
 "This group and its habits will be removed from this iPhone." = "यह समूह और इसकी आदतें इस iPhone से हटा दी जाएँगी।";
 "This is a pattern in your entries, not proof that the habit is the cause." = "यह आपकी एंट्री में दिखा एक पैटर्न है, इस बात का सबूत नहीं कि वजह यही आदत है।";
 "Tidy up for 10 minutes" = "10 मिनट सफ़ाई";

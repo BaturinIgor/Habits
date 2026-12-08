@@ -25,6 +25,7 @@
 "1 spark for each check-in, up to %lld a day" = "チェックごとに1スパーク、1日最大%lld";
 "14 days" = "14日";
 "21 days" = "21日";
+"21 days done!" = "21日達成！";
 "30 perfect days in a row" = "完璧な日を30日連続";
 "7 days" = "7日";
 "7 perfect days in a row" = "7日連続でパーフェクト";
@@ -134,6 +135,7 @@
 "Cat" = "ネコ";
 "Chain reaction" = "連鎖反応";
 "Challenge complete!" = "チャレンジ達成！";
+"Challenge reminders" = "チャレンジのリマインダー";
 "Changes from your family now show up within seconds while the app is open. Pull down on Today to update right away." = "アプリを開いている間、家族の変更が数秒で反映されます。「今日」を下に引くとすぐに更新できます。";
 "Changes sync through iCloud with everyone in the group." = "変更はiCloudでグループ全員に同期されます。";
 "Check off 10 habits after 10 pm" = "22時以降に10回チェック";
@@ -142,6 +144,7 @@
 "Check off 50 habits before 8 am" = "朝8時前に50回チェック";
 "Check off a habit" = "習慣をチェック";
 "Check off a habit for the first time" = "初めて習慣をチェック";
+"Check off a habit on 21 days in January and get a penguin. There are rewards at 7 and 14 days too." = "1月に21日間習慣をチェックするとペンギンがもらえます。7日と14日にもごほうびがあります。";
 "Check off a habit right from Control Center or the Action button." = "コントロールセンターやアクションボタンから習慣をチェック。";
 "Check off at least one habit on any 21 days in January." = "1月のうち好きな21日間、習慣を1つ以上チェックしましょう。";
 "Check off by" = "自動チェックの基準";
@@ -159,6 +162,7 @@
 "Check off without the timer" = "タイマーなしでチェック";
 "Check your internet connection and try again, or send it by email." = "インターネット接続を確認してもう一度お試しいただくか、メールで送信してください。";
 "Check-ins" = "チェック";
+"Check-offs reach your family group even when the app is closed. You get a notification about check-offs and new habits." = "アプリを閉じていてもチェックが家族グループに届きます。チェックと新しい習慣を通知します。";
 "Checked off" = "チェック済み";
 "Checked off by %@" = "%@ がチェックしました";
 "Checked off in your family group" = "家族グループでチェック済み";
@@ -217,6 +221,7 @@
 "Date" = "日付";
 "Day" = "日";
 "Day summary" = "今日のまとめ";
+"Days left to your next reward: %lld. Check off a habit today." = "次のごほうびまで%lld日。今日も習慣をチェックしよう。";
 "Days: %@" = "曜日：%@";
 "Days: %lld of %lld" = "日数：%lld/%lld";
 "Delete" = "削除";
@@ -284,6 +289,7 @@
 "Family groups work in the App Store version of ZenHab." = "ファミリーグループはApp Store版のZenHabで使えます。";
 "Family habits updated" = "家族の習慣が更新されました";
 "Family members will lose this group. The habits stay with you." = "家族からこのグループが消えます。習慣はあなたの手元に残ります。";
+"Family updates right away" = "家族の更新がすぐ届く";
 "Faster family groups" = "ファミリーグループが高速に";
 "Feed" = "ごはんをあげる";
 "Feed pet" = "ペットにごはん";
@@ -520,6 +526,7 @@
 "No habits yet" = "まだ習慣がありません";
 "No impulse purchases" = "衝動買いしない";
 "No mail account" = "メールアカウントがありません";
+"No more than three in January." = "1月に3回まで。";
 "No phone before bed" = "寝る前にスマホを見ない";
 "No purchases found for this Apple Account." = "この Apple アカウントの購入は見つかりませんでした。";
 "No smoking" = "禁煙";
@@ -789,6 +796,7 @@
 "The widget will update after unlocking." = "ロック解除後にウィジェットが更新されます。";
 "There are no purchases yet: this switch turns Pro features on for testing." = "まだ購入機能はありません。このスイッチでPro機能をテストできます。";
 "There's a backup in your iCloud from %@. Habits in it: %lld." = "iCloud に %@ のバックアップがあります。習慣：%lld。";
+"This January you can still reach the reward for %lld days." = "この1月はまだ%lld日のごほうびに届きます。";
 "This group and its habits will be removed from this iPhone." = "このグループと習慣はこのiPhoneから削除されます。";
 "This is a pattern in your entries, not proof that the habit is the cause." = "これは記録に見られる傾向で、習慣が原因だという証拠ではありません。";
 "Tidy up for 10 minutes" = "10分片付ける";

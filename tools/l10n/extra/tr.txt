@@ -947,3 +947,11 @@ Check off habits on 14 days in January 2027||Ocak 2027'de 14 gün alışkanlık 
 21 days||21 gün
 Snowman avatar||Kardan adam avatarı
 Each step also gives %lld sparks.||Her adım ayrıca %lld kıvılcım verir.
+Days left to your next reward: %lld. Check off a habit today.||Sonraki ödüle kalan gün: %lld. Bugün bir alışkanlık işaretle.
+This January you can still reach the reward for %lld days.||Bu ocakta hâlâ %lld günlük ödüle ulaşabilirsin.
+Challenge reminders||Meydan okuma hatırlatıcıları
+No more than three in January.||Ocak ayında en fazla üç.
+21 days done!||21 gün tamam!
+Check off a habit on 21 days in January and get a penguin. There are rewards at 7 and 14 days too.||Ocakta 21 gün alışkanlık işaretle, penguen kazan. 7. ve 14. günlerde de ödül var.
+Family updates right away||Aile güncellemeleri anında
+Check-offs reach your family group even when the app is closed. You get a notification about check-offs and new habits.||İşaretlemeler uygulama kapalıyken de aile grubuna ulaşır. İşaretlemeler ve yeni alışkanlıklar için bildirim alırsın.

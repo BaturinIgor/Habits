@@ -947,3 +947,11 @@ Check off habits on 14 days in January 2027||Marque hábitos em 14 dias de janei
 21 days||21 dias
 Snowman avatar||Avatar de boneco de neve
 Each step also gives %lld sparks.||Cada etapa também dá %lld faíscas.
+Days left to your next reward: %lld. Check off a habit today.||Dias para a próxima recompensa: %lld. Marque um hábito hoje.
+This January you can still reach the reward for %lld days.||Neste janeiro você ainda pode alcançar a recompensa de %lld dias.
+Challenge reminders||Lembretes do desafio
+No more than three in January.||No máximo três em janeiro.
+21 days done!||21 dias concluídos!
+Check off a habit on 21 days in January and get a penguin. There are rewards at 7 and 14 days too.||Marque um hábito em 21 dias de janeiro e ganhe um pinguim. Há recompensas também aos 7 e 14 dias.
+Family updates right away||Família atualizada na hora
+Check-offs reach your family group even when the app is closed. You get a notification about check-offs and new habits.||As marcações chegam ao grupo familiar mesmo com o app fechado. Você recebe avisos de marcações e hábitos novos.

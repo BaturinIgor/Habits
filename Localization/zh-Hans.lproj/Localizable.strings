@@ -25,6 +25,7 @@
 "1 spark for each check-in, up to %lld a day" = "每次打卡 1 个火花，每天最多 %lld 个";
 "14 days" = "14天";
 "21 days" = "21天";
+"21 days done!" = "21天达成！";
 "30 perfect days in a row" = "连续 30 个完美日";
 "7 days" = "7天";
 "7 perfect days in a row" = "连续 7 个完美日";
@@ -134,6 +135,7 @@
 "Cat" = "小猫";
 "Chain reaction" = "连锁反应";
 "Challenge complete!" = "挑战完成！";
+"Challenge reminders" = "挑战提醒";
 "Changes from your family now show up within seconds while the app is open. Pull down on Today to update right away." = "应用打开时，家人的更改几秒内就会显示。在“今天”下拉可立即更新。";
 "Changes sync through iCloud with everyone in the group." = "更改会通过 iCloud 同步给组内所有人。";
 "Check off 10 habits after 10 pm" = "在 22 点后打卡 10 次";
@@ -142,6 +144,7 @@
 "Check off 50 habits before 8 am" = "早上 8 点前打卡 50 次";
 "Check off a habit" = "打卡习惯";
 "Check off a habit for the first time" = "第一次打卡";
+"Check off a habit on 21 days in January and get a penguin. There are rewards at 7 and 14 days too." = "在1月完成习惯满21天即可获得企鹅。7天和14天也有奖励。";
 "Check off a habit right from Control Center or the Action button." = "直接在控制中心或操作按钮中打卡习惯。";
 "Check off at least one habit on any 21 days in January." = "在一月的任意 21 天里，每天至少完成一个习惯。";
 "Check off by" = "自动打卡依据";
@@ -159,6 +162,7 @@
 "Check off without the timer" = "不计时直接打卡";
 "Check your internet connection and try again, or send it by email." = "请检查网络连接后重试，或通过邮件发送。";
 "Check-ins" = "打卡";
+"Check-offs reach your family group even when the app is closed. You get a notification about check-offs and new habits." = "即使应用已关闭，打卡也会同步到家庭群组。打卡和新习惯都会通知你。";
 "Checked off" = "已打卡";
 "Checked off by %@" = "%@ 已打卡";
 "Checked off in your family group" = "已在家庭群组中打卡";
@@ -217,6 +221,7 @@
 "Date" = "日期";
 "Day" = "日";
 "Day summary" = "今日小结";
+"Days left to your next reward: %lld. Check off a habit today." = "距离下一个奖励还有%lld天。今天完成一个习惯吧。";
 "Days: %@" = "日期：%@";
 "Days: %lld of %lld" = "天数：%lld/%lld";
 "Delete" = "删除";
@@ -284,6 +289,7 @@
 "Family groups work in the App Store version of ZenHab." = "家庭分组仅在 App Store 版 ZenHab 中可用。";
 "Family habits updated" = "家庭习惯已更新";
 "Family members will lose this group. The habits stay with you." = "家人将失去这个分组，习惯会保留在你这里。";
+"Family updates right away" = "家庭动态即时同步";
 "Faster family groups" = "家庭群组更快了";
 "Feed" = "喂食";
 "Feed pet" = "喂宠物";
@@ -520,6 +526,7 @@
 "No habits yet" = "还没有习惯";
 "No impulse purchases" = "不冲动消费";
 "No mail account" = "未设置邮件账户";
+"No more than three in January." = "1月最多三次。";
 "No phone before bed" = "睡前不玩手机";
 "No purchases found for this Apple Account." = "此 Apple 账户没有购买记录。";
 "No smoking" = "不吸烟";
@@ -789,6 +796,7 @@
 "The widget will update after unlocking." = "解锁后小组件会更新。";
 "There are no purchases yet: this switch turns Pro features on for testing." = "暂无购买功能：此开关用于测试 Pro 功能。";
 "There's a backup in your iCloud from %@. Habits in it: %lld." = "你的 iCloud 中有一份 %@ 的备份，包含 %lld 个习惯。";
+"This January you can still reach the reward for %lld days." = "今年1月你仍可达成%lld天的奖励。";
 "This group and its habits will be removed from this iPhone." = "该分组及其习惯将从此 iPhone 移除。";
 "This is a pattern in your entries, not proof that the habit is the cause." = "这是你记录中的规律，并不能证明是这个习惯带来的。";
 "Tidy up for 10 minutes" = "整理 10 分钟";

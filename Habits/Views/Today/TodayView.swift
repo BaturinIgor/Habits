@@ -255,6 +255,7 @@ struct TodayView: View {
                 rollOverDay()
             }
             .navigationTitle(isToday ? String(localized: "Today") : Fmt.relativeDay(selectedDay))
+            .overlay { SnowOverlay() }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button {

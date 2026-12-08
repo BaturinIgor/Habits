@@ -947,3 +947,11 @@ Check off habits on 14 days in January 2027||Odhacz nawyki w 14 dni stycznia 202
 21 days||21 dni
 Snowman avatar||Awatar bałwanka
 Each step also gives %lld sparks.||Każdy etap daje też iskry: %lld.
+Days left to your next reward: %lld. Check off a habit today.||Dni do następnej nagrody: %lld. Odhacz dziś nawyk.
+This January you can still reach the reward for %lld days.||W tym styczniu możesz jeszcze zdobyć nagrodę za %lld dni.
+Challenge reminders||Przypomnienia o wyzwaniu
+No more than three in January.||Najwyżej trzy w styczniu.
+21 days done!||21 dni za mną!
+Check off a habit on 21 days in January and get a penguin. There are rewards at 7 and 14 days too.||Odhaczaj nawyk przez 21 dni stycznia i zdobądź pingwina. Nagrody są też po 7 i 14 dniach.
+Family updates right away||Rodzina wie od razu
+Check-offs reach your family group even when the app is closed. You get a notification about check-offs and new habits.||Odhaczenia trafiają do grupy rodzinnej nawet przy zamkniętej aplikacji. Dostajesz powiadomienia o odhaczeniach i nowych nawykach.

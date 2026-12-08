@@ -27,10 +27,10 @@ struct NewYearChallengeCard: View {
                             .foregroundStyle(.secondary)
                     } else {
                         Text(state.isComplete ? String(localized: "Challenge complete!")
-                             : String(localized: "Days: \(state.count) of \(NewYearChallenge.goal)"))
+                             : String(localized: "Days: \(state.count) of \(state.target.days)"))
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
-                        ProgressView(value: Double(state.count), total: Double(NewYearChallenge.goal))
+                        ProgressView(value: Double(min(state.count, state.target.days)), total: Double(state.target.days))
                             .tint(Color(red: 0.3, green: 0.6, blue: 0.95))
                             .accessibilityHidden(true)
                     }
@@ -63,8 +63,10 @@ struct NewYearChallengeView: View {
                 VStack(spacing: 20) {
                     header(state)
                     if state.phase != .upcoming { grid(state) }
-                    rules
+                    rules(state)
                     reward(state)
+                    if state.phase != .ended && !state.isComplete { remindersToggle }
+                    if state.isComplete { shareButton }
                 }
                 .padding(20)
             }
@@ -109,7 +111,7 @@ struct NewYearChallengeView: View {
         if state.isComplete { return String(localized: "Challenge complete!") }
         switch state.phase {
         case .upcoming: return String(localized: "Starts on \(NewYearChallenge.startText)")
-        case .active: return String(localized: "Days: \(state.count) of \(NewYearChallenge.goal)")
+        case .active: return String(localized: "Days: \(state.count) of \(state.target.days)")
         case .ended: return String(localized: "The challenge is over.")
         }
     }
@@ -131,13 +133,41 @@ struct NewYearChallengeView: View {
         .accessibilityLabel(Text("Days: \(state.count) of \(NewYearChallenge.goal)"))
     }
 
-    private var rules: some View {
+    private func rules(_ state: NewYearChallenge.State) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             row("checkmark.circle.fill", String(localized: "Check off at least one habit on any 21 days in January."))
             row("heart.fill", String(localized: "You have the whole month, so a missed day is fine."))
+            if state.phase == .active && state.target != .penguin {
+                row("flag.fill", String(localized: "This January you can still reach the reward for \(state.target.days) days."))
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .card(padding: 18, cornerRadius: 24)
+    }
+
+    private var remindersToggle: some View {
+        Toggle(isOn: store.settingBinding(\.challengeReminders)) {
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Challenge reminders")
+                Text("No more than three in January.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .card(padding: 18, cornerRadius: 24)
+    }
+
+    private var shareButton: some View {
+        Button {
+            ChallengeShareCard.share()
+        } label: {
+            Label("Share", systemImage: "square.and.arrow.up")
+                .font(.headline)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 6)
+        }
+        .glassButtonStyle(prominent: false)
+        .accessibilityIdentifier("challenge.share")
     }
 
     private func reward(_ state: NewYearChallenge.State) -> some View {
@@ -213,5 +243,84 @@ extension NewYearChallenge {
     /// «1 января».
     static var startText: String {
         interval().map { Fmt.dayMonthNoYear($0.start) } ?? ""
+    }
+}
+
+/// Картинка «21 день пройден!» с пингвином и QR-кодом на App Store.
+struct ChallengeShareCard: View {
+    var body: some View {
+        VStack(spacing: 16) {
+            if let style = PetStyle.style(for: NewYearChallenge.petID) {
+                PetArtView(style: style, stage: 2, mood: .happy, size: 200, motion: .none)
+            }
+            Text("21 days done!")
+                .font(.largeTitle.weight(.heavy))
+                .multilineTextAlignment(.center)
+            Text("New Year challenge")
+                .font(.headline)
+                .opacity(0.85)
+            ShareCardFooter(campaign: .challenge)
+        }
+        .foregroundStyle(.white)
+        .padding(RecapCard.padding)
+        .frame(width: 360)
+        .background(frost)
+    }
+
+    @MainActor
+    static func share() {
+        let renderer = ImageRenderer(content: ChallengeShareCard()
+            .environment(\.colorScheme, .light)
+            .dynamicTypeSize(.large))
+        renderer.scale = 3
+        guard let png = renderer.uiImage?.pngData() else { return }
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent("ZenHab-challenge.png")
+        guard (try? png.write(to: file, options: .atomic)) != nil else { return }
+        ShareSheet.present(image: file, campaign: .challenge)
+    }
+}
+
+/// Лёгкий снег на «Сегодня»: около пяти секунд при входе, в январе. С «Уменьшением движения» его нет.
+struct SnowOverlay: View {
+    private static let duration: TimeInterval = 5
+
+    private struct Flake {
+        let x = Double.random(in: 0...1)
+        let delay = Double.random(in: 0...1.5)
+        let speed = Double.random(in: 0.22...0.38)
+        let size = Double.random(in: 3...7)
+        let sway = Double.random(in: 4...14)
+    }
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var flakes = (0..<45).map { _ in Flake() }
+    @State private var start: Date?
+
+    var body: some View {
+        Group {
+            if let start, !reduceMotion {
+                TimelineView(.animation) { context in
+                    Canvas { canvas, size in
+                        let time = context.date.timeIntervalSince(start)
+                        canvas.opacity = max(0, min(1, Self.duration - time))
+                        for flake in flakes where time > flake.delay {
+                            let y = (time - flake.delay) * flake.speed * size.height
+                            let x = flake.x * size.width + sin(time * 2 + flake.delay * 5) * flake.sway
+                            canvas.fill(Path(ellipseIn: CGRect(x: x, y: y - flake.size, width: flake.size, height: flake.size)),
+                                        with: .color(Color(red: 0.6, green: 0.78, blue: 1)))
+                        }
+                    }
+                }
+            }
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+        .ignoresSafeArea()
+        .task {
+            guard !reduceMotion, !TestMode.isUITest, NewYearChallenge.state(HabitStore.shared.data).phase == .active else { return }
+            start = Date()
+            try? await Task.sleep(for: .seconds(Self.duration))
+            start = nil
+        }
     }
 }

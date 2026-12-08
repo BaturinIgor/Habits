@@ -573,6 +573,8 @@ struct AppSettings: Codable, Hashable {
     var firstDayGuide: Bool = false
     /// Уведомление, когда кто-то из семейной группы отметил общую привычку (1.7.3).
     var familyAlerts: Bool = true
+    /// Напоминания новогоднего челленджа (1.8).
+    var challengeReminders = true
 
     init() {}
 
@@ -581,7 +583,7 @@ struct AppSettings: Codable, Hashable {
         case onboardingDone, gestureHintShown, backgroundID, avatarID, seenAchievements, badgeEnabled, whatsNewSeen
         case appLock, moodCard
         case onboardingPaywallSeen, firstDayGuide
-        case familyAlerts
+        case familyAlerts, challengeReminders
     }
 
     init(from decoder: Decoder) throws {
@@ -604,6 +606,7 @@ struct AppSettings: Codable, Hashable {
         onboardingPaywallSeen = try c.decodeIfPresent(Bool.self, forKey: .onboardingPaywallSeen) ?? false
         firstDayGuide = try c.decodeIfPresent(Bool.self, forKey: .firstDayGuide) ?? false
         familyAlerts = try c.decodeIfPresent(Bool.self, forKey: .familyAlerts) ?? true
+        challengeReminders = try c.decodeIfPresent(Bool.self, forKey: .challengeReminders) ?? true
     }
 }
 

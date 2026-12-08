@@ -947,3 +947,11 @@ Check off habits on 14 days in January 2027||Centang kebiasaan pada 14 hari di J
 21 days||21 hari
 Snowman avatar||Avatar manusia salju
 Each step also gives %lld sparks.||Setiap tahap juga memberi %lld percikan.
+Days left to your next reward: %lld. Check off a habit today.||Hari menuju hadiah berikutnya: %lld. Centang satu kebiasaan hari ini.
+This January you can still reach the reward for %lld days.||Januari ini kamu masih bisa meraih hadiah %lld hari.
+Challenge reminders||Pengingat tantangan
+No more than three in January.||Tidak lebih dari tiga di Januari.
+21 days done!||21 hari tercapai!
+Check off a habit on 21 days in January and get a penguin. There are rewards at 7 and 14 days too.||Centang kebiasaan selama 21 hari di Januari dan dapatkan penguin. Ada hadiah juga di hari ke-7 dan ke-14.
+Family updates right away||Kabar keluarga langsung
+Check-offs reach your family group even when the app is closed. You get a notification about check-offs and new habits.||Centang sampai ke grup keluarga meski aplikasi ditutup. Kamu mendapat notifikasi soal centang dan kebiasaan baru.

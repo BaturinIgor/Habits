@@ -25,6 +25,7 @@
 "1 spark for each check-in, up to %lld a day" = "1 iskra za każde odhaczenie, do %lld dziennie";
 "14 days" = "14 dni";
 "21 days" = "21 dni";
+"21 days done!" = "21 dni za mną!";
 "30 perfect days in a row" = "30 idealnych dni z rzędu";
 "7 days" = "7 dni";
 "7 perfect days in a row" = "7 idealnych dni z rzędu";
@@ -134,6 +135,7 @@
 "Cat" = "Kot";
 "Chain reaction" = "Reakcja łańcuchowa";
 "Challenge complete!" = "Wyzwanie ukończone!";
+"Challenge reminders" = "Przypomnienia o wyzwaniu";
 "Changes from your family now show up within seconds while the app is open. Pull down on Today to update right away." = "Zmiany od rodziny pojawiają się teraz w kilka sekund, gdy aplikacja jest otwarta. Pociągnij Dziś w dół, by od razu odświeżyć.";
 "Changes sync through iCloud with everyone in the group." = "Zmiany synchronizują się przez iCloud ze wszystkimi w grupie.";
 "Check off 10 habits after 10 pm" = "Odhacz 10 nawyków po 22:00";
@@ -142,6 +144,7 @@
 "Check off 50 habits before 8 am" = "Odhacz 50 nawyków przed 8:00";
 "Check off a habit" = "Odhacz nawyk";
 "Check off a habit for the first time" = "Odhacz nawyk po raz pierwszy";
+"Check off a habit on 21 days in January and get a penguin. There are rewards at 7 and 14 days too." = "Odhaczaj nawyk przez 21 dni stycznia i zdobądź pingwina. Nagrody są też po 7 i 14 dniach.";
 "Check off a habit right from Control Center or the Action button." = "Odhaczaj nawyk prosto z centrum sterowania lub przyciskiem czynności.";
 "Check off at least one habit on any 21 days in January." = "Odhacz co najmniej jeden nawyk w dowolne 21 dni stycznia.";
 "Check off by" = "Odhaczaj według";
@@ -159,6 +162,7 @@
 "Check off without the timer" = "Odhacz bez minutnika";
 "Check your internet connection and try again, or send it by email." = "Sprawdź połączenie z internetem i spróbuj ponownie albo wyślij e-mailem.";
 "Check-ins" = "Odhaczenia";
+"Check-offs reach your family group even when the app is closed. You get a notification about check-offs and new habits." = "Odhaczenia trafiają do grupy rodzinnej nawet przy zamkniętej aplikacji. Dostajesz powiadomienia o odhaczeniach i nowych nawykach.";
 "Checked off" = "Odhaczone";
 "Checked off by %@" = "Odhaczył(a): %@";
 "Checked off in your family group" = "Odhaczone w grupie rodzinnej";
@@ -217,6 +221,7 @@
 "Date" = "Data";
 "Day" = "Dzień";
 "Day summary" = "Podsumowanie dnia";
+"Days left to your next reward: %lld. Check off a habit today." = "Dni do następnej nagrody: %lld. Odhacz dziś nawyk.";
 "Days: %@" = "Dni: %@";
 "Days: %lld of %lld" = "Dni: %lld z %lld";
 "Delete" = "Usuń";
@@ -284,6 +289,7 @@
 "Family groups work in the App Store version of ZenHab." = "Grupy rodzinne działają w wersji ZenHab z App Store.";
 "Family habits updated" = "Nawyki rodziny zaktualizowane";
 "Family members will lose this group. The habits stay with you." = "Rodzina straci tę grupę. Nawyki zostaną u Ciebie.";
+"Family updates right away" = "Rodzina wie od razu";
 "Faster family groups" = "Szybsze grupy rodzinne";
 "Feed" = "Nakarm";
 "Feed pet" = "Nakarm zwierzaka";
@@ -520,6 +526,7 @@
 "No habits yet" = "Jeszcze nie ma nawyków";
 "No impulse purchases" = "Bez zakupów pod wpływem impulsu";
 "No mail account" = "Brak konta pocztowego";
+"No more than three in January." = "Najwyżej trzy w styczniu.";
 "No phone before bed" = "Bez telefonu przed snem";
 "No purchases found for this Apple Account." = "Nie znaleziono zakupów dla tego Konta Apple.";
 "No smoking" = "Nie palić";
@@ -789,6 +796,7 @@
 "The widget will update after unlocking." = "Widżet odświeży się po odblokowaniu.";
 "There are no purchases yet: this switch turns Pro features on for testing." = "Zakupów jeszcze nie ma: ten przełącznik włącza funkcje Pro do testów.";
 "There's a backup in your iCloud from %@. Habits in it: %lld." = "W Twoim iCloud jest kopia z %@. Nawyków: %lld.";
+"This January you can still reach the reward for %lld days." = "W tym styczniu możesz jeszcze zdobyć nagrodę za %lld dni.";
 "This group and its habits will be removed from this iPhone." = "Grupa i jej nawyki zostaną usunięte z tego iPhone'a.";
 "This is a pattern in your entries, not proof that the habit is the cause." = "To prawidłowość w twoich wpisach, a nie dowód, że przyczyną jest nawyk.";
 "Tidy up for 10 minutes" = "Sprzątać 10 minut";

@@ -10,6 +10,7 @@ enum ShareCampaign: String, CaseIterable {
     case year = "share_year"
     case group = "share_group"
     case achievement = "share_achievement"
+    case challenge = "share_challenge"
 }
 
 extension AppInfo {

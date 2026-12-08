@@ -4,7 +4,7 @@ import SwiftUI
 /// Что нового в версии: показывается один раз после обновления.
 struct WhatsNewView: View {
     /// Меняется, когда появляются новые карточки.
-    static let version = "1.7"
+    static let version = "1.8"
 
     /// Открыть окно новой привычки, чтобы попробовать новое.
     let onTryVoice: () -> Void
@@ -23,37 +23,19 @@ struct WhatsNewView: View {
                         .padding(.bottom, 4)
 
                     card(
-                        icon: "clock.arrow.circlepath",
+                        icon: "snowflake",
                         color: .blue,
-                        title: "Smart reminder time",
-                        text: "Turn on Smart time next to a reminder, and it moves closer to when you usually check the habit off. It's free for everyone."
+                        title: "New Year challenge",
+                        text: "Check off a habit on 21 days in January and get a penguin. There are rewards at 7 and 14 days too."
                     ) {
                         EmptyView()
                     }
 
                     card(
-                        icon: "mic.fill",
+                        icon: "person.2.fill",
                         color: .pink,
-                        title: "Siri and Shortcuts",
-                        text: "Ask Siri to check off a habit, log your mood or tell you what's left today. With Pro, Siri also starts a habit timer. All actions are in the Shortcuts app."
-                    ) {
-                        EmptyView()
-                    }
-
-                    card(
-                        icon: "face.smiling",
-                        color: .orange,
-                        title: "Mood insights",
-                        text: "With Pro, the mood journal shows which habits go with your better days. Open it from Statistics or the mood card on Today."
-                    ) {
-                        EmptyView()
-                    }
-
-                    card(
-                        icon: "textformat.size",
-                        color: .green,
-                        title: "Large text",
-                        text: "Screens now fit the largest text sizes better, and VoiceOver reads more buttons clearly."
+                        title: "Family updates right away",
+                        text: "Check-offs reach your family group even when the app is closed. You get a notification about check-offs and new habits."
                     ) {
                         EmptyView()
                     }

@@ -104,7 +104,9 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         let info = response.notification.request.content.userInfo
         let habitID = (info["habitID"] as? String).flatMap { UUID(uuidString: $0) }
         let day = info["day"] as? String
+        let challenge = info["challenge"] as? Bool == true
         Task { @MainActor in
+            if challenge { DeepLink.shared.challenge = true }
             await HabitStore.shared.handleNotificationAction(action, habitID: habitID, day: day)
             completionHandler()
         }

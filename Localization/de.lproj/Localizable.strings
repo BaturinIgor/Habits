@@ -25,6 +25,7 @@
 "1 spark for each check-in, up to %lld a day" = "1 Funke pro Abhaken, bis zu %lld am Tag";
 "14 days" = "14 Tage";
 "21 days" = "21 Tage";
+"21 days done!" = "21 Tage geschafft!";
 "30 perfect days in a row" = "30 perfekte Tage am Stück";
 "7 days" = "7 Tage";
 "7 perfect days in a row" = "7 perfekte Tage in Folge";
@@ -134,6 +135,7 @@
 "Cat" = "Katze";
 "Chain reaction" = "Kettenreaktion";
 "Challenge complete!" = "Challenge geschafft!";
+"Challenge reminders" = "Challenge-Erinnerungen";
 "Changes from your family now show up within seconds while the app is open. Pull down on Today to update right away." = "Änderungen deiner Familie erscheinen jetzt in Sekunden, solange die App offen ist. Zieh „Heute“ nach unten, um sofort zu aktualisieren.";
 "Changes sync through iCloud with everyone in the group." = "Änderungen werden über iCloud mit allen in der Gruppe synchronisiert.";
 "Check off 10 habits after 10 pm" = "Hake 10 Gewohnheiten nach 22 Uhr ab";
@@ -142,6 +144,7 @@
 "Check off 50 habits before 8 am" = "Hake 50 Gewohnheiten vor 8 Uhr ab";
 "Check off a habit" = "Gewohnheit abhaken";
 "Check off a habit for the first time" = "Hake zum ersten Mal eine Gewohnheit ab";
+"Check off a habit on 21 days in January and get a penguin. There are rewards at 7 and 14 days too." = "Hake an 21 Tagen im Januar eine Gewohnheit ab und erhalte einen Pinguin. Auch nach 7 und 14 Tagen gibt es Belohnungen.";
 "Check off a habit right from Control Center or the Action button." = "Hake eine Gewohnheit direkt im Kontrollzentrum oder mit der Aktionstaste ab.";
 "Check off at least one habit on any 21 days in January." = "Hake an 21 beliebigen Tagen im Januar mindestens eine Gewohnheit ab.";
 "Check off by" = "Abhaken nach";
@@ -159,6 +162,7 @@
 "Check off without the timer" = "Ohne Timer abhaken";
 "Check your internet connection and try again, or send it by email." = "Prüfe deine Internetverbindung und versuche es erneut, oder sende sie per E-Mail.";
 "Check-ins" = "Abhaken";
+"Check-offs reach your family group even when the app is closed. You get a notification about check-offs and new habits." = "Häkchen erreichen deine Familiengruppe auch bei geschlossener App. Du wirst über Häkchen und neue Gewohnheiten benachrichtigt.";
 "Checked off" = "Abgehakt";
 "Checked off by %@" = "Abgehakt von %@";
 "Checked off in your family group" = "In deiner Familiengruppe abgehakt";
@@ -217,6 +221,7 @@
 "Date" = "Datum";
 "Day" = "Tag";
 "Day summary" = "Tagesbilanz";
+"Days left to your next reward: %lld. Check off a habit today." = "Tage bis zur nächsten Belohnung: %lld. Hake heute eine Gewohnheit ab.";
 "Days: %@" = "Tage: %@";
 "Days: %lld of %lld" = "Tage: %lld von %lld";
 "Delete" = "Löschen";
@@ -284,6 +289,7 @@
 "Family groups work in the App Store version of ZenHab." = "Familiengruppen funktionieren in der App-Store-Version von ZenHab.";
 "Family habits updated" = "Familiengewohnheiten aktualisiert";
 "Family members will lose this group. The habits stay with you." = "Deine Familie verliert diese Gruppe. Die Gewohnheiten bleiben bei dir.";
+"Family updates right away" = "Familien-Updates sofort";
 "Faster family groups" = "Schnellere Familiengruppen";
 "Feed" = "Füttern";
 "Feed pet" = "Haustier füttern";
@@ -520,6 +526,7 @@
 "No habits yet" = "Noch keine Gewohnheiten";
 "No impulse purchases" = "Keine Spontankäufe";
 "No mail account" = "Kein Mail-Konto";
+"No more than three in January." = "Höchstens drei im Januar.";
 "No phone before bed" = "Kein Handy vor dem Schlafen";
 "No purchases found for this Apple Account." = "Für diesen Apple Account wurden keine Käufe gefunden.";
 "No smoking" = "Nicht rauchen";
@@ -789,6 +796,7 @@
 "The widget will update after unlocking." = "Das Widget aktualisiert sich nach dem Entsperren.";
 "There are no purchases yet: this switch turns Pro features on for testing." = "Noch keine Käufe: Dieser Schalter aktiviert Pro-Funktionen zum Testen.";
 "There's a backup in your iCloud from %@. Habits in it: %lld." = "In deiner iCloud gibt es eine Sicherung vom %@. Gewohnheiten darin: %lld.";
+"This January you can still reach the reward for %lld days." = "In diesem Januar kannst du noch die Belohnung für %lld Tage erreichen.";
 "This group and its habits will be removed from this iPhone." = "Die Gruppe und ihre Gewohnheiten werden von diesem iPhone entfernt.";
 "This is a pattern in your entries, not proof that the habit is the cause." = "Das ist ein Muster in deinen Einträgen, kein Beweis, dass die Gewohnheit die Ursache ist.";
 "Tidy up for 10 minutes" = "10 Minuten aufräumen";

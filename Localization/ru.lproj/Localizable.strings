@@ -25,6 +25,7 @@
 "1 spark for each check-in, up to %lld a day" = "1 искра за каждую отметку, до %lld в день";
 "14 days" = "14 дней";
 "21 days" = "21 день";
+"21 days done!" = "21 день пройден!";
 "30 perfect days in a row" = "30 идеальных дней подряд";
 "7 days" = "7 дней";
 "7 perfect days in a row" = "7 идеальных дней подряд";
@@ -134,6 +135,7 @@
 "Cat" = "Котик";
 "Chain reaction" = "Цепная реакция";
 "Challenge complete!" = "Челлендж пройден!";
+"Challenge reminders" = "Напоминания челленджа";
 "Changes from your family now show up within seconds while the app is open. Pull down on Today to update right away." = "Изменения от родных теперь приходят за секунды, пока приложение открыто. Потяни экран «Сегодня» вниз, чтобы обновить сразу.";
 "Changes sync through iCloud with everyone in the group." = "Изменения синхронизируются через iCloud со всеми в группе.";
 "Check off 10 habits after 10 pm" = "Отметь 10 привычек после 22:00";
@@ -142,6 +144,7 @@
 "Check off 50 habits before 8 am" = "Отметь 50 привычек до 8 утра";
 "Check off a habit" = "Отметить привычку";
 "Check off a habit for the first time" = "Впервые отметь привычку";
+"Check off a habit on 21 days in January and get a penguin. There are rewards at 7 and 14 days too." = "Отмечай привычку 21 день в январе и получи пингвина. За 7 и 14 дней тоже есть награды.";
 "Check off a habit right from Control Center or the Action button." = "Отмечай привычку прямо из Пункта управления или кнопкой действия.";
 "Check off at least one habit on any 21 days in January." = "Отмечай хотя бы одну привычку в любые 21 день января.";
 "Check off by" = "Отмечать по";
@@ -159,6 +162,7 @@
 "Check off without the timer" = "Отметить без таймера";
 "Check your internet connection and try again, or send it by email." = "Проверь подключение к интернету и попробуй ещё раз или отправь письмом.";
 "Check-ins" = "Отметки";
+"Check-offs reach your family group even when the app is closed. You get a notification about check-offs and new habits." = "Отметки доходят до семейной группы, даже когда приложение закрыто. Приходит уведомление об отметках и новых привычках.";
 "Checked off" = "Отмечено";
 "Checked off by %@" = "Отметил(а): %@";
 "Checked off in your family group" = "Отмечено в семейной группе";
@@ -217,6 +221,7 @@
 "Date" = "Дата";
 "Day" = "День";
 "Day summary" = "Итоги дня";
+"Days left to your next reward: %lld. Check off a habit today." = "До следующей награды дней: %lld. Отметь привычку сегодня.";
 "Days: %@" = "Дни: %@";
 "Days: %lld of %lld" = "Дни: %lld из %lld";
 "Delete" = "Удалить";
@@ -284,6 +289,7 @@
 "Family groups work in the App Store version of ZenHab." = "Семейные группы работают в версии ZenHab из App Store.";
 "Family habits updated" = "Семья обновила привычки";
 "Family members will lose this group. The habits stay with you." = "У родных эта группа пропадёт. Привычки останутся у тебя.";
+"Family updates right away" = "Семья видит всё сразу";
 "Faster family groups" = "Семейные группы быстрее";
 "Feed" = "Покормить";
 "Feed pet" = "Покормить питомца";
@@ -520,6 +526,7 @@
 "No habits yet" = "Привычек пока нет";
 "No impulse purchases" = "Без спонтанных покупок";
 "No mail account" = "Почта не настроена";
+"No more than three in January." = "Не больше трёх за январь.";
 "No phone before bed" = "Без телефона перед сном";
 "No purchases found for this Apple Account." = "Для этого Apple Account покупок не найдено.";
 "No smoking" = "Не курить";
@@ -789,6 +796,7 @@
 "The widget will update after unlocking." = "Виджет обновится после разблокировки.";
 "There are no purchases yet: this switch turns Pro features on for testing." = "Покупок пока нет: этот переключатель включает функции Pro для проверки.";
 "There's a backup in your iCloud from %@. Habits in it: %lld." = "В твоём iCloud есть копия от %@. Привычек в ней: %lld.";
+"This January you can still reach the reward for %lld days." = "В этом январе ещё можно дойти до награды за %lld дней.";
 "This group and its habits will be removed from this iPhone." = "Группа и её привычки будут удалены с этого iPhone.";
 "This is a pattern in your entries, not proof that the habit is the cause." = "Это закономерность в твоих записях, а не доказательство, что дело в привычке.";
 "Tidy up for 10 minutes" = "Убраться 10 минут";

@@ -87,6 +87,19 @@ final class NewYearChallengeTests: XCTestCase {
         XCTAssertTrue(HabitStore(inMemory: locked).setPetSpecies(penguin))
     }
 
+    func testAtMostThreeRemindersAndOnlyAfterStart() {
+        XCTAssertTrue(NewYearChallenge.reminders(AppData(), now: date(2027, 1, 2)).isEmpty, "ещё не начал")
+        let started = NewYearChallenge.reminders(data(days: [1, 2]), now: date(2027, 1, 3))
+        XCTAssertEqual(started.map(\.day), ["2027-01-09", "2027-01-16", "2027-01-23"])
+        XCTAssertEqual(started.first?.left, 5)
+        XCTAssertFalse(NewYearChallenge.reminders(data(days: [9]), now: date(2027, 1, 9)).contains { $0.day == "2027-01-09" },
+                       "сегодня уже отмечено")
+        var off = data(days: [1])
+        off.settings.challengeReminders = false
+        XCTAssertTrue(NewYearChallenge.reminders(off, now: date(2027, 1, 3)).isEmpty)
+        XCTAssertTrue(NewYearChallenge.reminders(data(days: Array(1...21)), now: date(2027, 1, 22)).isEmpty, "всё получено")
+    }
+
     func testDeepLink() {
         XCTAssertTrue(NewYearChallenge.opens(URL(string: "zenhab://challenge")!))
         XCTAssertFalse(NewYearChallenge.opens(URL(string: "zenhab://pet")!))

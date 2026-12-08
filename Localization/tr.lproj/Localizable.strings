@@ -25,6 +25,7 @@
 "1 spark for each check-in, up to %lld a day" = "Her işaretleme için 1 kıvılcım, günde en fazla %lld";
 "14 days" = "14 gün";
 "21 days" = "21 gün";
+"21 days done!" = "21 gün tamam!";
 "30 perfect days in a row" = "Üst üste 30 kusursuz gün";
 "7 days" = "7 gün";
 "7 perfect days in a row" = "Üst üste 7 kusursuz gün";
@@ -134,6 +135,7 @@
 "Cat" = "Kedi";
 "Chain reaction" = "Zincirleme tepki";
 "Challenge complete!" = "Mücadele tamamlandı!";
+"Challenge reminders" = "Meydan okuma hatırlatıcıları";
 "Changes from your family now show up within seconds while the app is open. Pull down on Today to update right away." = "Uygulama açıkken ailenin değişiklikleri artık saniyeler içinde görünür. Hemen güncellemek için Bugün'ü aşağı çek.";
 "Changes sync through iCloud with everyone in the group." = "Değişiklikler iCloud üzerinden gruptaki herkesle eşitlenir.";
 "Check off 10 habits after 10 pm" = "Saat 22'den sonra 10 alışkanlık işaretle";
@@ -142,6 +144,7 @@
 "Check off 50 habits before 8 am" = "Saat 8'den önce 50 alışkanlık işaretle";
 "Check off a habit" = "Alışkanlığı işaretle";
 "Check off a habit for the first time" = "İlk kez bir alışkanlık işaretle";
+"Check off a habit on 21 days in January and get a penguin. There are rewards at 7 and 14 days too." = "Ocakta 21 gün alışkanlık işaretle, penguen kazan. 7. ve 14. günlerde de ödül var.";
 "Check off a habit right from Control Center or the Action button." = "Bir alışkanlığı doğrudan Denetim Merkezi'nden veya Eylem düğmesinden işaretle.";
 "Check off at least one habit on any 21 days in January." = "Ocak ayında istediğin 21 günde en az bir alışkanlığı işaretle.";
 "Check off by" = "Şuna göre işaretle";
@@ -159,6 +162,7 @@
 "Check off without the timer" = "Zamanlayıcı olmadan işaretle";
 "Check your internet connection and try again, or send it by email." = "İnternet bağlantını kontrol edip tekrar dene ya da e-postayla gönder.";
 "Check-ins" = "İşaretlemeler";
+"Check-offs reach your family group even when the app is closed. You get a notification about check-offs and new habits." = "İşaretlemeler uygulama kapalıyken de aile grubuna ulaşır. İşaretlemeler ve yeni alışkanlıklar için bildirim alırsın.";
 "Checked off" = "İşaretlendi";
 "Checked off by %@" = "%@ işaretledi";
 "Checked off in your family group" = "Aile grubunda işaretlendi";
@@ -217,6 +221,7 @@
 "Date" = "Tarih";
 "Day" = "Gün";
 "Day summary" = "Gün özeti";
+"Days left to your next reward: %lld. Check off a habit today." = "Sonraki ödüle kalan gün: %lld. Bugün bir alışkanlık işaretle.";
 "Days: %@" = "Günler: %@";
 "Days: %lld of %lld" = "Gün: %lld/%lld";
 "Delete" = "Sil";
@@ -284,6 +289,7 @@
 "Family groups work in the App Store version of ZenHab." = "Aile grupları ZenHab'ın App Store sürümünde çalışır.";
 "Family habits updated" = "Aile alışkanlıkları güncellendi";
 "Family members will lose this group. The habits stay with you." = "Aileniz bu grubu kaybeder. Alışkanlıklar sizde kalır.";
+"Family updates right away" = "Aile güncellemeleri anında";
 "Faster family groups" = "Daha hızlı aile grupları";
 "Feed" = "Besle";
 "Feed pet" = "Evcil hayvanı besle";
@@ -520,6 +526,7 @@
 "No habits yet" = "Henüz alışkanlık yok";
 "No impulse purchases" = "Plansız alışveriş yok";
 "No mail account" = "E-posta hesabı yok";
+"No more than three in January." = "Ocak ayında en fazla üç.";
 "No phone before bed" = "Yatmadan önce telefon yok";
 "No purchases found for this Apple Account." = "Bu Apple Hesabı için satın alma bulunamadı.";
 "No smoking" = "Sigara yok";
@@ -789,6 +796,7 @@
 "The widget will update after unlocking." = "Widget kilit açıldıktan sonra güncellenecek.";
 "There are no purchases yet: this switch turns Pro features on for testing." = "Henüz satın alma yok: bu anahtar Pro özelliklerini test için açar.";
 "There's a backup in your iCloud from %@. Habits in it: %lld." = "iCloud'unda %@ tarihli bir yedek var. İçindeki alışkanlık: %lld.";
+"This January you can still reach the reward for %lld days." = "Bu ocakta hâlâ %lld günlük ödüle ulaşabilirsin.";
 "This group and its habits will be removed from this iPhone." = "Bu grup ve alışkanlıkları bu iPhone'dan kaldırılacak.";
 "This is a pattern in your entries, not proof that the habit is the cause." = "Bu, kayıtlarındaki bir eğilim; sebebin alışkanlık olduğunun kanıtı değil.";
 "Tidy up for 10 minutes" = "10 dakika topla";
