@@ -12,7 +12,7 @@ Routine Planner, Streaks & Pet
 New year, new habits. Pick a goal, get a first-day plan and grow a pet with every streak. Smart reminders, Siri and Apple Watch. No account needed.
 
 ## Keywords
-goal,widget,self,care,mood,reminder,checklist,adhd,quit,bad,builder,timer,journal,water,watch,health
+to do list,widget,reminder,goal,checklist,self care,mood,timer,journal,water,adhd,quit,bad,builder
 
 ## Description
 ZenHab is a daily habit tracker and routine planner: build good habits, keep your streaks and reach your goals, one calm day at a time.

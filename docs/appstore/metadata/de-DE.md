@@ -10,7 +10,7 @@ Routine, Serien & Haustier
 Neues Jahr, neue Gewohnheiten. Wähle ein Ziel, hol dir einen Plan für den ersten Tag und lass dein Haustier mit jeder Serie wachsen. Mit Siri und Apple Watch. Ohne Konto.
 
 ## Keywords
-gewohnheit,planer,täglich,ziele,erinnerung,stimmung,timer,wasser,tagebuch,aufhören,gesundheit,uhr
+gewohnheiten,planner,routinen,to-do,planer,ziele,gewohnheit,täglich,timer
 
 ## Description
 ZenHab hilft dir, gute Gewohnheiten aufzubauen und dranzubleiben, ganz entspannt, Tag für Tag.

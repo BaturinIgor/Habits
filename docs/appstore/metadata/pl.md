@@ -10,7 +10,7 @@ Rutyna, serie i zwierzak
 Nowy rok, nowe nawyki. Wybierz cel, dostań plan na pierwszy dzień, a zwierzak urośnie z każdą serią. Z Siri i Apple Watch. Bez konta.
 
 ## Keywords
-nawyk,planer,codzienne,cele,przypomnienie,widżet,nastrój,timer,woda,dziennik,zegarek,rzucić,zdrowie
+nawyki,zadań,nawyk,planer,codzienne,cele,przypomnienie,widżet,nastrój,timer,woda,dziennik
 
 ## Description
 ZenHab pomaga budować dobre nawyki i ich nie porzucać, spokojnie, dzień po dniu.

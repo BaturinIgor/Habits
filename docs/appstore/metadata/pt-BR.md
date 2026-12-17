@@ -10,7 +10,7 @@ Sequências, metas e bichinho
 Ano novo, hábitos novos. Escolha uma meta, receba um plano para o primeiro dia e faça seu bichinho crescer a cada sequência. Com Siri e Apple Watch. Sem conta.
 
 ## Keywords
-habito,rastreador,planner,diario,lembrete,widget,humor,timer,agua,objetivos,parar,saude,relogio
+habito,rastreador,planner,diario,lembrete,widget,humor,timer
 
 ## Description
 O ZenHab ajuda você a criar bons hábitos e mantê-los, com calma, um dia de cada vez.
