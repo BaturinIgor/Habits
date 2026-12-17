@@ -49,6 +49,6 @@ Kullanım Koşulları: https://www.apple.com/legal/internet-services/itunes/dev/
 Gizlilik: https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Yılbaşı meydan okuması: ocakta 21 gün alışkanlık işaretle, penguen kazan. 7. ve 14. günlerde de ödül var.
-• Aile grupları: işaretlemeler uygulama kapalıyken de ulaşır; işaretlemeler ve yeni alışkanlıklar bildirilir.
-• Pro kullanıcıları artık PRO rozetlerini görmüyor.
+• «Günün kelimesi» widget'ı: Ana Ekran'da her gün yeni bir kelime.
+• Daha sakin Bugün ekranı: alışkanlıkların üstünde bir kart, gerisi listenin altında.
+• Ocak mücadelesi sürüyor: 21 gün, bir penguen ve 7. ile 14. günde ödüller.

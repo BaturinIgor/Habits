@@ -957,3 +957,10 @@ Family updates right away||Kabar keluarga langsung
 Check-offs reach your family group even when the app is closed. You get a notification about check-offs and new habits.||Centang sampai ke grup keluarga meski aplikasi ditutup. Kamu mendapat notifikasi soal centang dan kebiasaan baru.
 Your rewards||Hadiahmu
 Notifications are off, so reminders won't arrive. Turn them on in Settings.||Notifikasi mati, pengingat tidak akan masuk. Nyalakan di Pengaturan.
+Word of the day||Kata hari ini
+A new word every day on your Home Screen.||Satu kata baru setiap hari di Layar Utama.
+Add a language habit in the app.||Tambahkan kebiasaan bahasa di aplikasi.
+Word of the day widget||Widget Kata hari ini
+Learn a new word every day right from your Home Screen. Tap it to start practicing.||Pelajari satu kata baru setiap hari langsung dari Layar Utama. Ketuk widget untuk mulai berlatih.
+A calmer Today screen||Layar Hari ini yang lebih tenang
+Only one card sits above your habits. Other tips wait below the list.||Hanya satu kartu di atas kebiasaanmu. Tips lainnya menunggu di bawah daftar.

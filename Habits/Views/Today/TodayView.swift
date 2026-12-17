@@ -120,16 +120,60 @@ struct TodayView: View {
         }
     }
 
+    /// Что из карточек сегодня вообще есть. Какая из них стоит над списком, решает `TodayCards`.
+    private var cardCandidates: Set<TodayCard> {
+        guard isToday else { return [] }
+        var result: Set<TodayCard> = []
+        let firstDay = OnboardingPlan.firstDay(store.data)
+        if firstDay != nil && !store.data.habits.isEmpty { result.insert(.firstDay) }
+        if streakRepair != nil { result.insert(.streakRepair) }
+        if bannerRecap != nil { result.insert(.recap) }
+        // Пока активна карточка первого дня (KAN-169), акцию и челлендж не показываем: первый день важнее.
+        if firstDay == nil {
+            if NewYearChallenge.isCardShown(store.data) { result.insert(.challenge) }
+            if offerDismissed != NewYearOffer.code && NewYearOffer.isShown(isPro: store.data.isPro) {
+                result.insert(.offer)
+            }
+        }
+        return result
+    }
+
     @ViewBuilder
-    private var recapBannerRow: some View {
-        if isToday, let recap = bannerRecap {
-            RecapBanner(recap: recap) {
-                shownRecap = recap
-            } onClose: {
-                withAnimation {
-                    dismissRecap(recap)
-                    bannerRecap = nil
+    private func cardRow(_ card: TodayCard) -> some View {
+        switch card {
+        case .firstDay:
+            if let firstDay = OnboardingPlan.firstDay(store.data) {
+                FirstDayCard(state: firstDay)
+                    .plainRow(top: 2, bottom: 4)
+                    .transition(.opacity.combined(with: .scale(scale: 0.96)))
+            }
+        case .streakRepair:
+            if let item = streakRepair {
+                StreakRepairCard(habit: item.0, repair: item.1, showName: true)
+                    .plainRow(top: 4, bottom: 6)
+            }
+        case .recap:
+            if let recap = bannerRecap {
+                RecapBanner(recap: recap) {
+                    shownRecap = recap
+                } onClose: {
+                    withAnimation {
+                        dismissRecap(recap)
+                        bannerRecap = nil
+                    }
                 }
+                .plainRow(top: 4, bottom: 6)
+            }
+        case .challenge:
+            NewYearChallengeCard(state: NewYearChallenge.state(store.data)) {
+                DeepLink.shared.challenge = true
+            }
+            .plainRow(top: 4, bottom: 6)
+        case .offer:
+            NewYearOfferBanner {
+                showingOfferPaywall = true
+            } onClose: {
+                withAnimation { offerDismissed = NewYearOffer.code }
             }
             .plainRow(top: 4, bottom: 6)
         }
@@ -167,35 +211,18 @@ struct TodayView: View {
                 WeekStrip(selected: $selectedDay)
                     .plainRow(top: 4, bottom: 6, horizontal: 0)
 
-                // При очень крупном шрифте карточки выше занимают весь экран, и итоги оказывались
-                // под панелью вкладок: показываем их сразу под неделей.
-                if typeSize.isAccessibilitySize {
-                    recapBannerRow
-                }
-
                 DayProgressCard(progress: progress, isFuture: isFuture, celebrate: isToday)
                     .plainRow(top: 6, bottom: 6)
 
-                // Пока активна карточка первого дня (KAN-169), предложение не показываем: первый день важнее.
-                if isToday && offerDismissed != NewYearOffer.code && OnboardingPlan.firstDay(store.data) == nil
-                    && NewYearOffer.isShown(isPro: store.data.isPro) {
-                    NewYearOfferBanner {
-                        showingOfferPaywall = true
-                    } onClose: {
-                        withAnimation { offerDismissed = NewYearOffer.code }
-                    }
-                    .plainRow(top: 4, bottom: 6)
+                // 1.9: над списком привычек одна карточка, самая важная. Остальные идут под списком,
+                // иначе при акции, челлендже и итогах сами привычки уезжали за нижний край экрана.
+                let layout = TodayCards.layout(cardCandidates, large: typeSize.isAccessibilitySize)
+                if let top = layout.top {
+                    cardRow(top)
                 }
 
-                // Челлендж «21 день в январе» (1.7.4): в первый день после онбординга не отвлекаем.
-                if isToday && NewYearChallenge.isCardShown(store.data) && OnboardingPlan.firstDay(store.data) == nil {
-                    NewYearChallengeCard(state: NewYearChallenge.state(store.data)) {
-                        DeepLink.shared.challenge = true
-                    }
-                    .plainRow(top: 4, bottom: 6)
-                }
-
-                if store.data.wallet.pet != nil && isToday {
+                // При крупном шрифте питомец занимает полэкрана: он идёт под списком, как остальные карточки.
+                if store.data.wallet.pet != nil && isToday && !typeSize.isAccessibilitySize {
                     PetCard { showingPet = true }
                         .plainRow(top: 4, bottom: 6)
                 }
@@ -205,13 +232,6 @@ struct TodayView: View {
                         .plainRow(top: 4, bottom: 4, horizontal: 0)
                 }
 
-                // Первый день после онбординга (KAN-169): подсказка отметить первую привычку, потом поздравление.
-                if isToday, let firstDay = OnboardingPlan.firstDay(store.data), !store.data.habits.isEmpty {
-                    FirstDayCard(state: firstDay)
-                        .plainRow(top: 2, bottom: 4)
-                        .transition(.opacity.combined(with: .scale(scale: 0.96)))
-                }
-
                 if !store.data.settings.gestureHintShown && !visibleHabits.isEmpty && !isFuture {
                     GestureHint {
                         withAnimation { store.updateSettings { $0.gestureHintShown = true } }
@@ -219,16 +239,14 @@ struct TodayView: View {
                     .plainRow(top: 2, bottom: 2)
                 }
 
-                if !typeSize.isAccessibilitySize {
-                    recapBannerRow
-                }
+                content
 
-                if isToday, let item = streakRepair {
-                    StreakRepairCard(habit: item.0, repair: item.1, showName: true)
+                ForEach(layout.below, id: \.self) { cardRow($0) }
+
+                if store.data.wallet.pet != nil && isToday && typeSize.isAccessibilitySize {
+                    PetCard { showingPet = true }
                         .plainRow(top: 4, bottom: 6)
                 }
-
-                content
 
                 if !isFuture && store.data.settings.moodCard && !store.data.habits.isEmpty {
                     MoodCard(dayKey: dayKey, isToday: isToday) {
@@ -251,6 +269,12 @@ struct TodayView: View {
                 if phase == .active { rollOverDay() }
             }
             .task(id: bannerTaskID) { await updateBannerRecap() }
+            // Виджет «Слово дня» (zenhab://words): открыть занятие по словам.
+            .onChange(of: DeepLink.shared.words, initial: true) { _, requested in
+                guard requested else { return }
+                DeepLink.shared.words = false
+                if let habit = WordOfDay.habit(in: store.data) { wordsHabit = habit }
+            }
             .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: RunLoop.main)) { _ in
                 rollOverDay()
             }

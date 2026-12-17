@@ -49,6 +49,6 @@ Termos de uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacidade: https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Desafio de Ano-Novo: marque um hábito em 21 dias de janeiro e ganhe um pinguim. Há recompensas também aos 7 e 14 dias.
-• Grupos familiares: as marcações chegam mesmo com o app fechado, com avisos de marcações e hábitos novos.
-• Quem tem Pro não vê mais os selos PRO.
+• Widget «Palavra do dia»: uma palavra nova por dia na Tela de Início.
+• Tela Hoje mais tranquila: um cartão acima dos hábitos, o resto abaixo da lista.
+• O desafio de janeiro continua: 21 dias, um pinguim e prêmios nos dias 7 e 14.

@@ -30,9 +30,11 @@
 "7 days" = "7 hari";
 "7 perfect days in a row" = "7 hari sempurna berturut-turut";
 "A calm evening and a steady routine" = "Malam yang tenang dan rutinitas teratur";
+"A calmer Today screen" = "Layar Hari ini yang lebih tenang";
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "Salinan kebiasaan dan riwayatmu tersimpan otomatis ke iCloud saat kamu keluar dari aplikasi, jadi tidak ada yang hilang saat ganti ponsel.";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "Hitung mundur di Layar Terkunci dan Dynamic Island yang mencentang kebiasaan saat waktunya habis.";
 "A grown pet brings up to +5 a day" = "Hewan yang sudah besar memberi hingga +5 per hari";
+"A new word every day on your Home Screen." = "Satu kata baru setiap hari di Layar Utama.";
 "A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it." = "Notifikasi saat seseorang di grup keluargamu menambahkan atau mencentang kebiasaan bersama. Centangnya juga menghentikan pengingatmu.";
 "A solid month. A little more and it'll be perfect." = "Bulan yang bagus. Sedikit lagi dan akan sempurna.";
 "A solid week. A little more and it'll be perfect." = "Minggu yang bagus. Sedikit lagi dan akan sempurna.";
@@ -51,6 +53,7 @@
 "Add a habit" = "Tambah kebiasaan";
 "Add a habit button to Control Center, the Lock Screen or the Action button and check it off in one tap." = "Tambahkan tombol kebiasaan ke Pusat Kontrol, Layar Terkunci, atau tombol Tindakan dan centang dengan satu ketukan.";
 "Add a habit, pick days and a time, and I'll remind you." = "Tambahkan kebiasaan, pilih hari dan jam, dan aku akan mengingatkanmu.";
+"Add a language habit in the app." = "Tambahkan kebiasaan bahasa di aplikasi.";
 "Add a note" = "Tambah catatan";
 "Add a note to 20 completed habits" = "Tambahkan catatan ke 20 kebiasaan yang selesai";
 "Add habit" = "Tambah kebiasaan";
@@ -422,6 +425,7 @@
 "Last week's results as a card you can share" = "Hasil minggu lalu dalam kartu yang bisa dibagikan";
 "Last widget update" = "Pembaruan widget terakhir";
 "Learn %@" = "Belajar %@";
+"Learn a new word every day right from your Home Screen. Tap it to start practicing." = "Pelajari satu kata baru setiap hari langsung dari Layar Utama. Ketuk widget untuk mulai berlatih.";
 "Learn words" = "Belajar kata";
 "Learned: %lld of %lld" = "Dipelajari: %lld dari %lld";
 "Learning" = "Belajar";
@@ -566,6 +570,7 @@
 "One notification at the chosen time." = "Satu notifikasi pada jam yang dipilih.";
 "One notification listing the habits not checked off yet." = "Satu notifikasi berisi kebiasaan yang belum dicentang.";
 "Only check-ins made the same day or the next one count. Unchecking a habit takes its spark back." = "Hanya centang di hari yang sama atau keesokan harinya yang dihitung. Membatalkan centang mengambil kembali percikannya.";
+"Only one card sits above your habits. Other tips wait below the list." = "Hanya satu kartu di atas kebiasaanmu. Tips lainnya menunggu di bawah daftar.";
 "Only you can open your habits and journal." = "Hanya kamu yang bisa membuka kebiasaan dan jurnalmu.";
 "Open ZenHab on your iPhone to see your habits here." = "Buka ZenHab di iPhone untuk melihat kebiasaanmu di sini.";
 "Open backup" = "Buka cadangan";
@@ -895,6 +900,8 @@
 "With Pro, start a habit timer on Apple Watch. When time is up, the watch taps your wrist and checks the habit off." = "Dengan Pro, mulai timer kebiasaan di Apple Watch. Saat waktu habis, jam akan mengetuk pergelangan tanganmu dan mencentang kebiasaan.";
 "With Pro, the mood journal shows which habits go with your better days. Open it from Statistics or the mood card on Today." = "Dengan Pro, jurnal suasana hati menunjukkan kebiasaan mana yang menyertai hari-hari terbaikmu. Buka dari Statistik atau kartu suasana hati di \"Hari Ini\".";
 "Without it since" = "Tanpanya sejak";
+"Word of the day" = "Kata hari ini";
+"Word of the day widget" = "Widget Kata hari ini";
 "Words" = "Kata";
 "Words for today are done" = "Kata hari ini selesai";
 "Work, travel and conversation" = "Kerja, perjalanan, dan percakapan";

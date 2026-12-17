@@ -49,6 +49,6 @@ Warunki korzystania: https://www.apple.com/legal/internet-services/itunes/dev/st
 Prywatność: https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Wyzwanie noworoczne: odhaczaj nawyk przez 21 dni stycznia i zdobądź pingwina. Nagrody są też po 7 i 14 dniach.
-• Grupy rodzinne: odhaczenia docierają nawet przy zamkniętej aplikacji, z powiadomieniami o odhaczeniach i nowych nawykach.
-• Posiadacze Pro nie widzą już plakietek PRO.
+• Widżet „Słowo dnia”: nowe słowo codziennie na ekranie głównym.
+• Spokojniejszy ekran „Dziś”: jedna karta nad nawykami, reszta pod listą.
+• Styczniowe wyzwanie trwa: 21 dni, pingwin i nagrody w 7. i 14. dniu.

@@ -30,9 +30,11 @@
 "7 days" = "7 дней";
 "7 perfect days in a row" = "7 идеальных дней подряд";
 "A calm evening and a steady routine" = "Спокойный вечер и ровный режим";
+"A calmer Today screen" = "Спокойнее экран «Сегодня»";
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "Копия привычек и истории сама сохраняется в твой iCloud, когда ты выходишь из приложения. При смене телефона ничего не потеряется.";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "Обратный отсчёт на экране блокировки и в Dynamic Island, а когда время выйдет, привычка отметится сама.";
 "A grown pet brings up to +5 a day" = "Подросший питомец приносит до +5 в день";
+"A new word every day on your Home Screen." = "Новое слово каждый день на экране «Домой».";
 "A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it." = "Уведомление, когда кто-то из семейной группы добавляет или отмечает общую привычку. Его отметка также останавливает твои напоминания о ней.";
 "A solid month. A little more and it'll be perfect." = "Хороший месяц. Ещё чуть-чуть, и будет идеально.";
 "A solid week. A little more and it'll be perfect." = "Хорошая неделя. Ещё чуть-чуть, и будет идеально.";
@@ -51,6 +53,7 @@
 "Add a habit" = "Добавить привычку";
 "Add a habit button to Control Center, the Lock Screen or the Action button and check it off in one tap." = "Добавь кнопку привычки в Пункт управления, на экран блокировки или на кнопку действия и отмечай одним касанием.";
 "Add a habit, pick days and a time, and I'll remind you." = "Добавь привычку, выбери дни и время, и я напомню о ней.";
+"Add a language habit in the app." = "Добавь привычку «Учить язык» в приложении.";
 "Add a note" = "Добавить заметку";
 "Add a note to 20 completed habits" = "Добавь заметку к 20 выполненным привычкам";
 "Add habit" = "Добавить привычку";
@@ -422,6 +425,7 @@
 "Last week's results as a card you can share" = "Итоги прошлой недели карточкой, которой можно поделиться";
 "Last widget update" = "Последнее обновление виджета";
 "Learn %@" = "Учить %@";
+"Learn a new word every day right from your Home Screen. Tap it to start practicing." = "Учи новое слово каждый день прямо на экране «Домой». Нажми на виджет, чтобы начать занятие.";
 "Learn words" = "Учить слова";
 "Learned: %lld of %lld" = "Выучено: %lld из %lld";
 "Learning" = "Обучение";
@@ -566,6 +570,7 @@
 "One notification at the chosen time." = "Одно уведомление в выбранное время.";
 "One notification listing the habits not checked off yet." = "Одно уведомление со списком привычек, которые ещё не отмечены.";
 "Only check-ins made the same day or the next one count. Unchecking a habit takes its spark back." = "Засчитываются только отметки, поставленные в тот же день или на следующий. Если снять отметку, искра вернётся обратно.";
+"Only one card sits above your habits. Other tips wait below the list." = "Над привычками остаётся одна карточка. Остальные подсказки ждут под списком.";
 "Only you can open your habits and journal." = "Открыть привычки и дневник сможешь только ты.";
 "Open ZenHab on your iPhone to see your habits here." = "Открой ZenHab на iPhone, и привычки появятся здесь.";
 "Open backup" = "Открыть копию";
@@ -895,6 +900,8 @@
 "With Pro, start a habit timer on Apple Watch. When time is up, the watch taps your wrist and checks the habit off." = "С Pro таймер привычки можно запустить на Apple Watch. Когда время выйдет, часы коснутся запястья и отметят привычку.";
 "With Pro, the mood journal shows which habits go with your better days. Open it from Statistics or the mood card on Today." = "С Pro дневник настроения показывает, какие привычки идут вместе с хорошими днями. Открой его из Статистики или из карточки настроения на «Сегодня».";
 "Without it since" = "Без неё с";
+"Word of the day" = "Слово дня";
+"Word of the day widget" = "Виджет «Слово дня»";
 "Words" = "Слова";
 "Words for today are done" = "Слова на сегодня пройдены";
 "Work, travel and conversation" = "Работа, путешествия и разговоры";

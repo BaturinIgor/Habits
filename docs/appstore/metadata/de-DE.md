@@ -49,6 +49,6 @@ Nutzungsbedingungen: https://www.apple.com/legal/internet-services/itunes/dev/st
 Datenschutz: https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Neujahrs-Challenge: Hake an 21 Tagen im Januar eine Gewohnheit ab und erhalte einen Pinguin. Belohnungen auch nach 7 und 14 Tagen.
-• Familiengruppen: Häkchen kommen auch bei geschlossener App an, mit Mitteilungen über Häkchen und neue Gewohnheiten.
-• Mit Pro sind keine PRO-Abzeichen mehr zu sehen.
+• Widget „Wort des Tages“: jeden Tag ein neues Wort auf dem Home-Bildschirm.
+• Ruhigerer Heute-Bildschirm: eine Karte über den Gewohnheiten, der Rest unter der Liste.
+• Die Januar-Challenge läuft weiter: 21 Tage, ein Pinguin und Belohnungen nach 7 und 14 Tagen.

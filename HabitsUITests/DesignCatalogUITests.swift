@@ -145,6 +145,9 @@ final class DesignCatalogUITests: XCTestCase {
         Shot(name: "challenge-05-sheet-large", screen: "challenge", flags: ["-uitest-challenge"] + xl),
         Shot(name: "challenge-06-sheet-bottom", screen: "challenge", flags: ["-uitest-challenge"], swipes: 2),
         Shot(name: "challenge-07-profile", screen: "profile", flags: ["-uitest-challenge"]),
+        // 1.9: самый загруженный «Сегодня» (акция, челлендж, питомец, группы, восстановление серии)
+        Shot(name: "v19-01-today-busy", screen: "today", flags: ["-uitest-free", "-uitest-offer", "-uitest-challenge"]),
+        Shot(name: "v19-02-today-busy-xl", screen: "today", flags: ["-uitest-free", "-uitest-offer", "-uitest-challenge"] + xl),
         // 1.7, KAN-114 и KAN-116: крупный шрифт (Accessibility XL) и дни недели в тепловой карте
         Shot(name: "a11y-01-stats-xl", screen: "stats", flags: xl),
         Shot(name: "a11y-02-stats-scrolled-xl", screen: "stats", flags: xl, swipes: 2),

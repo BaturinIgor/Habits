@@ -4,7 +4,7 @@ import SwiftUI
 /// Что нового в версии: показывается один раз после обновления.
 struct WhatsNewView: View {
     /// Меняется, когда появляются новые карточки.
-    static let version = "1.8"
+    static let version = "1.9"
 
     /// Открыть окно новой привычки, чтобы попробовать новое.
     let onTryVoice: () -> Void
@@ -23,19 +23,19 @@ struct WhatsNewView: View {
                         .padding(.bottom, 4)
 
                     card(
-                        icon: "snowflake",
-                        color: .blue,
-                        title: "New Year challenge",
-                        text: "Check off a habit on 21 days in January and get a penguin. There are rewards at 7 and 14 days too."
+                        icon: "character.book.closed.fill",
+                        color: .indigo,
+                        title: "Word of the day widget",
+                        text: "Learn a new word every day right from your Home Screen. Tap it to start practicing."
                     ) {
                         EmptyView()
                     }
 
                     card(
-                        icon: "person.2.fill",
-                        color: .pink,
-                        title: "Family updates right away",
-                        text: "Check-offs reach your family group even when the app is closed. You get a notification about check-offs and new habits."
+                        icon: "rectangle.grid.1x2.fill",
+                        color: .teal,
+                        title: "A calmer Today screen",
+                        text: "Only one card sits above your habits. Other tips wait below the list."
                     ) {
                         EmptyView()
                     }

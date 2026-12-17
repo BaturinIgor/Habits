@@ -51,6 +51,25 @@ final class ScreensUITests: XCTestCase {
         finish(app)
     }
 
+    /// 1.9: даже когда на «Сегодня» есть акция, челлендж, питомец и группы, первая привычка видна без прокрутки,
+    /// над панелью вкладок. Раньше весь экран занимали карточки.
+    func testBusyTodayKeepsFirstHabitOnScreen() {
+        for (name, extra) in [("normal", [String]()),
+                              ("large", ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"])] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-uitest", "-design", "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+                                   "-uitest-free", "-uitest-offer", "-uitest-challenge"] + extra
+            app.launch()
+            XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 20), "\(name): no tab bar")
+            let toggle = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'habit.toggle.'")).firstMatch
+            XCTAssertTrue(toggle.waitForExistence(timeout: 10), "\(name): no habit row on Today")
+            let tabTop = app.tabBars.firstMatch.frame.minY
+            XCTAssertLessThan(toggle.frame.midY, tabTop, "\(name): the first habit is hidden under the tab bar")
+            XCTAssertTrue(toggle.isHittable, "\(name): the first habit can't be tapped without scrolling")
+            app.terminate()
+        }
+    }
+
     func testWhatsNewAndOnboarding() {
         begin("intro")
         let app = launch(["-AppleLanguages", "(ru)", "-AppleLocale", "ru_RU", "-uitest-whatsnew"])

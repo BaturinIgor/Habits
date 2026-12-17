@@ -89,6 +89,6 @@ Privacy Policy: https://baturinigor.github.io/Habits/privacy.html
 Available in 14 languages: English, Russian, German, French, Spanish, Portuguese, Italian, Turkish, Polish, Indonesian, Chinese, Japanese, Korean and Hindi.
 
 ## What's New
-• New Year challenge: check off a habit on 21 days in January and get a penguin. Rewards at 7 and 14 days too.
-• Family groups: check-offs reach your family even when the app is closed, with notifications about check-offs and new habits.
-• Pro owners no longer see PRO badges.
+• Word of the day widget: a new word every day on your Home Screen.
+• A calmer Today screen: one card above your habits, the rest below the list.
+• The January challenge goes on: 21 days, a penguin and rewards at 7 and 14 days.

@@ -51,6 +51,6 @@ Condiciones de uso: https://www.apple.com/legal/internet-services/itunes/dev/std
 Privacidad: https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Reto de Año Nuevo: marca un hábito 21 días en enero y consigue un pingüino. También hay premios a los 7 y 14 días.
-• Grupos familiares: las marcas llegan aunque la app esté cerrada, con avisos de marcas y hábitos nuevos.
-• Si tienes Pro, ya no verás las etiquetas PRO.
+• Widget «Palabra del día»: una palabra nueva cada día en la pantalla de inicio.
+• Pantalla Hoy más tranquila: una tarjeta sobre los hábitos y el resto debajo de la lista.
+• El reto de enero sigue: 21 días, un pingüino y premios a los 7 y 14 días.

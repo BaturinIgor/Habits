@@ -30,9 +30,11 @@
 "7 days" = "7 दिन";
 "7 perfect days in a row" = "लगातार 7 परफ़ेक्ट दिन";
 "A calm evening and a steady routine" = "शांत शाम और नियमित दिनचर्या";
+"A calmer Today screen" = "शांत “आज” स्क्रीन";
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "ऐप से बाहर जाने पर आपकी आदतों और इतिहास की कॉपी अपने आप आपके iCloud में सेव हो जाती है, ताकि फ़ोन बदलने पर कुछ न खोए।";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "लॉक स्क्रीन और Dynamic Island पर उलटी गिनती, जो समय पूरा होने पर आदत पर निशान लगा देती है।";
 "A grown pet brings up to +5 a day" = "बड़ा पालतू रोज़ +5 तक लाता है";
+"A new word every day on your Home Screen." = "होम स्क्रीन पर हर दिन एक नया शब्द।";
 "A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it." = "जब परिवार समूह में कोई साझा आदत जोड़े या पूरी करे, तो सूचना मिलेगी। पूरी होने पर उस आदत के आपके रिमाइंडर भी रुक जाते हैं।";
 "A solid month. A little more and it'll be perfect." = "अच्छा महीना। थोड़ा और, और यह परफ़ेक्ट होगा।";
 "A solid week. A little more and it'll be perfect." = "अच्छा हफ़्ता। थोड़ा और, और यह परफ़ेक्ट होगा।";
@@ -51,6 +53,7 @@
 "Add a habit" = "आदत जोड़ें";
 "Add a habit button to Control Center, the Lock Screen or the Action button and check it off in one tap." = "आदत का बटन कंट्रोल सेंटर, लॉक स्क्रीन या ऐक्शन बटन में जोड़ें और एक टैप में पूरा करें।";
 "Add a habit, pick days and a time, and I'll remind you." = "एक आदत जोड़ें, दिन और समय चुनें, और मैं आपको याद दिलाऊँगा।";
+"Add a language habit in the app." = "ऐप में भाषा की आदत जोड़ें।";
 "Add a note" = "नोट जोड़ें";
 "Add a note to 20 completed habits" = "20 पूरी की गई आदतों में नोट जोड़ें";
 "Add habit" = "आदत जोड़ें";
@@ -422,6 +425,7 @@
 "Last week's results as a card you can share" = "पिछले हफ़्ते के नतीजे, शेयर करने लायक कार्ड में";
 "Last widget update" = "विजेट का पिछला अपडेट";
 "Learn %@" = "%@ सीखें";
+"Learn a new word every day right from your Home Screen. Tap it to start practicing." = "होम स्क्रीन पर हर दिन एक नया शब्द सीखें। अभ्यास शुरू करने के लिए विजेट पर टैप करें।";
 "Learn words" = "शब्द सीखें";
 "Learned: %lld of %lld" = "सीखे गए: %lld में से %lld";
 "Learning" = "सीखना";
@@ -566,6 +570,7 @@
 "One notification at the chosen time." = "चुने गए समय पर एक सूचना।";
 "One notification listing the habits not checked off yet." = "एक सूचना, जिसमें अभी बाकी आदतें होंगी।";
 "Only check-ins made the same day or the next one count. Unchecking a habit takes its spark back." = "केवल उसी दिन या अगले दिन की गई निशानियाँ गिनी जाती हैं। निशान हटाने पर चिंगारी वापस चली जाती है।";
+"Only one card sits above your habits. Other tips wait below the list." = "आपकी आदतों के ऊपर अब केवल एक कार्ड रहता है। बाकी सुझाव सूची के नीचे मिलेंगे।";
 "Only you can open your habits and journal." = "आपकी आदतें और डायरी सिर्फ़ आप खोल सकते हैं।";
 "Open ZenHab on your iPhone to see your habits here." = "अपने iPhone पर ZenHab खोलें, आदतें यहाँ दिखेंगी।";
 "Open backup" = "बैकअप खोलें";
@@ -895,6 +900,8 @@
 "With Pro, start a habit timer on Apple Watch. When time is up, the watch taps your wrist and checks the habit off." = "Pro के साथ Apple Watch पर आदत का टाइमर शुरू करें। समय पूरा होने पर घड़ी कलाई पर टैप करेगी और आदत मार्क कर देगी।";
 "With Pro, the mood journal shows which habits go with your better days. Open it from Statistics or the mood card on Today." = "Pro के साथ मूड डायरी दिखाती है कि कौन-सी आदतें आपके अच्छे दिनों के साथ आती हैं। इसे आँकड़े या 'आज' पर मूड कार्ड से खोलें।";
 "Without it since" = "इसके बिना कब से";
+"Word of the day" = "आज का शब्द";
+"Word of the day widget" = "“आज का शब्द” विजेट";
 "Words" = "शब्द";
 "Words for today are done" = "आज के शब्द पूरे हो गए";
 "Work, travel and conversation" = "काम, यात्रा और बातचीत";

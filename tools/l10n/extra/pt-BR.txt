@@ -957,3 +957,10 @@ Family updates right away||Família atualizada na hora
 Check-offs reach your family group even when the app is closed. You get a notification about check-offs and new habits.||As marcações chegam ao grupo familiar mesmo com o app fechado. Você recebe avisos de marcações e hábitos novos.
 Your rewards||Suas recompensas
 Notifications are off, so reminders won't arrive. Turn them on in Settings.||As notificações estão desativadas e os lembretes não chegarão. Ative-as nos Ajustes.
+Word of the day||Palavra do dia
+A new word every day on your Home Screen.||Uma palavra nova por dia na Tela de Início.
+Add a language habit in the app.||Adicione um hábito de idioma no app.
+Word of the day widget||Widget «Palavra do dia»
+Learn a new word every day right from your Home Screen. Tap it to start practicing.||Aprenda uma palavra nova por dia direto na Tela de Início. Toque no widget para praticar.
+A calmer Today screen||Uma tela Hoje mais tranquila
+Only one card sits above your habits. Other tips wait below the list.||Só um cartão fica acima dos seus hábitos. As outras dicas esperam abaixo da lista.

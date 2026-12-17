@@ -96,6 +96,9 @@ struct RootView: View {
         .sheet(isPresented: $showingNewHabit) {
             HabitEditorView(habit: nil)
         }
+        .onChange(of: DeepLink.shared.words) { _, requested in
+            if requested { selection = .today }
+        }
         .sheet(isPresented: challengeBinding) {
             NewYearChallengeView()
         }

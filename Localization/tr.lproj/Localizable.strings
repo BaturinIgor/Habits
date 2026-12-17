@@ -30,9 +30,11 @@
 "7 days" = "7 gün";
 "7 perfect days in a row" = "Üst üste 7 kusursuz gün";
 "A calm evening and a steady routine" = "Sakin bir akşam ve düzenli bir rutin";
+"A calmer Today screen" = "Daha sakin Bugün ekranı";
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "Uygulamadan çıktığında alışkanlıklarının ve geçmişinin bir kopyası iCloud'una kendiliğinden kaydedilir. Telefon değiştirince hiçbir şey kaybolmaz.";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "Kilit Ekranı'nda ve Dynamic Island'da geri sayım; süre dolunca alışkanlık kendiliğinden işaretlenir.";
 "A grown pet brings up to +5 a day" = "Büyümüş evcil hayvan günde +5'e kadar getirir";
+"A new word every day on your Home Screen." = "Ana Ekranında her gün yeni bir kelime.";
 "A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it." = "Aile grubundan biri ortak bir alışkanlık eklediğinde veya işaretlediğinde bildirim gelir. İşaretlemesi senin hatırlatıcılarını da durdurur.";
 "A solid month. A little more and it'll be perfect." = "İyi bir ay. Biraz daha ve mükemmel olacak.";
 "A solid week. A little more and it'll be perfect." = "İyi bir hafta. Biraz daha ve mükemmel olacak.";
@@ -51,6 +53,7 @@
 "Add a habit" = "Alışkanlık ekle";
 "Add a habit button to Control Center, the Lock Screen or the Action button and check it off in one tap." = "Denetim Merkezi'ne, Kilit Ekranı'na veya Eylem düğmesine bir alışkanlık düğmesi ekle ve tek dokunuşla işaretle.";
 "Add a habit, pick days and a time, and I'll remind you." = "Bir alışkanlık ekle, günleri ve saati seç, ben de sana hatırlatayım.";
+"Add a language habit in the app." = "Uygulamada bir dil alışkanlığı ekle.";
 "Add a note" = "Not ekle";
 "Add a note to 20 completed habits" = "Tamamlanan 20 alışkanlığa not ekle";
 "Add habit" = "Alışkanlık ekle";
@@ -422,6 +425,7 @@
 "Last week's results as a card you can share" = "Geçen haftanın sonuçları, paylaşılabilir bir kartta";
 "Last widget update" = "Son widget güncellemesi";
 "Learn %@" = "%@ öğren";
+"Learn a new word every day right from your Home Screen. Tap it to start practicing." = "Her gün Ana Ekran'dan yeni bir kelime öğren. Alıştırmaya başlamak için widget'a dokun.";
 "Learn words" = "Kelime öğren";
 "Learned: %lld of %lld" = "Öğrenilen: %lld / %lld";
 "Learning" = "Öğrenme";
@@ -566,6 +570,7 @@
 "One notification at the chosen time." = "Seçilen saatte tek bildirim.";
 "One notification listing the habits not checked off yet." = "Henüz işaretlenmemiş alışkanlıkları listeleyen tek bildirim.";
 "Only check-ins made the same day or the next one count. Unchecking a habit takes its spark back." = "Yalnızca aynı gün veya ertesi gün yapılan işaretlemeler sayılır. İşareti kaldırmak kıvılcımı geri alır.";
+"Only one card sits above your habits. Other tips wait below the list." = "Alışkanlıkların üstünde yalnızca bir kart kalır. Diğer ipuçları listenin altında bekler.";
 "Only you can open your habits and journal." = "Alışkanlıklarını ve günlüğünü yalnızca sen açabilirsin.";
 "Open ZenHab on your iPhone to see your habits here." = "Alışkanlıklarını burada görmek için iPhone'unda ZenHab'i aç.";
 "Open backup" = "Yedeği aç";
@@ -895,6 +900,8 @@
 "With Pro, start a habit timer on Apple Watch. When time is up, the watch taps your wrist and checks the habit off." = "Pro ile Apple Watch'ta alışkanlık zamanlayıcısını başlat. Süre dolunca saat bileğine dokunur ve alışkanlığı işaretler.";
 "With Pro, the mood journal shows which habits go with your better days. Open it from Statistics or the mood card on Today." = "Pro ile ruh hâli günlüğü, hangi alışkanlıkların iyi günlerine eşlik ettiğini gösterir. İstatistikler'den ya da \"Bugün\" ekranındaki ruh hâli kartından aç.";
 "Without it since" = "Şu tarihten beri onsuz";
+"Word of the day" = "Günün kelimesi";
+"Word of the day widget" = "«Günün kelimesi» widget'ı";
 "Words" = "Kelimeler";
 "Words for today are done" = "Bugünün kelimeleri tamam";
 "Work, travel and conversation" = "İş, seyahat ve sohbet";

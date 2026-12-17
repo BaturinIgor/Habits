@@ -16,7 +16,7 @@ packages:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.8.0"
+    MARKETING_VERSION: "1.9.0"
     CURRENT_PROJECT_VERSION: "1"
     TARGETED_DEVICE_FAMILY: "1"
     CODE_SIGN_STYLE: Manual
@@ -127,6 +127,8 @@ targets:
     sources:
       - path: HabitsWidget
       - path: Shared
+      # Виджет «Слово дня» читает словарь из своего пакета.
+      - path: Habits/Resources/words.tsv
       - path: Localization
         # Фразы Siri нужны только приложению.
         excludes:

@@ -30,9 +30,11 @@
 "7 days" = "7일";
 "7 perfect days in a row" = "7일 연속 완벽한 하루";
 "A calm evening and a steady routine" = "차분한 저녁과 규칙적인 생활";
+"A calmer Today screen" = "더 차분해진 '오늘' 화면";
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "앱을 나가면 습관과 기록의 사본이 자동으로 iCloud에 저장돼요. 휴대폰을 바꿔도 잃어버리지 않아요.";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "잠금 화면과 Dynamic Island에 카운트다운이 표시되고, 시간이 끝나면 습관이 자동으로 체크돼요.";
 "A grown pet brings up to +5 a day" = "자란 펫은 하루 최대 +5를 가져와요";
+"A new word every day on your Home Screen." = "홈 화면에서 매일 새로운 단어를 만나 보세요.";
 "A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it." = "가족 그룹의 누군가가 공유 습관을 추가하거나 체크하면 알려 드려요. 체크하면 내 알림도 함께 멈춰요.";
 "A solid month. A little more and it'll be perfect." = "좋은 한 달이었어요. 조금만 더 하면 완벽해요.";
 "A solid week. A little more and it'll be perfect." = "좋은 한 주였어요. 조금만 더 하면 완벽해요.";
@@ -51,6 +53,7 @@
 "Add a habit" = "습관 추가";
 "Add a habit button to Control Center, the Lock Screen or the Action button and check it off in one tap." = "습관 버튼을 제어 센터, 잠금 화면, 동작 버튼에 추가하고 한 번에 체크하세요.";
 "Add a habit, pick days and a time, and I'll remind you." = "습관을 추가하고 요일과 시간을 고르면 알려 드릴게요.";
+"Add a language habit in the app." = "앱에서 언어 습관을 추가하세요.";
 "Add a note" = "메모 추가";
 "Add a note to 20 completed habits" = "완료한 습관 20개에 메모 추가";
 "Add habit" = "습관 추가";
@@ -422,6 +425,7 @@
 "Last week's results as a card you can share" = "지난주 결과를 공유할 수 있는 카드로";
 "Last widget update" = "마지막 위젯 업데이트";
 "Learn %@" = "%@ 배우기";
+"Learn a new word every day right from your Home Screen. Tap it to start practicing." = "홈 화면에서 매일 새로운 단어를 배워 보세요. 위젯을 탭하면 연습이 시작됩니다.";
 "Learn words" = "단어 배우기";
 "Learned: %lld of %lld" = "외운 단어: %lld / %lld";
 "Learning" = "배움";
@@ -566,6 +570,7 @@
 "One notification at the chosen time." = "선택한 시간에 한 번 알려요.";
 "One notification listing the habits not checked off yet." = "아직 체크하지 않은 습관을 알림 하나로 알려 드려요.";
 "Only check-ins made the same day or the next one count. Unchecking a habit takes its spark back." = "당일이나 다음 날 체크만 인정돼요. 체크를 취소하면 스파크도 돌아가요.";
+"Only one card sits above your habits. Other tips wait below the list." = "습관 위에는 카드가 한 장만 남습니다. 나머지 안내는 목록 아래에서 기다립니다.";
 "Only you can open your habits and journal." = "습관과 일기는 본인만 열 수 있어요.";
 "Open ZenHab on your iPhone to see your habits here." = "iPhone에서 ZenHab을 열면 여기에 습관이 표시돼요.";
 "Open backup" = "백업 열기";
@@ -895,6 +900,8 @@
 "With Pro, start a habit timer on Apple Watch. When time is up, the watch taps your wrist and checks the habit off." = "Pro로 Apple Watch에서 습관 타이머를 시작하세요. 시간이 끝나면 워치가 손목을 톡 치고 습관을 체크해요.";
 "With Pro, the mood journal shows which habits go with your better days. Open it from Statistics or the mood card on Today." = "Pro로 기분 일기에서 어떤 습관이 좋은 날과 함께하는지 볼 수 있어요. 통계나 '오늘'의 기분 카드에서 열어 보세요.";
 "Without it since" = "끊은 날짜";
+"Word of the day" = "오늘의 단어";
+"Word of the day widget" = "'오늘의 단어' 위젯";
 "Words" = "단어";
 "Words for today are done" = "오늘의 단어 완료";
 "Work, travel and conversation" = "일, 여행, 대화";
