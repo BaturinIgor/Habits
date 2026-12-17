@@ -10,7 +10,7 @@ Routine, serie e cucciolo
 Anno nuovo, abitudini nuove. Scegli un obiettivo, ricevi un piano per il primo giorno e fai crescere il tuo cucciolo a ogni serie. Con Siri e Apple Watch. Senza account.
 
 ## Keywords
-abitudine,planner,quotidiano,obiettivi,promemoria,widget,umore,timer,acqua,diario,smettere,salute
+cose,fare,agenda,promemoria,abitudine,planner,quotidiano,obiettivi,widget,umore,timer,acqua
 
 ## Description
 ZenHab ti aiuta a costruire buone abitudini e a mantenerle, con calma, giorno dopo giorno.

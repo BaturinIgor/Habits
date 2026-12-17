@@ -12,7 +12,7 @@ Rachas, metas y tu mascota
 Año nuevo, hábitos nuevos. Elige una meta, recibe un plan para el primer día y haz crecer a tu mascota con cada racha. Con Siri y Apple Watch. Sin cuenta.
 
 ## Keywords
-habito,tracker,planificador,diario,recordatorio,widget,animo,temporizador,agua,dejar,salud,reloj
+tareas,diarios,habitos,checklist,habito,planificador,diario,recordatorio,agua
 
 ## Description
 ZenHab te ayuda a crear buenos hábitos y mantenerlos, con calma, día a día.

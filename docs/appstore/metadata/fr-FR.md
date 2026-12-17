@@ -10,7 +10,7 @@ Routines, séries et compagnon
 Nouvelle année, nouvelles habitudes. Choisis un objectif, reçois un plan du premier jour et fais grandir ton compagnon à chaque série. Avec Siri et l'Apple Watch.
 
 ## Keywords
-habitude,planning,quotidien,objectifs,rappel,widget,humeur,minuteur,eau,journal,montre,arrêter,santé
+tâches,organisateur,habitude,planning,quotidien,objectifs,rappel,widget,humeur,eau
 
 ## Description
 ZenHab t'aide à prendre de bonnes habitudes et à les garder, jour après jour, en toute sérénité.
