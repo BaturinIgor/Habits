@@ -30,9 +30,11 @@
 "7 days" = "7 dias";
 "7 perfect days in a row" = "7 dias perfeitos seguidos";
 "A calm evening and a steady routine" = "Uma noite tranquila e uma rotina estável";
+"A calmer Today screen" = "Uma tela Hoje mais tranquila";
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "Uma cópia dos seus hábitos e do histórico é salva sozinha no seu iCloud quando você sai do app. Ao trocar de celular, nada se perde.";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "Uma contagem regressiva na Tela Bloqueada e na Dynamic Island que marca o hábito quando o tempo acaba.";
 "A grown pet brings up to +5 a day" = "Um bichinho crescido traz até +5 por dia";
+"A new word every day on your Home Screen." = "Uma palavra nova por dia na Tela de Início.";
 "A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it." = "Uma notificação quando alguém do seu grupo familiar adiciona ou marca um hábito compartilhado. A marcação também interrompe seus lembretes.";
 "A solid month. A little more and it'll be perfect." = "Um bom mês. Mais um pouco e fica perfeito.";
 "A solid week. A little more and it'll be perfect." = "Uma boa semana. Mais um pouco e fica perfeita.";
@@ -51,6 +53,7 @@
 "Add a habit" = "Adicionar hábito";
 "Add a habit button to Control Center, the Lock Screen or the Action button and check it off in one tap." = "Adicione um botão de hábito à Central de Controle, à Tela Bloqueada ou ao botão de Ação e marque com um toque.";
 "Add a habit, pick days and a time, and I'll remind you." = "Adicione um hábito, escolha os dias e o horário, e eu vou lembrar você.";
+"Add a language habit in the app." = "Adicione um hábito de idioma no app.";
 "Add a note" = "Adicionar nota";
 "Add a note to 20 completed habits" = "Adicione uma nota a 20 hábitos concluídos";
 "Add habit" = "Adicionar hábito";
@@ -422,6 +425,7 @@
 "Last week's results as a card you can share" = "Os resultados da semana passada em um cartão para compartilhar";
 "Last widget update" = "Última atualização do widget";
 "Learn %@" = "Aprender %@";
+"Learn a new word every day right from your Home Screen. Tap it to start practicing." = "Aprenda uma palavra nova por dia direto na Tela de Início. Toque no widget para praticar.";
 "Learn words" = "Aprender palavras";
 "Learned: %lld of %lld" = "Aprendidas: %lld de %lld";
 "Learning" = "Aprendizado";
@@ -566,6 +570,7 @@
 "One notification at the chosen time." = "Uma notificação no horário escolhido.";
 "One notification listing the habits not checked off yet." = "Uma notificação com os hábitos ainda não marcados.";
 "Only check-ins made the same day or the next one count. Unchecking a habit takes its spark back." = "Só contam marcações feitas no mesmo dia ou no dia seguinte. Desmarcar um hábito devolve a faísca.";
+"Only one card sits above your habits. Other tips wait below the list." = "Só um cartão fica acima dos seus hábitos. As outras dicas esperam abaixo da lista.";
 "Only you can open your habits and journal." = "Só você pode abrir seus hábitos e seu diário.";
 "Open ZenHab on your iPhone to see your habits here." = "Abra o ZenHab no iPhone para ver seus hábitos aqui.";
 "Open backup" = "Abrir backup";
@@ -895,6 +900,8 @@
 "With Pro, start a habit timer on Apple Watch. When time is up, the watch taps your wrist and checks the habit off." = "Com o Pro, inicie o timer de um hábito no Apple Watch. Quando o tempo acabar, o relógio toca no seu pulso e marca o hábito.";
 "With Pro, the mood journal shows which habits go with your better days. Open it from Statistics or the mood card on Today." = "Com o Pro, o diário de humor mostra quais hábitos acompanham seus melhores dias. Abra pelas Estatísticas ou pelo cartão de humor em \"Hoje\".";
 "Without it since" = "Sem desde";
+"Word of the day" = "Palavra do dia";
+"Word of the day widget" = "Widget «Palavra do dia»";
 "Words" = "Palavras";
 "Words for today are done" = "As palavras de hoje acabaram";
 "Work, travel and conversation" = "Trabalho, viagens e conversa";

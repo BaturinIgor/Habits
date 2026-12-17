@@ -6,7 +6,7 @@
 - **Contact Information**: имя, фамилия, телефон с кодом страны, email. Это видит только Apple.
 - **Notes**: текст ниже, на английском.
 
-Текст для 1.8.0. Загрузка: Actions -> App Store texts с `overwrite`, скрипт берёт первый блок кода из этого файла (до 4000 символов).
+Текст для 1.9.0. Загрузка: Actions -> App Store texts с `overwrite`, скрипт берёт первый блок кода из этого файла (до 4000 символов).
 
 Перед загрузкой:
 - названия кнопок и разделов в кавычках («Continue for free», где в Статистике инсайты настроения, список интентов Siri) сверить с английскими строками в сборке 1.7;
@@ -15,11 +15,15 @@
 ```
 ZenHab is a habit tracker. No account, no own server. Habits are stored on the device (shared with widgets) and in the user's own iCloud (CloudKit private database for backup, shared database for family groups).
 
+1.9.0:
+- Home Screen widget "Word of the day" (long-press the Home Screen > + > ZenHab). It shows one word from the user's language habit (add one: Today > + > Catalog > "Learn words"); tapping it opens the practice.
+- Today: only one card (offer, challenge, recap, streak restore) sits above the habits; the others move below the list.
+
 1.8.0:
-- New Year challenge: check off any habit on 21 days in January 2027; rewards at 7, 14 and 21 days (background, avatar, penguin pet), free, no purchase. The card on Today appears from Dec 25, 2026. To open it now: zenhab://challenge (the link used by the In-App Event). Up to three local reminders in January, with a switch on that screen.
+- New Year challenge: check off any habit on 21 days in January 2027; free rewards at 7, 14 and 21 days. The card on Today appears from Dec 25, 2026; to open it now: zenhab://challenge. Up to three local reminders in January, with a switch.
 - Family groups: a notification service extension handles CloudKit pushes, updates data and widgets, and says who checked off or added a shared habit.
 
-Earlier: redesigned Pro screen (1.7.3). From 1.7.1: Settings > "Invite a friend": offer code FRIEND2027 (Pro Monthly, 1 month free, new subscribers) and a share link to Apple's code redemption. Features below are from 1.7.
+Earlier: redesigned Pro screen (1.7.3). Settings > "Invite a friend" (1.7.1): offer code FRIEND2027 (Pro Monthly, 1 month free, new subscribers). Features below are from 1.7.
 
 Added in 1.7:
 1. Onboarding with goal programs on first launch (reinstall to see it again).
@@ -34,17 +38,17 @@ To see it now: iOS Settings > General > Date & Time, turn off "Set Automatically
 
 Apple Health (HealthKit, read-only): Settings > "Apple Health" (visible to all) lists the data ZenHab reads. To link a habit (Pro): habit > "Apple Health" > "Check off by" > metric and goal; iOS asks for read access. When the goal is reached, the habit is checked off and its Today row shows progress with a heart icon. ZenHab never writes to Health; Health data is not stored or sent.
 
-Apple Watch app (since 1.6): a check-off on the watch appears on the iPhone and vice versa (WatchConnectivity).
+Apple Watch app (since 1.6): check-offs sync with the iPhone (WatchConnectivity).
 
 Pro: Settings > "ZenHab Pro". Monthly and yearly auto-renewable subscriptions and a lifetime non-consumable purchase; the sandbox purchase unlocks Pro immediately. The free version allows up to 5 active habits.
 
 Sparks are points earned only by checking off habits. They cannot be bought with real money and have no cash value.
 
-Anonymous usage statistics (Firebase): screens and feature usage only, no habit names or typed text. No IDFA, no tracking. Off switch: Settings > "Share anonymous statistics".
+Anonymous usage statistics (Firebase): screens and feature usage only, no habit names or text. No IDFA, no tracking. Off switch: Settings > "Share anonymous statistics".
 
 Background modes: "fetch" (BGAppRefreshTask) reschedules local reminders, refreshes widgets and checks Apple Health goals; "remote-notification" receives CloudKit change notifications for family groups.
 
-Feedback (Settings > Feedback) is sent only when the user taps Send, to the developer's support chat over HTTPS.
+Feedback (Settings > Feedback) is sent only when the user taps Send, over HTTPS.
 ```
 
 ## Частые причины отказа и как они уже закрыты

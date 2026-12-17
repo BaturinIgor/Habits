@@ -30,9 +30,11 @@
 "7 days" = "7 giorni";
 "7 perfect days in a row" = "7 giorni perfetti di fila";
 "A calm evening and a steady routine" = "Una serata tranquilla e una routine regolare";
+"A calmer Today screen" = "Una schermata Oggi più calma";
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "Una copia delle tue abitudini e della cronologia viene salvata da sola nel tuo iCloud quando esci dall'app. Cambiando telefono non perdi nulla.";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "Un conto alla rovescia sulla schermata di blocco e nella Dynamic Island che spunta l'abitudine allo scadere del tempo.";
 "A grown pet brings up to +5 a day" = "Un cucciolo cresciuto porta fino a +5 al giorno";
+"A new word every day on your Home Screen." = "Una parola nuova ogni giorno nella schermata Home.";
 "A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it." = "Una notifica quando qualcuno del tuo gruppo famiglia aggiunge o segna un'abitudine condivisa. La spunta ferma anche i tuoi promemoria.";
 "A solid month. A little more and it'll be perfect." = "Un buon mese. Ancora un po' e sarà perfetto.";
 "A solid week. A little more and it'll be perfect." = "Una buona settimana. Ancora un po' e sarà perfetta.";
@@ -51,6 +53,7 @@
 "Add a habit" = "Aggiungi abitudine";
 "Add a habit button to Control Center, the Lock Screen or the Action button and check it off in one tap." = "Aggiungi un pulsante abitudine al Centro di Controllo, alla schermata di blocco o al tasto Azione e spuntala con un tocco.";
 "Add a habit, pick days and a time, and I'll remind you." = "Aggiungi un'abitudine, scegli i giorni e l'ora, e te la ricorderò.";
+"Add a language habit in the app." = "Aggiungi un'abitudine di lingua nell'app.";
 "Add a note" = "Aggiungi una nota";
 "Add a note to 20 completed habits" = "Aggiungi una nota a 20 abitudini completate";
 "Add habit" = "Aggiungi abitudine";
@@ -422,6 +425,7 @@
 "Last week's results as a card you can share" = "I risultati della settimana scorsa in una scheda da condividere";
 "Last widget update" = "Ultimo aggiornamento del widget";
 "Learn %@" = "Studiare %@";
+"Learn a new word every day right from your Home Screen. Tap it to start practicing." = "Impara una parola nuova ogni giorno dalla schermata Home. Tocca il widget per esercitarti.";
 "Learn words" = "Imparare parole";
 "Learned: %lld of %lld" = "Imparate: %lld su %lld";
 "Learning" = "Apprendimento";
@@ -566,6 +570,7 @@
 "One notification at the chosen time." = "Una notifica all'ora scelta.";
 "One notification listing the habits not checked off yet." = "Una notifica con le abitudini non ancora segnate.";
 "Only check-ins made the same day or the next one count. Unchecking a habit takes its spark back." = "Contano solo le spunte fatte lo stesso giorno o quello dopo. Togliere la spunta riprende la scintilla.";
+"Only one card sits above your habits. Other tips wait below the list." = "Sopra le tue abitudini resta una sola scheda. Gli altri suggerimenti aspettano sotto l'elenco.";
 "Only you can open your habits and journal." = "Solo tu puoi aprire le tue abitudini e il diario.";
 "Open ZenHab on your iPhone to see your habits here." = "Apri ZenHab sull'iPhone per vedere qui le tue abitudini.";
 "Open backup" = "Apri backup";
@@ -895,6 +900,8 @@
 "With Pro, start a habit timer on Apple Watch. When time is up, the watch taps your wrist and checks the habit off." = "Con Pro avvii il timer di un'abitudine su Apple Watch. Allo scadere, l'orologio ti avvisa con un tocco al polso e spunta l'abitudine.";
 "With Pro, the mood journal shows which habits go with your better days. Open it from Statistics or the mood card on Today." = "Con Pro, il diario dell'umore mostra quali abitudini accompagnano le tue giornate migliori. Aprilo da Statistiche o dalla scheda dell'umore in «Oggi».";
 "Without it since" = "Senza dal";
+"Word of the day" = "Parola del giorno";
+"Word of the day widget" = "Widget «Parola del giorno»";
 "Words" = "Parole";
 "Words for today are done" = "Le parole di oggi sono fatte";
 "Work, travel and conversation" = "Lavoro, viaggi e conversazione";

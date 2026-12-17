@@ -30,9 +30,11 @@
 "7 days" = "7 Tage";
 "7 perfect days in a row" = "7 perfekte Tage in Folge";
 "A calm evening and a steady routine" = "Ein ruhiger Abend und ein fester Rhythmus";
+"A calmer Today screen" = "Ein ruhigerer Heute-Bildschirm";
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "Eine Kopie deiner Gewohnheiten und deines Verlaufs wird automatisch in deiner iCloud gespeichert, wenn du die App verlässt. So geht beim Handywechsel nichts verloren.";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "Ein Countdown auf dem Sperrbildschirm und in der Dynamic Island, der die Gewohnheit abhakt, wenn die Zeit um ist.";
 "A grown pet brings up to +5 a day" = "Ein großes Haustier bringt bis zu +5 am Tag";
+"A new word every day on your Home Screen." = "Jeden Tag ein neues Wort auf dem Home-Bildschirm.";
 "A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it." = "Eine Mitteilung, wenn jemand aus deiner Familiengruppe eine gemeinsame Gewohnheit hinzufügt oder abhakt. Das Abhaken stoppt auch deine Erinnerungen daran.";
 "A solid month. A little more and it'll be perfect." = "Ein solider Monat. Noch ein bisschen, dann ist er perfekt.";
 "A solid week. A little more and it'll be perfect." = "Eine solide Woche. Noch ein bisschen, dann ist sie perfekt.";
@@ -51,6 +53,7 @@
 "Add a habit" = "Gewohnheit hinzufügen";
 "Add a habit button to Control Center, the Lock Screen or the Action button and check it off in one tap." = "Füge einen Gewohnheits-Button zum Kontrollzentrum, Sperrbildschirm oder zur Aktionstaste hinzu und hake mit einem Tippen ab.";
 "Add a habit, pick days and a time, and I'll remind you." = "Füge eine Gewohnheit hinzu, wähle Tage und Uhrzeit, und ich erinnere dich daran.";
+"Add a language habit in the app." = "Füge in der App eine Sprachgewohnheit hinzu.";
 "Add a note" = "Notiz hinzufügen";
 "Add a note to 20 completed habits" = "Füge 20 erledigten Gewohnheiten eine Notiz hinzu";
 "Add habit" = "Gewohnheit hinzufügen";
@@ -422,6 +425,7 @@
 "Last week's results as a card you can share" = "Die Ergebnisse der letzten Woche als Karte zum Teilen";
 "Last widget update" = "Letzte Widget-Aktualisierung";
 "Learn %@" = "%@ lernen";
+"Learn a new word every day right from your Home Screen. Tap it to start practicing." = "Lerne jeden Tag ein neues Wort direkt auf dem Home-Bildschirm. Tippe auf das Widget, um zu üben.";
 "Learn words" = "Wörter lernen";
 "Learned: %lld of %lld" = "Gelernt: %lld von %lld";
 "Learning" = "Lernen";
@@ -566,6 +570,7 @@
 "One notification at the chosen time." = "Eine Mitteilung zur gewählten Uhrzeit.";
 "One notification listing the habits not checked off yet." = "Eine Mitteilung mit den Gewohnheiten, die noch offen sind.";
 "Only check-ins made the same day or the next one count. Unchecking a habit takes its spark back." = "Es zählen nur Abhaken am selben oder nächsten Tag. Wird eine Gewohnheit abgewählt, ist der Funke wieder weg.";
+"Only one card sits above your habits. Other tips wait below the list." = "Über deinen Gewohnheiten steht nur noch eine Karte. Weitere Hinweise warten unter der Liste.";
 "Only you can open your habits and journal." = "Nur du kannst deine Gewohnheiten und dein Tagebuch öffnen.";
 "Open ZenHab on your iPhone to see your habits here." = "Öffne ZenHab auf deinem iPhone, dann erscheinen deine Gewohnheiten hier.";
 "Open backup" = "Sicherung öffnen";
@@ -895,6 +900,8 @@
 "With Pro, start a habit timer on Apple Watch. When time is up, the watch taps your wrist and checks the habit off." = "Mit Pro startest du den Gewohnheits-Timer auf der Apple Watch. Ist die Zeit um, tippt die Uhr ans Handgelenk und hakt die Gewohnheit ab.";
 "With Pro, the mood journal shows which habits go with your better days. Open it from Statistics or the mood card on Today." = "Mit Pro zeigt das Stimmungstagebuch, welche Gewohnheiten mit deinen guten Tagen einhergehen. Öffne es in der Statistik oder über die Stimmungskarte auf „Heute“.";
 "Without it since" = "Ohne seit";
+"Word of the day" = "Wort des Tages";
+"Word of the day widget" = "Widget „Wort des Tages“";
 "Words" = "Wörter";
 "Words for today are done" = "Die Wörter für heute sind geschafft";
 "Work, travel and conversation" = "Arbeit, Reisen und Gespräche";

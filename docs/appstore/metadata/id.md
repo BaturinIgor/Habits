@@ -49,6 +49,6 @@ Ketentuan Penggunaan: https://www.apple.com/legal/internet-services/itunes/dev/s
 Privasi: https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Tantangan Tahun Baru: centang kebiasaan 21 hari di Januari dan dapatkan penguin. Ada hadiah juga di hari ke-7 dan ke-14.
-• Grup keluarga: centang sampai meski aplikasi ditutup, dengan notifikasi centang dan kebiasaan baru.
-• Pengguna Pro tidak lagi melihat label PRO.
+• Widget Kata hari ini: satu kata baru setiap hari di Layar Utama.
+• Layar Hari ini lebih tenang: satu kartu di atas kebiasaan, sisanya di bawah daftar.
+• Tantangan Januari berlanjut: 21 hari, seekor pinguin, dan hadiah di hari ke-7 dan ke-14.

@@ -30,9 +30,11 @@
 "7 days" = "7天";
 "7 perfect days in a row" = "连续 7 个完美日";
 "A calm evening and a steady routine" = "安静的夜晚和规律的作息";
+"A calmer Today screen" = "更清爽的「今天」页面";
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "离开应用时，习惯和历史记录的副本会自动保存到你的 iCloud，换手机也不会丢失。";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "锁定屏幕和灵动岛上的倒计时，时间到了自动打卡。";
 "A grown pet brings up to +5 a day" = "长大的宠物每天最多带来 +5";
+"A new word every day on your Home Screen." = "每天在主屏幕上学一个新单词。";
 "A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it." = "家庭群组中有人添加或完成共享习惯时通知你。对方打卡后，你的相关提醒也会停止。";
 "A solid month. A little more and it'll be perfect." = "不错的一个月，再加把劲就完美了。";
 "A solid week. A little more and it'll be perfect." = "不错的一周，再加把劲就完美了。";
@@ -51,6 +53,7 @@
 "Add a habit" = "添加习惯";
 "Add a habit button to Control Center, the Lock Screen or the Action button and check it off in one tap." = "把习惯按钮加到控制中心、锁定屏幕或操作按钮，一点即可打卡。";
 "Add a habit, pick days and a time, and I'll remind you." = "添加一个习惯，选择日期和时间，我会提醒你。";
+"Add a language habit in the app." = "在应用中添加一个语言习惯。";
 "Add a note" = "添加备注";
 "Add a note to 20 completed habits" = "为 20 个已完成的习惯添加备注";
 "Add habit" = "添加习惯";
@@ -422,6 +425,7 @@
 "Last week's results as a card you can share" = "上周成果卡片，可分享";
 "Last widget update" = "小组件上次更新";
 "Learn %@" = "学%@";
+"Learn a new word every day right from your Home Screen. Tap it to start practicing." = "直接在主屏幕上每天学一个新单词。点按小组件即可开始练习。";
 "Learn words" = "学单词";
 "Learned: %lld of %lld" = "已掌握：%lld / %lld";
 "Learning" = "学习";
@@ -566,6 +570,7 @@
 "One notification at the chosen time." = "在所选时间发送一次通知。";
 "One notification listing the habits not checked off yet." = "一条通知，列出尚未打卡的习惯。";
 "Only check-ins made the same day or the next one count. Unchecking a habit takes its spark back." = "只有当天或第二天的打卡才算数。取消打卡会收回火花。";
+"Only one card sits above your habits. Other tips wait below the list." = "习惯上方只保留一张卡片，其余提示放在列表下方。";
 "Only you can open your habits and journal." = "只有你能打开自己的习惯和日记。";
 "Open ZenHab on your iPhone to see your habits here." = "在 iPhone 上打开 ZenHab，习惯就会显示在这里。";
 "Open backup" = "打开备份";
@@ -895,6 +900,8 @@
 "With Pro, start a habit timer on Apple Watch. When time is up, the watch taps your wrist and checks the habit off." = "开通 Pro 后，可在 Apple Watch 上开始习惯计时。时间到时，手表会轻触手腕并自动打卡。";
 "With Pro, the mood journal shows which habits go with your better days. Open it from Statistics or the mood card on Today." = "开通 Pro 后，心情日记会显示哪些习惯伴随你的好日子。可从“统计”或“今天”页的心情卡片打开。";
 "Without it since" = "戒除开始于";
+"Word of the day" = "每日一词";
+"Word of the day widget" = "「每日一词」小组件";
 "Words" = "单词";
 "Words for today are done" = "今天的单词完成了";
 "Work, travel and conversation" = "工作、旅行和交谈";

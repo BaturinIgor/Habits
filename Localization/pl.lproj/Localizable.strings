@@ -30,9 +30,11 @@
 "7 days" = "7 dni";
 "7 perfect days in a row" = "7 idealnych dni z rzędu";
 "A calm evening and a steady routine" = "Spokojny wieczór i stały rytm dnia";
+"A calmer Today screen" = "Spokojniejszy ekran „Dziś”";
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "Kopia nawyków i historii zapisuje się sama w Twoim iCloud, gdy wychodzisz z aplikacji. Przy zmianie telefonu nic nie zginie.";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "Odliczanie na ekranie blokady i w Dynamic Island, które odhacza nawyk, gdy czas minie.";
 "A grown pet brings up to +5 a day" = "Dorosły zwierzak przynosi do +5 dziennie";
+"A new word every day on your Home Screen." = "Nowe słowo codziennie na ekranie głównym.";
 "A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it." = "Powiadomienie, gdy ktoś z grupy rodzinnej doda lub odhaczy wspólny nawyk. Odhaczenie zatrzymuje też twoje przypomnienia.";
 "A solid month. A little more and it'll be perfect." = "Dobry miesiąc. Jeszcze trochę i będzie idealnie.";
 "A solid week. A little more and it'll be perfect." = "Dobry tydzień. Jeszcze trochę i będzie idealnie.";
@@ -51,6 +53,7 @@
 "Add a habit" = "Dodaj nawyk";
 "Add a habit button to Control Center, the Lock Screen or the Action button and check it off in one tap." = "Dodaj przycisk nawyku do centrum sterowania, ekranu blokady lub przycisku czynności i odhaczaj jednym dotknięciem.";
 "Add a habit, pick days and a time, and I'll remind you." = "Dodaj nawyk, wybierz dni i godzinę, a ja ci o nim przypomnę.";
+"Add a language habit in the app." = "Dodaj w aplikacji nawyk nauki języka.";
 "Add a note" = "Dodaj notatkę";
 "Add a note to 20 completed habits" = "Dodaj notatkę do 20 wykonanych nawyków";
 "Add habit" = "Dodaj nawyk";
@@ -422,6 +425,7 @@
 "Last week's results as a card you can share" = "Wyniki z zeszłego tygodnia na karcie do udostępnienia";
 "Last widget update" = "Ostatnia aktualizacja widżetu";
 "Learn %@" = "Nauka: %@";
+"Learn a new word every day right from your Home Screen. Tap it to start practicing." = "Ucz się nowego słowa każdego dnia prosto z ekranu głównego. Dotknij widżetu, aby zacząć ćwiczyć.";
 "Learn words" = "Ucz się słówek";
 "Learned: %lld of %lld" = "Nauczone: %lld z %lld";
 "Learning" = "Nauka";
@@ -566,6 +570,7 @@
 "One notification at the chosen time." = "Jedno powiadomienie o wybranej godzinie.";
 "One notification listing the habits not checked off yet." = "Jedno powiadomienie z listą nieodhaczonych nawyków.";
 "Only check-ins made the same day or the next one count. Unchecking a habit takes its spark back." = "Liczą się tylko odhaczenia z tego samego lub następnego dnia. Cofnięcie odhaczenia zabiera iskrę.";
+"Only one card sits above your habits. Other tips wait below the list." = "Nad nawykami zostaje jedna karta. Pozostałe wskazówki czekają pod listą.";
 "Only you can open your habits and journal." = "Tylko ty otworzysz swoje nawyki i dziennik.";
 "Open ZenHab on your iPhone to see your habits here." = "Otwórz ZenHab na iPhonie, a nawyki pojawią się tutaj.";
 "Open backup" = "Otwórz kopię";
@@ -895,6 +900,8 @@
 "With Pro, start a habit timer on Apple Watch. When time is up, the watch taps your wrist and checks the habit off." = "Z Pro uruchomisz minutnik nawyku na Apple Watch. Gdy czas minie, zegarek stuknie w nadgarstek i odhaczy nawyk.";
 "With Pro, the mood journal shows which habits go with your better days. Open it from Statistics or the mood card on Today." = "Z Pro dziennik nastroju pokazuje, które nawyki idą w parze z lepszymi dniami. Otwórz go ze Statystyk albo z karty nastroju na ekranie „Dziś”.";
 "Without it since" = "Bez tego od";
+"Word of the day" = "Słowo dnia";
+"Word of the day widget" = "Widżet „Słowo dnia”";
 "Words" = "Słówka";
 "Words for today are done" = "Słówka na dziś zrobione";
 "Work, travel and conversation" = "Praca, podróże i rozmowy";

@@ -49,6 +49,6 @@ Conditions d'utilisation : https://www.apple.com/legal/internet-services/itunes/
 Confidentialité : https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Défi du Nouvel An : valide une habitude 21 jours en janvier et obtiens un pingouin. Des récompenses aussi à 7 et 14 jours.
-• Groupes familiaux : les validations arrivent même app fermée, avec des notifications pour les validations et les nouvelles habitudes.
-• Avec Pro, les badges PRO ne s’affichent plus.
+• Widget « Mot du jour » : un nouveau mot chaque jour sur l'écran d'accueil.
+• Un écran Aujourd'hui plus calme : une carte au-dessus des habitudes, le reste sous la liste.
+• Le défi de janvier continue : 21 jours, un pingouin et des récompenses à 7 et 14 jours.

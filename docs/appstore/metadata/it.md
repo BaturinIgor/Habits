@@ -49,6 +49,6 @@ Termini d'uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacy: https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Sfida di Capodanno: spunta un’abitudine in 21 giorni di gennaio e ottieni un pinguino. Premi anche a 7 e 14 giorni.
-• Gruppi famiglia: le spunte arrivano anche ad app chiusa, con notifiche su spunte e nuove abitudini.
-• Con Pro non compaiono più i badge PRO.
+• Widget «Parola del giorno»: una parola nuova ogni giorno nella schermata Home.
+• Schermata Oggi più calma: una scheda sopra le abitudini, il resto sotto l'elenco.
+• La sfida di gennaio continua: 21 giorni, un pinguino e premi al 7º e al 14º giorno.
