@@ -222,8 +222,8 @@ def main():
         print(f"  {locale}: «Что нового» заполнено")
 
     fill_missing_texts(app_id, ver_id, overwrite=overwrite)
-    if overwrite:
-        fill_review_notes(ver_id)
+    # Заметки для ревьюера привязаны к версии, а не к ASO-текстам: обновляем всегда.
+    fill_review_notes(ver_id)
 
     if build_number:
         builds = call("GET", "/builds", params={
