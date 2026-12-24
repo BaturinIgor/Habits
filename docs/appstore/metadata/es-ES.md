@@ -3,16 +3,16 @@
 El mismo texto sirve para Español (México) — es-MX, si añades esa localización.
 
 ## Name
-ZenHab: hábitos y rutinas
+ZenHab: hábitos diarios
 
 ## Subtitle
-Rachas, metas y tu mascota
+Rutina diaria, rachas y metas
 
 ## Promotional text
 Año nuevo, hábitos nuevos. Elige una meta, recibe un plan para el primer día y haz crecer a tu mascota con cada racha. Con Siri y Apple Watch. Sin cuenta.
 
 ## Keywords
-habito,tracker,planificador,diario,recordatorio,widget,animo,temporizador,agua,dejar,salud,reloj
+tareas,lista,checklist,planificador,recordatorio,agua,widget,ánimo,temporizador,mascota,objetivos
 
 ## Description
 ZenHab te ayuda a crear buenos hábitos y mantenerlos, con calma, día a día.

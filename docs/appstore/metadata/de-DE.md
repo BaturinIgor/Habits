@@ -1,16 +1,16 @@
 # Deutsch — de-DE
 
 ## Name
-ZenHab: Gewohnheitstracker
+ZenHab: Gewohnheiten Tracker
 
 ## Subtitle
-Routine, Serien & Haustier
+Habit Tracker & Routine Planer
 
 ## Promotional text
 Neues Jahr, neue Gewohnheiten. Wähle ein Ziel, hol dir einen Plan für den ersten Tag und lass dein Haustier mit jeder Serie wachsen. Mit Siri und Apple Watch. Ohne Konto.
 
 ## Keywords
-gewohnheit,planer,täglich,ziele,erinnerung,stimmung,timer,wasser,tagebuch,aufhören,gesundheit,uhr
+routinen,ziele,erinnerung,widget,stimmung,timer,wasser,tagebuch,to-do,liste,aufgaben,serie,haustier
 
 ## Description
 ZenHab hilft dir, gute Gewohnheiten aufzubauen und dranzubleiben, ganz entspannt, Tag für Tag.
