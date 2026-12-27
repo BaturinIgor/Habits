@@ -20,11 +20,8 @@ ZenHab is a habit tracker. No account, no own server. Habits are stored on the d
 
 1.9.0:
 - Home Screen widget "Word of the day" (long-press the Home Screen > + > ZenHab). It shows one word from the user's language habit (add one: Today > + > Catalog > "Learn words"); tapping it opens the practice.
-- Today: only one card (offer, challenge, recap, streak restore) sits above the habits; the others move below the list.
 
-1.8.0:
-- New Year challenge: check off any habit on 21 days in January 2027; free rewards at 7, 14 and 21 days. The card on Today appears from Dec 25, 2026; to open it now: zenhab://challenge. Up to three local reminders in January, with a switch.
-- Family groups: a notification service extension handles CloudKit pushes, updates data and widgets, and says who checked off or added a shared habit.
+1.8.0: New Year challenge: check off any habit on 21 days in January 2027; free rewards at 7, 14 and 21 days. Card on Today or zenhab://challenge.
 
 Earlier: redesigned Pro screen (1.7.3). Settings > "Invite a friend" (1.7.1): offer code FRIEND2027 (Pro Monthly, 1 month free, new subscribers). Features below are from 1.7.
 
