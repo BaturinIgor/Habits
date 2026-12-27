@@ -73,6 +73,7 @@ final class ProStore {
         let store = HabitStore.shared
         // Пока ждали StoreKit, файл мог изменить виджет или расширение уведомлений.
         store.reloadIfChangedOnDisk()
+        guard store.isLoaded else { return }
         if store.data.settings.proUnlocked != active || (!active && store.hasProLeftovers) {
             store.setPro(active)
         }

@@ -22,12 +22,16 @@ final class HabitStore {
         }
         #endif
         // Паузы записываем сразу, чтобы их начало не сдвигалось с каждым запуском.
-        data = DataFile.locked {
-            var loaded = DataFile.load()
+        let loaded: AppData? = DataFile.locked {
+            guard var loaded = DataFile.loadIfAvailable() else { return nil }
             if loaded.updateProLocks() { DataFile.save(loaded) }
             return loaded
         }
-        diskStamp = DataFile.modificationDate()
+        data = loaded ?? AppData()
+        // Телефон ещё не разблокировали после перезагрузки: файл есть, но не читается.
+        // Без отметки времени он перечитается при первой возможности.
+        isLoaded = loaded != nil
+        diskStamp = isLoaded ? DataFile.modificationDate() : nil
         HabitSpotlight.update(data)
     }
 
@@ -41,6 +45,9 @@ final class HabitStore {
 
     private var inMemory = false
 
+    /// Данные прочитаны из файла. Пока нет, в памяти пусто, и записывать это поверх файла нельзя.
+    private(set) var isLoaded = true
+
     /// Перечитывает файл: данные могли измениться из виджета или уведомления.
     func reloadFromDisk() {
         // Под замком: расширение уведомлений могло как раз записывать отметки родных.
@@ -52,6 +59,7 @@ final class HabitStore {
         }
         if let loaded {
             data = loaded.data
+            isLoaded = true
             if loaded.locksChanged { WidgetCenter.shared.reloadAllTimelines() }
             diskStamp = DataFile.modificationDate()
             revision += 1
@@ -684,6 +692,7 @@ final class HabitStore {
                 let owned = Pets.all.filter { !$0.needsPro && Pets.isOwned($0, data: data) }
                 let species = owned.first { pet.names[$0.id] != nil }
                     ?? owned.first { data.wallet.ownedPets.contains($0.id) } ?? Pets.all[0]
+                looks.petFallback = species.id
                 pet.names[pet.species] = pet.name
                 pet.species = species.id
                 pet.name = pet.names[species.id] ?? Pets.defaultName(species)
@@ -700,7 +709,7 @@ final class HabitStore {
         if let id = looks.backgroundID, data.settings.backgroundID == Rewards.backgrounds[0].id { data.settings.backgroundID = id }
         if let id = looks.avatarID, data.settings.avatarID == Rewards.avatars[0].id { data.settings.avatarID = id }
         if looks.appLock == true { data.settings.appLock = true }
-        if let id = looks.petSpecies, var pet = data.wallet.pet, pet.species != id {
+        if let id = looks.petSpecies, var pet = data.wallet.pet, pet.species == looks.petFallback {
             pet.names[pet.species] = pet.name
             pet.species = id
             pet.name = pet.names[id] ?? Pets.defaultName(Pets.species(id))
@@ -787,6 +796,7 @@ final class HabitStore {
         let isPro = data.isPro
         data = imported
         data.settings.proUnlocked = isPro
+        if isPro { restoreProLooks() }
         commit()
         if !inMemory { Task { await ProStore.shared.refreshEntitlements() } }
     }

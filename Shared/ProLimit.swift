@@ -23,6 +23,8 @@ struct ProLooks: Codable, Hashable {
     var avatarID: String?
     var appLock: Bool?
     var petSpecies: String?
+    /// На кого его заменили: если человек потом выбрал другого, выбор не трогаем.
+    var petFallback: String?
     var icon: String?
 }
 

@@ -180,6 +180,12 @@ final class ProExpiryTests: XCTestCase {
         XCTAssertEqual(store.data.wallet.pet?.species, "dragon")
         XCTAssertEqual(store.data.wallet.pet?.name, "Smaug")
         XCTAssertNil(store.data.proLooks)
+
+        // Пока Pro не было, человек выбрал другого питомца: его не меняем.
+        store.setPro(false)
+        XCTAssertTrue(store.setPetSpecies(Pets.species("chick")))
+        store.setPro(true)
+        XCTAssertEqual(store.data.wallet.pet?.species, "chick")
     }
 
     /// Pro закончился и вернулся посреди недели: неполные недели серию не прерывают.
