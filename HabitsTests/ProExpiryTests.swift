@@ -51,7 +51,7 @@ final class ProExpiryTests: XCTestCase {
 
         XCTAssertNil(store.status(locked.id, on: today))
         XCTAssertFalse(HabitEntityQuery.matching("Habit", in: store.data).contains { $0.id == locked.id })
-        XCTAssertNotNil(MarkHabitDoneIntent.run(HabitEntity(locked), store: store))
+        XCTAssertEqual(MarkHabitDoneIntent.run(HabitEntity(locked), store: store), String(localized: "This habit is paused without Pro."))
         XCTAssertNil(store.status(locked.id, on: today))
     }
 
@@ -91,7 +91,7 @@ final class ProExpiryTests: XCTestCase {
         data.updateProLocks(now: day(-10))
         XCTAssertTrue(data.isLocked(id))
         data.updateProLocks(now: day(-3))
-        XCTAssertEqual(data.proLocks[id.uuidString]?.first?.from, day(-10), "the start does not move")
+        XCTAssertEqual(data.proLocks[id.uuidString]?.first?.from, DayKey.make(day(-10)), "the start does not move")
         XCTAssertEqual(Stats.habit(data.habits[5], in: data).currentStreak, 10)
         data.settings.proUnlocked = true
         data.updateProLocks()
@@ -163,6 +163,75 @@ final class ProExpiryTests: XCTestCase {
         XCTAssertEqual(store.data.wallet.pet?.species, "fox")
         XCTAssertEqual(store.data.wallet.pet?.name, "Rusty")
         XCTAssertEqual(store.data.wallet.pet?.names["dragon"], "Smaug", "the dragon's name waits for Pro")
+    }
+
+    func testLooksComeBackWithPro() {
+        var data = data(habits: 1, pro: true)
+        data.settings.appLock = true
+        data.settings.backgroundID = "neon"
+        data.wallet.pet = PetState(species: "dragon", name: "Smaug", adoptedAt: day(-20), names: ["dragon": "Smaug", "dog": "Rex"])
+        let store = HabitStore(inMemory: data)
+        store.setPro(false)
+        store.setPro(false)
+        XCTAssertEqual(store.data.wallet.pet?.name, "Rex", "a pet the user already named comes first")
+        store.setPro(true)
+        XCTAssertTrue(store.data.settings.appLock)
+        XCTAssertEqual(store.data.settings.backgroundID, "neon")
+        XCTAssertEqual(store.data.wallet.pet?.species, "dragon")
+        XCTAssertEqual(store.data.wallet.pet?.name, "Smaug")
+        XCTAssertNil(store.data.proLooks)
+    }
+
+    /// Pro закончился и вернулся посреди недели: неполные недели серию не прерывают.
+    func testWeeklyStreakSurvivesThePause() {
+        var data = data(habits: 6, pro: true)
+        let thisWeek = Stats.startOfWeek(today)
+        func date(_ week: Int, _ weekday: Int) -> Date { calendar.date(byAdding: .day, value: week * 7 + weekday, to: thisWeek)! }
+        data.habits[5].schedule = HabitSchedule(kind: .weekly, startDate: date(-8, 0), timesPerWeek: 3)
+        let id = data.habits[5].id
+        for week in -8 ... -5 {
+            for weekday in 0..<3 { data.setStatus(.done, habitID: id, day: DayKey.make(date(week, weekday))) }
+        }
+        data.setStatus(.done, habitID: id, day: DayKey.make(date(-4, 0)))
+        data.settings.proUnlocked = false
+        data.updateProLocks(now: date(-4, 2))
+        data.settings.proUnlocked = true
+        data.updateProLocks(now: date(-2, 5))
+        XCTAssertFalse(data.isLocked(id))
+        for weekday in 0..<3 { data.setStatus(.done, habitID: id, day: DayKey.make(date(-1, weekday))) }
+        XCTAssertEqual(Stats.habit(data.habits[5], in: data).currentStreak, 5)
+    }
+
+    func testMarkMadeBeforeThePauseStillCounts() {
+        var data = data(habits: 6, pro: false)
+        data.updateProLocks()
+        let id = data.habits[5].id
+        XCTAssertTrue(data.isLocked(id))
+        let late = WatchMark(habitID: id, day: DayKey.make(day(-1)), done: true, count: 0, at: day(-1).addingTimeInterval(3600))
+        XCTAssertEqual(data.applyWatchMarks([late]).count, 1)
+        XCTAssertEqual(data.status(id, day: DayKey.make(day(-1))), .done)
+    }
+
+    func testHabitCheckedTodayCannotBeSwappedOut() {
+        let store = HabitStore(inMemory: data(habits: 10, pro: false))
+        store.chooseFreeHabits(store.data.limitedHabits.prefix(5).map(\.id))
+        let first = store.data.usableHabits[0]
+        store.toggleDone(first.id, on: today)
+        store.chooseFreeHabits(store.data.limitedHabits.suffix(5).map(\.id))
+        XCTAssertFalse(store.data.isLocked(first.id))
+        XCTAssertEqual(store.data.usableHabits.count, 5)
+        XCTAssertEqual(store.data.habits(on: today).count, 5)
+    }
+
+    func testOwnHabitCannotEscapeTheLimitThroughAJoinedGroup() {
+        var data = data(habits: 7, pro: false)
+        let joined = HabitGroup(name: "Family", sortOrder: 0, family: FamilyShare(zoneName: "z", ownerName: "mom", isOwner: false))
+        let own = HabitGroup(name: "Mine", sortOrder: 1)
+        data.groups = [joined, own]
+        data.updateProLocks()
+        XCTAssertEqual(data.availableGroups(for: data.habits[6]).map(\.id), [own.id])
+        data.settings.proUnlocked = true
+        XCTAssertEqual(data.availableGroups(for: data.habits[6]).count, 2)
     }
 
     func testImportedFileDoesNotTurnProOn() {

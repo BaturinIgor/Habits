@@ -167,6 +167,7 @@ struct HabitsListView: View {
 }
 
 struct HabitListRow: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     let habit: Habit
 
     var body: some View {
@@ -175,7 +176,7 @@ struct HabitListRow: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(habit.name)
                     .font(.body.weight(.semibold))
-                    .lineLimit(1)
+                    .lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
                 HStack(spacing: 8) {
                     Text(habit.scheduleSummary)
                         .lineLimit(1)

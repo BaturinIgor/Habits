@@ -16,14 +16,14 @@
 ZenHab is a habit tracker. No account, no own server. Habits are stored on the device (shared with widgets) and in the user's own iCloud (CloudKit private database for backup, shared database for family groups).
 
 1.9.2:
-- When Pro (or its free trial) ends and the user has more than 5 active habits, Today shows a card "Choose 5 habits to keep active". The other habits are paused, not deleted: they stay in the Habits tab under "Paused without Pro" with their full history, export still includes them, and they return with Pro. Other Pro features also switch off. To see it: buy Pro in the sandbox, add 6+ habits, let the sandbox subscription expire, reopen the app.
+- When Pro (or its free trial) ends and the user has more than 5 active habits, Today shows a card "Choose 5 habits to keep active". The other habits are paused, not deleted: they stay in the Habits tab under "Paused without Pro" with their full history, and they return with Pro. Other Pro features also switch off. To see it: buy Pro in the sandbox, add 6+ habits, let the sandbox subscription expire, reopen the app.
 
 1.9.0:
 - Home Screen widget "Word of the day" (long-press the Home Screen > + > ZenHab). It shows one word from the user's language habit (add one: Today > + > Catalog > "Learn words"); tapping it opens the practice.
 
 1.8.0: New Year challenge: check off any habit on 21 days in January 2027; free rewards at 7, 14 and 21 days. Card on Today or zenhab://challenge.
 
-Earlier: redesigned Pro screen (1.7.3). Settings > "Invite a friend" (1.7.1): offer code FRIEND2027 (Pro Monthly, 1 month free, new subscribers). Features below are from 1.7.
+Settings > "Invite a friend" (1.7.1): offer code FRIEND2027 (Pro Monthly, 1 month free, new subscribers). Features below are from 1.7.
 
 Added in 1.7:
 1. Onboarding with goal programs on first launch (reinstall to see it again).

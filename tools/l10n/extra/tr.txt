@@ -970,3 +970,4 @@ Choose habits||Alışkanlıkları seç
 Paused without Pro||Pro olmadığı için duraklatıldı
 Your history is safe. To check this habit off again, get Pro or choose it as one of your 5 active habits.||Geçmişin güvende. Bu alışkanlığı yeniden işaretlemek için Pro'ya geç veya onu 5 etkin alışkanlığından biri olarak seç.
 This habit is paused without Pro.||Bu alışkanlık Pro olmadığı için duraklatıldı.
+A habit you checked off today can be swapped tomorrow.||Bugün işaretlediğin alışkanlığı yarın değiştirebilirsin.

@@ -633,12 +633,14 @@ struct AppData: Codable {
     var freeHabitIDs: [UUID] = []
     /// Человек сам выбрал эти привычки (или согласился с выбором по умолчанию).
     var freeChoiceMade = false
+    /// Оформление из Pro, снятое, когда он закончился.
+    var proLooks: ProLooks?
 
     init() {}
 
     enum CodingKeys: String, CodingKey {
         case version, habits, groups, checkIns, settings, wallet, words, moods
-        case proLocks, freeHabitIDs, freeChoiceMade
+        case proLocks, freeHabitIDs, freeChoiceMade, proLooks
     }
 
     init(from decoder: Decoder) throws {
@@ -654,6 +656,7 @@ struct AppData: Codable {
         proLocks = (try? c.decodeIfPresent([String: [ProLock]].self, forKey: .proLocks)) ?? [:]
         freeHabitIDs = (try? c.decodeIfPresent([UUID].self, forKey: .freeHabitIDs)) ?? []
         freeChoiceMade = (try? c.decodeIfPresent(Bool.self, forKey: .freeChoiceMade)) ?? false
+        proLooks = try? c.decodeIfPresent(ProLooks.self, forKey: .proLooks)
         for index in habits.indices {
             habits[index].proLocks = proLocks[habits[index].id.uuidString] ?? []
         }
@@ -729,7 +732,7 @@ extension AppData {
     }
 
     mutating func setStatus(_ status: CheckStatus?, habitID: UUID, day: String) {
-        guard !isLocked(habitID) else { return }
+        guard !isLocked(habitID, day: day) else { return }
         let k = Self.key(habitID, day)
         var entry = checkIns[k] ?? CheckIn(status: nil, note: nil, updatedAt: Date())
         // Повторная отметка тем же статусом ничего не меняет: иначе старая отметка
@@ -755,7 +758,7 @@ extension AppData {
     /// Нажатие на отметку: обычная привычка переключается,
     /// количественная прибавляет 1, а после цели сбрасывается.
     mutating func tap(habitID: UUID, day: String) {
-        guard let habit = habits.first(where: { $0.id == habitID }), !habit.isLocked else { return }
+        guard let habit = habits.first(where: { $0.id == habitID }), !isLocked(habitID, day: day) else { return }
         let target = habit.dailyTarget(isPro: isPro)
         let k = Self.key(habitID, day)
         var entry = checkIns[k] ?? CheckIn(status: nil, note: nil, updatedAt: Date())
@@ -778,7 +781,7 @@ extension AppData {
 
     /// Отмечает выполнение минимальной версии.
     mutating func markMinimum(habitID: UUID, day: String) {
-        guard !isLocked(habitID) else { return }
+        guard !isLocked(habitID, day: day) else { return }
         let k = Self.key(habitID, day)
         var entry = checkIns[k] ?? CheckIn(status: nil, note: nil, updatedAt: Date())
         entry.status = .done
@@ -790,7 +793,7 @@ extension AppData {
 
     /// Уменьшает счётчик количественной привычки на 1.
     mutating func decrement(habitID: UUID, day: String) {
-        guard let habit = habits.first(where: { $0.id == habitID }), !habit.isLocked else { return }
+        guard let habit = habits.first(where: { $0.id == habitID }), !isLocked(habitID, day: day) else { return }
         let current = count(of: habit, day: day)
         guard current > 0 else { return }
         let k = Self.key(habitID, day)

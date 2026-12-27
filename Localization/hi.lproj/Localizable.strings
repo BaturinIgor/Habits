@@ -34,6 +34,7 @@
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "ऐप से बाहर जाने पर आपकी आदतों और इतिहास की कॉपी अपने आप आपके iCloud में सेव हो जाती है, ताकि फ़ोन बदलने पर कुछ न खोए।";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "लॉक स्क्रीन और Dynamic Island पर उलटी गिनती, जो समय पूरा होने पर आदत पर निशान लगा देती है।";
 "A grown pet brings up to +5 a day" = "बड़ा पालतू रोज़ +5 तक लाता है";
+"A habit you checked off today can be swapped tomorrow." = "आज पूरी की गई आदत को कल बदला जा सकता है।";
 "A new word every day on your Home Screen." = "होम स्क्रीन पर हर दिन एक नया शब्द।";
 "A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it." = "जब परिवार समूह में कोई साझा आदत जोड़े या पूरी करे, तो सूचना मिलेगी। पूरी होने पर उस आदत के आपके रिमाइंडर भी रुक जाते हैं।";
 "A solid month. A little more and it'll be perfect." = "अच्छा महीना। थोड़ा और, और यह परफ़ेक्ट होगा।";
@@ -935,7 +936,7 @@
 "Your habits and history are saved to your iCloud by themselves. On a new iPhone, ZenHab offers to bring everything back." = "आपकी आदतें और इतिहास अपने आप iCloud में सेव होते हैं। नए iPhone पर ZenHab सब कुछ वापस लाने का विकल्प देगा।";
 "Your habits stay on your iPhone and in your own iCloud." = "आपकी आदतें सिर्फ़ आपके iPhone और आपके iCloud में रहती हैं।";
 "Your habits stay only on your iPhone." = "आपकी आदतें सिर्फ़ आपके iPhone पर रहती हैं।";
-"Your history is safe. To check this habit off again, get Pro or choose it as one of your 5 active habits." = "आपका इतिहास सुरक्षित है। इस आदत को फिर से पूरा चिह्नित करने के लिए Pro लें या इसे अपनी 5 सक्रिय आदतों में चुनें।";
+"Your history is safe. To check this habit off again, get Pro or choose it as one of your 5 active habits." = "आपका इतिहास सुरक्षित है। इस आदत को फिर से पूरी करने के लिए Pro लें या इसे अपनी 5 सक्रिय आदतों में चुनें।";
 "Your message has been sent." = "आपका संदेश भेज दिया गया।";
 "Your month in review" = "आपके महीने का सार";
 "Your own emoji from the keyboard" = "कीबोर्ड से अपना इमोजी";

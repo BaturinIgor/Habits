@@ -25,7 +25,7 @@ struct ProEndedCard: View {
             Button(action: onChoose) {
                 Text("Choose habits")
                     .font(.subheadline.weight(.semibold))
-                    .frame(maxWidth: .infinity, minHeight: 28)
+                    .frame(maxWidth: .infinity, minHeight: 32)
             }
             .buttonStyle(.borderedProminent)
             .accessibilityIdentifier("proEnded.choose")
@@ -62,7 +62,12 @@ struct FreeHabitsView: View {
                     Text(verbatim: "\(selected.count)/\(limit)")
                         .monospacedDigit()
                 } footer: {
-                    Text("Without Pro, 5 habits stay active. The rest are paused: their history is safe, and they come back with Pro.")
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Without Pro, 5 habits stay active. The rest are paused: their history is safe, and they come back with Pro.")
+                        if store.data.limitedHabits.contains(where: { !store.data.canSwapOut($0) }) {
+                            Text("A habit you checked off today can be swapped tomorrow.")
+                        }
+                    }
                 }
                 Section {
                     Button {
@@ -105,6 +110,9 @@ struct FreeHabitsView: View {
     private func row(_ habit: Habit) -> some View {
         let isOn = selected.contains(habit.id)
         let isFull = selected.count >= limit
+        // Отмеченную сегодня поменять можно только завтра.
+        let isFixed = isOn && !store.data.canSwapOut(habit)
+        let isDisabled = isFixed || (!isOn && isFull)
         return Button {
             if isOn { selected.remove(habit.id) } else if !isFull { selected.insert(habit.id) }
         } label: {
@@ -115,11 +123,13 @@ struct FreeHabitsView: View {
                 Image(systemName: isOn ? "checkmark.circle.fill" : "circle")
                     .font(.title3)
                     .foregroundStyle(isOn ? Color.accentColor : Color.secondary)
+                    .accessibilityHidden(true)
             }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .opacity(!isOn && isFull ? 0.5 : 1)
+        .disabled(isDisabled)
+        .opacity(isDisabled ? 0.5 : 1)
         .accessibilityAddTraits(isOn ? .isSelected : [])
         .accessibilityIdentifier("freeHabits.\(habit.id.uuidString)")
     }
@@ -141,9 +151,9 @@ struct LockedHabitCard: View {
             Button {
                 showingPaywall = true
             } label: {
-                Text("Unlimited habits")
+                Text(verbatim: "ZenHab Pro")
                     .font(.subheadline.weight(.semibold))
-                    .frame(maxWidth: .infinity, minHeight: 28)
+                    .frame(maxWidth: .infinity, minHeight: 32)
             }
             .buttonStyle(.borderedProminent)
             Button {
@@ -151,7 +161,7 @@ struct LockedHabitCard: View {
             } label: {
                 Text("Choose habits")
                     .font(.subheadline.weight(.semibold))
-                    .frame(maxWidth: .infinity, minHeight: 28)
+                    .frame(maxWidth: .infinity, minHeight: 32)
             }
             .buttonStyle(.bordered)
         }

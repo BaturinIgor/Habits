@@ -970,3 +970,4 @@ Choose habits||Scegli le abitudini
 Paused without Pro||In pausa senza Pro
 Your history is safe. To check this habit off again, get Pro or choose it as one of your 5 active habits.||La tua cronologia è al sicuro. Per segnare di nuovo questa abitudine, passa a Pro o sceglila tra le tue 5 abitudini attive.
 This habit is paused without Pro.||Questa abitudine è in pausa senza Pro.
+A habit you checked off today can be swapped tomorrow.||Un'abitudine segnata oggi si può cambiare domani.

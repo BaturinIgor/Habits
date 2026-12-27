@@ -39,6 +39,8 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         // Отметки из виджета и Пункта управления выполняются в процессе приложения
         // (LiveActivityIntent) и сразу уходят родным.
         IntentHooks.afterMark = {
+            // Кто пользуется только виджетами, приложение не открывает: конец Pro замечаем и здесь.
+            await ProStore.shared.refreshEntitlements()
             HabitStore.shared.reloadFromDisk()
             // Кнопка в виджете не должна ждать сеть: ждём недолго, отправка продолжается в фоне.
             let app = UIApplication.shared

@@ -970,3 +970,4 @@ Choose habits||Pilih kebiasaan
 Paused without Pro||Dijeda tanpa Pro
 Your history is safe. To check this habit off again, get Pro or choose it as one of your 5 active habits.||Riwayatmu aman. Untuk mencentang kebiasaan ini lagi, aktifkan Pro atau pilih sebagai salah satu dari 5 kebiasaan aktifmu.
 This habit is paused without Pro.||Kebiasaan ini dijeda tanpa Pro.
+A habit you checked off today can be swapped tomorrow.||Kebiasaan yang dicentang hari ini bisa diganti besok.

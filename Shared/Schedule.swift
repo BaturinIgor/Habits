@@ -156,7 +156,10 @@ extension Habit {
     /// На паузе ли привычка в этот день: своя пауза или бесплатный лимит без Pro.
     func isPaused(on date: Date, calendar: Calendar = .app) -> Bool {
         let day = calendar.startOfDay(for: date)
-        if !proLocks.isEmpty, proLocks.contains(where: { $0.contains(day, calendar: calendar) }) { return true }
+        if !proLocks.isEmpty {
+            let key = DayKey.make(day, calendar: calendar)
+            if proLocks.contains(where: { $0.contains(key) }) { return true }
+        }
         guard let from = pausedFrom, let until = pausedUntil else { return false }
         return day >= calendar.startOfDay(for: from) && day <= calendar.startOfDay(for: until)
     }

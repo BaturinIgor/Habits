@@ -231,7 +231,7 @@ extension AppData {
     /// Время отметки берётся с часов: так несколько отметок, пришедших пачкой после работы
     /// без связи, применяются по порядку и побеждает последняя, а не первая доставленная.
     mutating func applyWatchMark(_ mark: WatchMark) -> Bool {
-        guard habits.contains(where: { $0.id == mark.habitID && !$0.isLocked }) else { return false }
+        guard habits.contains(where: { $0.id == mark.habitID }), !isLocked(mark.habitID, day: mark.day) else { return false }
         let k = Self.key(mark.habitID, mark.day)
         var entry = checkIns[k] ?? CheckIn(status: nil, note: nil, updatedAt: .distantPast)
         if entry.updatedAt > mark.at { return false }

@@ -70,7 +70,7 @@ struct SetHabitDoneIntent: SetValueIntent, LiveActivityIntent {
         let day = DayKey.make(Date())
         let done = value
         let saved: AppData? = DataFile.locked {
-            guard var data = DataFile.loadIfAvailable(), data.habits.contains(where: { $0.id == id && !$0.isLocked }) else { return nil }
+            guard var data = DataFile.loadIfAvailable(), data.habits.contains(where: { $0.id == id }) else { return nil }
             data.setStatus(done ? .done : nil, habitID: id, day: day)
             DataFile.save(data)
             return data

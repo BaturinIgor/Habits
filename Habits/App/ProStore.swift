@@ -59,21 +59,31 @@ final class ProStore {
         // В автотестах Pro включён демо-данными, а покупок в симуляторе нет.
         if TestMode.isUITest { return }
         var active = false
+        var unverified = false
         for await result in Transaction.currentEntitlements {
-            if case .verified(let transaction) = result,
-               Self.productIDs.contains(transaction.productID),
-               transaction.revocationDate == nil {
-                active = true
+            switch result {
+            case .verified(let transaction):
+                if Self.productIDs.contains(transaction.productID), transaction.revocationDate == nil { active = true }
+            case .unverified(let transaction, _):
+                if Self.productIDs.contains(transaction.productID) { unverified = true }
             }
         }
+        // Покупка есть, но проверить подпись сейчас не вышло: ничего не включаем и не отнимаем.
+        if !active && unverified { return }
         let store = HabitStore.shared
+        // Пока ждали StoreKit, файл мог изменить виджет или расширение уведомлений.
+        store.reloadIfChangedOnDisk()
         if store.data.settings.proUnlocked != active || (!active && store.hasProLeftovers) {
             store.setPro(active)
         }
         // Своя иконка тоже из Pro. Менять её iOS разрешает, только пока приложение на экране.
         let app = UIApplication.shared
-        if !active, app.applicationState == .active, app.alternateIconName != nil {
-            try? await app.setAlternateIconName(nil)
+        guard app.applicationState == .active else { return }
+        if !active, let icon = app.alternateIconName {
+            if (try? await app.setAlternateIconName(nil)) != nil { store.rememberProIcon(icon) }
+        } else if active, let icon = store.data.proLooks?.icon {
+            if app.alternateIconName == nil { try? await app.setAlternateIconName(icon) }
+            store.rememberProIcon(nil)
         }
         #endif
     }

@@ -34,6 +34,7 @@
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "Eine Kopie deiner Gewohnheiten und deines Verlaufs wird automatisch in deiner iCloud gespeichert, wenn du die App verlässt. So geht beim Handywechsel nichts verloren.";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "Ein Countdown auf dem Sperrbildschirm und in der Dynamic Island, der die Gewohnheit abhakt, wenn die Zeit um ist.";
 "A grown pet brings up to +5 a day" = "Ein großes Haustier bringt bis zu +5 am Tag";
+"A habit you checked off today can be swapped tomorrow." = "Eine heute abgehakte Gewohnheit kannst du morgen austauschen.";
 "A new word every day on your Home Screen." = "Jeden Tag ein neues Wort auf dem Home-Bildschirm.";
 "A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it." = "Eine Mitteilung, wenn jemand aus deiner Familiengruppe eine gemeinsame Gewohnheit hinzufügt oder abhakt. Das Abhaken stoppt auch deine Erinnerungen daran.";
 "A solid month. A little more and it'll be perfect." = "Ein solider Monat. Noch ein bisschen, dann ist er perfekt.";
@@ -903,7 +904,7 @@
 "With Pro, link a habit to steps, sleep, water, workouts or mindful minutes, and it's checked off by itself when you reach the goal." = "Mit Pro verknüpfst du eine Gewohnheit mit Schritten, Schlaf, Wasser, Workouts oder Achtsamkeit, und sie wird beim Erreichen des Ziels von selbst abgehakt.";
 "With Pro, start a habit timer on Apple Watch. When time is up, the watch taps your wrist and checks the habit off." = "Mit Pro startest du den Gewohnheits-Timer auf der Apple Watch. Ist die Zeit um, tippt die Uhr ans Handgelenk und hakt die Gewohnheit ab.";
 "With Pro, the mood journal shows which habits go with your better days. Open it from Statistics or the mood card on Today." = "Mit Pro zeigt das Stimmungstagebuch, welche Gewohnheiten mit deinen guten Tagen einhergehen. Öffne es in der Statistik oder über die Stimmungskarte auf „Heute“.";
-"Without Pro, 5 habits stay active. The rest are paused: their history is safe, and they come back with Pro." = "Ohne Pro bleiben 5 Gewohnheiten aktiv. Die übrigen sind pausiert: Ihr Verlauf bleibt erhalten, und mit Pro sind sie wieder da.";
+"Without Pro, 5 habits stay active. The rest are paused: their history is safe, and they come back with Pro." = "Ohne Pro bleiben 5 Gewohnheiten aktiv. Die übrigen sind pausiert: Der Verlauf bleibt erhalten, und mit Pro sind sie wieder da.";
 "Without it since" = "Ohne seit";
 "Word of the day" = "Wort des Tages";
 "Word of the day widget" = "Widget „Wort des Tages“";

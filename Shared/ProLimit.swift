@@ -7,15 +7,23 @@ import Foundation
 // Дни такой паузы не считаются пропусками, поэтому серии не сгорают.
 
 /// Дни, когда привычка стояла на паузе из-за бесплатного лимита. `to == nil`: пауза ещё идёт.
+/// Дни хранятся ключами yyyy-MM-dd, как отметки: переезд в другой часовой пояс их не сдвигает.
 struct ProLock: Codable, Hashable {
-    var from: Date
-    var to: Date?
+    var from: String
+    var to: String?
 
-    /// `day` - начало дня.
-    func contains(_ day: Date, calendar: Calendar = .app) -> Bool {
-        guard day >= calendar.startOfDay(for: from) else { return false }
-        return to.map { day <= calendar.startOfDay(for: $0) } ?? true
+    func contains(_ day: String) -> Bool {
+        day >= from && (to.map { day <= $0 } ?? true)
     }
+}
+
+/// Что было выбрано из Pro, когда он закончился. С возвращением Pro ставим обратно.
+struct ProLooks: Codable, Hashable {
+    var backgroundID: String?
+    var avatarID: String?
+    var appLock: Bool?
+    var petSpecies: String?
+    var icon: String?
 }
 
 extension Habit {
@@ -26,6 +34,24 @@ extension Habit {
 extension AppData {
     func isLocked(_ habitID: UUID) -> Bool {
         habits.first { $0.id == habitID }?.isLocked ?? false
+    }
+
+    /// Этот день попадает на паузу. Отметка за день до паузы (с часов без связи, из старого уведомления) засчитывается.
+    func isLocked(_ habitID: UUID, day: String) -> Bool {
+        habits.first { $0.id == habitID }?.proLocks.contains { $0.contains(day) } ?? false
+    }
+
+    /// Можно ли сейчас убрать привычку из активных. После первого выбора отмеченную сегодня меняем только завтра:
+    /// иначе, меняя пятёрку по кругу, можно отмечать все привычки каждый день.
+    func canSwapOut(_ habit: Habit, now: Date = Date()) -> Bool {
+        !freeChoiceMade || habit.isLocked || status(habit.id, day: DayKey.make(now)) != .done
+    }
+
+    /// Группы, куда можно перенести привычку. Привычки чужой группы не входят в лимит, поэтому,
+    /// пока что-то стоит на паузе, переносить туда свои нельзя.
+    func availableGroups(for habit: Habit) -> [HabitGroup] {
+        guard !isPro, !lockedHabits.isEmpty else { return sortedGroups }
+        return sortedGroups.filter { $0.id == habit.groupID || ($0.family?.isOwner ?? true) }
     }
 
     /// Активные привычки, которыми можно пользоваться.
@@ -72,17 +98,19 @@ extension AppData {
         let yesterday = calendar.date(byAdding: .day, value: -1, to: today) ?? today
         let tomorrow = calendar.date(byAdding: .day, value: 1, to: today) ?? today
         let todayKey = DayKey.make(today, calendar: calendar)
+        let yesterdayKey = DayKey.make(yesterday, calendar: calendar)
+        let tomorrowKey = DayKey.make(tomorrow, calendar: calendar)
         for index in habits.indices {
             let id = habits[index].id
             var ranges = proLocks[id.uuidString] ?? []
             let isOpen = ranges.last.map { $0.to == nil } ?? false
             if locked.contains(id), !isOpen {
                 // Сегодня уже отмечена: этот день остаётся в истории и в серии.
-                ranges.append(ProLock(from: status(id, day: todayKey) == nil ? today : tomorrow))
+                ranges.append(ProLock(from: status(id, day: todayKey) == nil ? todayKey : tomorrowKey))
             } else if !locked.contains(id), isOpen, let last = ranges.popLast() {
                 // Паузу короче дня не запоминаем.
-                if calendar.startOfDay(for: last.from) <= yesterday {
-                    ranges.append(ProLock(from: last.from, to: yesterday))
+                if last.from <= yesterdayKey {
+                    ranges.append(ProLock(from: last.from, to: yesterdayKey))
                 }
             }
             proLocks[id.uuidString] = ranges.isEmpty ? nil : ranges

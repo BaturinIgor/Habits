@@ -82,19 +82,24 @@ final class ScreensUITests: XCTestCase {
             let choose = element(app, "proEnded.choose")
             XCTAssertTrue(choose.waitForExistence(timeout: 10), "\(name): no card on Today")
             check(app, "today")
-            XCTAssertFalse(element(app, "habit.toggle.\(steps)").exists, "\(name): a paused habit is on Today")
 
             tap(app, choose, "open the choice")
             let done = element(app, "freeHabits.done")
             XCTAssertTrue(done.waitForExistence(timeout: 6))
             check(app, "choice")
             // Меняем зарядку на шаги.
-            tap(app, reveal(app, element(app, "freeHabits.\(exercise)")), "unselect exercise")
+            tap(app, element(app, "freeHabits.\(exercise)"), "unselect exercise")
             XCTAssertFalse(done.isEnabled, "\(name): fewer than 5 can't be saved")
-            tap(app, reveal(app, element(app, "freeHabits.\(steps)")), "select steps")
+            let stepsRow = element(app, "freeHabits.\(steps)")
+            for _ in 0..<4 where !stepsRow.isHittable { app.swipeUp() }
+            tap(app, stepsRow, "select steps")
             XCTAssertTrue(done.isEnabled)
             tap(app, done, "save the choice")
             XCTAssertTrue(choose.waitForNonExistence(timeout: 6), "\(name): the card stays after the choice")
+            let kept = reveal(app, element(app, "habit.toggle.\(steps)"))
+            XCTAssertTrue(kept.exists && kept.isEnabled, "\(name): the chosen habit can't be checked off")
+            scrollToTop(app)
+            XCTAssertFalse(element(app, "habit.toggle.\(exercise)").exists, "\(name): a paused habit is on Today")
 
             tab(app, 1).tap()
             let locked = reveal(app, element(app, "habit.locked.\(exercise)"))

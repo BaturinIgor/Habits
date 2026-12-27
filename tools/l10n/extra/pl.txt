@@ -970,3 +970,4 @@ Choose habits||Wybierz nawyki
 Paused without Pro||Wstrzymane bez Pro
 Your history is safe. To check this habit off again, get Pro or choose it as one of your 5 active habits.||Twoja historia jest bezpieczna. Aby znów odhaczać ten nawyk, włącz Pro albo wybierz go jako jeden z 5 aktywnych nawyków.
 This habit is paused without Pro.||Ten nawyk jest wstrzymany bez Pro.
+A habit you checked off today can be swapped tomorrow.||Nawyk odhaczony dzisiaj można wymienić jutro.

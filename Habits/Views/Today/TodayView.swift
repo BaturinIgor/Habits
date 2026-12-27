@@ -573,7 +573,7 @@ struct TodayView: View {
         let target = habit.dailyTarget(isPro: data.isPro)
         let count = data.count(of: habit, day: dayKey)
         let isDone = status == .done
-        let canToggle = !isFuture
+        let canToggle = !isFuture && !habit.isLocked
         let color = Palette.color(habit.colorIndex)
         return HabitCard(
             habit: habit,

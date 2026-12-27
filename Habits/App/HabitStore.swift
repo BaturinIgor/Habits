@@ -21,9 +21,12 @@ final class HabitStore {
             return
         }
         #endif
-        data = DataFile.load()
         // Паузы записываем сразу, чтобы их начало не сдвигалось с каждым запуском.
-        if data.updateProLocks() { DataFile.save(data) }
+        data = DataFile.locked {
+            var loaded = DataFile.load()
+            if loaded.updateProLocks() { DataFile.save(loaded) }
+            return loaded
+        }
         diskStamp = DataFile.modificationDate()
         HabitSpotlight.update(data)
     }
@@ -40,12 +43,16 @@ final class HabitStore {
 
     /// Перечитывает файл: данные могли измениться из виджета или уведомления.
     func reloadFromDisk() {
-        if let fresh = DataFile.loadIfAvailable() {
-            data = fresh
-            if data.updateProLocks() {
-                DataFile.save(data)
-                WidgetCenter.shared.reloadAllTimelines()
-            }
+        // Под замком: расширение уведомлений могло как раз записывать отметки родных.
+        let loaded: (data: AppData, locksChanged: Bool)? = DataFile.locked {
+            guard var fresh = DataFile.loadIfAvailable() else { return nil }
+            let changed = fresh.updateProLocks()
+            if changed { DataFile.save(fresh) }
+            return (fresh, changed)
+        }
+        if let loaded {
+            data = loaded.data
+            if loaded.locksChanged { WidgetCenter.shared.reloadAllTimelines() }
             diskStamp = DataFile.modificationDate()
             revision += 1
             WatchSync.shared.push(data)
@@ -162,7 +169,7 @@ final class HabitStore {
 
     /// Срыв у привычки, которую бросают: счёт дней начинается заново, рекорд запоминается.
     func relapse(_ id: UUID) {
-        guard !data.isLocked(id), let index = data.habits.firstIndex(where: { $0.id == id }), data.habits[index].quit != nil else { return }
+        guard let index = data.habits.firstIndex(where: { $0.id == id }), data.habits[index].quit != nil else { return }
         data.habits[index].quit?.relapse()
         Analytics.shared.action(.relapse)
         commit()
@@ -192,6 +199,7 @@ final class HabitStore {
         }
         Analytics.shared.action(.reorder)
         revision += 1
+        guard !inMemory else { return }
         DataFile.save(data)
         WidgetCenter.shared.reloadAllTimelines()
         WatchSync.shared.push(data)
@@ -651,22 +659,63 @@ final class HabitStore {
     func setPro(_ enabled: Bool) {
         if data.settings.proUnlocked != enabled { Analytics.shared.send(.proChanged(active: enabled)) }
         data.settings.proUnlocked = enabled
-        if !enabled {
-            // Pro-награды без Pro не носим, возвращаем стандартные.
-            if Rewards.background(data.settings.backgroundID).needsPro { data.settings.backgroundID = Rewards.backgrounds[0].id }
-            if Rewards.avatar(data.settings.avatarID).needsPro { data.settings.avatarID = Rewards.avatars[0].id }
+        if enabled {
+            restoreProLooks()
+        } else {
+            // Pro-награды без Pro не носим, возвращаем стандартные. Что стояло, запоминаем до возвращения Pro.
+            var looks = data.proLooks ?? ProLooks()
+            if Rewards.background(data.settings.backgroundID).needsPro {
+                looks.backgroundID = data.settings.backgroundID
+                data.settings.backgroundID = Rewards.backgrounds[0].id
+            }
+            if Rewards.avatar(data.settings.avatarID).needsPro {
+                looks.avatarID = data.settings.avatarID
+                data.settings.avatarID = Rewards.avatars[0].id
+            }
             // Блокировка по Face ID доступна только в Pro.
-            data.settings.appLock = false
+            if data.settings.appLock {
+                looks.appLock = true
+                data.settings.appLock = false
+            }
             // Дракон, единорог и феникс уходят до возвращения Pro. Опыт, стадия и имена остаются.
             if var pet = data.wallet.pet, Pets.species(pet.species).needsPro {
-                let species = Pets.all.first { data.wallet.ownedPets.contains($0.id) } ?? Pets.all[0]
+                looks.petSpecies = pet.species
+                // Сначала тот, кого человек уже называл, потом купленный, потом кошка.
+                let owned = Pets.all.filter { !$0.needsPro && Pets.isOwned($0, data: data) }
+                let species = owned.first { pet.names[$0.id] != nil }
+                    ?? owned.first { data.wallet.ownedPets.contains($0.id) } ?? Pets.all[0]
                 pet.names[pet.species] = pet.name
                 pet.species = species.id
                 pet.name = pet.names[species.id] ?? Pets.defaultName(species)
                 data.wallet.pet = pet
             }
+            data.proLooks = looks == ProLooks() ? nil : looks
         }
         commit()
+    }
+
+    /// Pro вернулся: ставим обратно то, что сняли. Если человек успел выбрать что-то другое, его выбор важнее.
+    private func restoreProLooks() {
+        guard let looks = data.proLooks else { return }
+        if let id = looks.backgroundID, data.settings.backgroundID == Rewards.backgrounds[0].id { data.settings.backgroundID = id }
+        if let id = looks.avatarID, data.settings.avatarID == Rewards.avatars[0].id { data.settings.avatarID = id }
+        if looks.appLock == true { data.settings.appLock = true }
+        if let id = looks.petSpecies, var pet = data.wallet.pet, pet.species != id {
+            pet.names[pet.species] = pet.name
+            pet.species = id
+            pet.name = pet.names[id] ?? Pets.defaultName(Pets.species(id))
+            data.wallet.pet = pet
+        }
+        // Иконку возвращает ProStore: iOS меняет её, только пока приложение на экране.
+        data.proLooks = looks.icon.map { ProLooks(icon: $0) }
+    }
+
+    /// Запомнить свою иконку, снятую без Pro, или забыть (nil), когда её вернули.
+    func rememberProIcon(_ name: String?) {
+        var looks = data.proLooks ?? ProLooks()
+        looks.icon = name
+        data.proLooks = looks == ProLooks() ? nil : looks
+        commit(syncFamily: false)
     }
 
     /// Без Pro осталось что-то платное: так бывает после обновления с версии до 1.9.2, импорта и восстановления копии.
@@ -679,7 +728,10 @@ final class HabitStore {
 
     /// Какие привычки остаются активными без Pro. Остальные встают на паузу.
     func chooseFreeHabits(_ ids: [UUID]) {
-        data.freeHabitIDs = Array(ids.prefix(AppData.freeHabitLimit))
+        let fixed = data.usableHabits.filter { habit in
+            data.limitedHabits.contains { $0.id == habit.id } && !data.canSwapOut(habit)
+        }.map(\.id)
+        data.freeHabitIDs = Array((fixed + ids.filter { !fixed.contains($0) }).prefix(AppData.freeHabitLimit))
         data.freeChoiceMade = true
         commit()
     }
@@ -751,10 +803,11 @@ final class HabitStore {
 
     func handleNotificationAction(_ action: String, habitID: UUID?, day: String?) async {
         guard let habitID, let day else { return }
+        await ProStore.shared.refreshEntitlements()
         guard action == NotificationPlanner.doneAction || action == NotificationPlanner.skipAction else { return }
         guard let fresh = DataFile.loadIfAvailable() else { return }
         data = fresh
-        guard data.habits.contains(where: { $0.id == habitID && !$0.isLocked }) else { return }
+        guard data.habits.contains(where: { $0.id == habitID }), !data.isLocked(habitID, day: day) else { return }
         data.setStatus(action == NotificationPlanner.doneAction ? .done : .skipped, habitID: habitID, day: day)
         Analytics.shared.action(action == NotificationPlanner.doneAction ? .checkFromNotification : .skipFromNotification)
         if action == NotificationPlanner.doneAction { Analytics.shared.habitChecked() }

@@ -152,7 +152,10 @@ enum Stats {
                     result.goalsMet += 1
                     counted += 1
                     result.bestStreak = max(result.bestStreak, run)
-                } else if week < thisWeek && week >= firstWeek {
+                } else if week < thisWeek && week >= firstWeek && !(0..<7).contains(where: { offset in
+                    // Неделя, часть которой привычка была на паузе, серию не прерывает.
+                    calendar.date(byAdding: .day, value: offset, to: week).map { habit.isPaused(on: $0, calendar: calendar) } ?? false
+                }) {
                     run = 0
                     counted += 1
                 }

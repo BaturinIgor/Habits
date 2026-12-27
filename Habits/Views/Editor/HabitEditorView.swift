@@ -569,7 +569,7 @@ struct HabitEditorView: View {
             TextField("Minimum version, for example 5 squats", text: $minimumVersion)
             Picker("After habit", selection: $chainAfter) {
                 Text("None").tag(UUID?.none)
-                ForEach(store.data.activeHabits.filter { $0.id != draft.id }) { habit in
+                ForEach(store.data.activeHabits.filter { $0.id != draft.id && (!$0.isLocked || $0.id == chainAfter) }) { habit in
                     Text(habit.name).tag(Optional(habit.id))
                 }
             }
@@ -626,7 +626,7 @@ struct HabitEditorView: View {
         Section {
             Picker("Group", selection: $draft.groupID) {
                 Text("No group").tag(UUID?.none)
-                ForEach(store.data.sortedGroups) { group in
+                ForEach(store.data.availableGroups(for: original ?? draft)) { group in
                     Text(group.name).tag(Optional(group.id))
                 }
             }
