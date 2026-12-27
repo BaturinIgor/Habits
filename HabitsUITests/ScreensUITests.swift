@@ -84,12 +84,15 @@ final class ScreensUITests: XCTestCase {
             check(app, "today")
 
             tap(app, choose, "open the choice")
-            let done = element(app, "freeHabits.done")
+            // Именно кнопка: идентификатор из панели навигации есть и у её обёртки, а та всегда «включена».
+            let done = app.buttons.matching(identifier: "freeHabits.done").firstMatch
             XCTAssertTrue(done.waitForExistence(timeout: 6))
             check(app, "choice")
             // Меняем зарядку на шаги.
             tap(app, element(app, "freeHabits.\(exercise)"), "unselect exercise")
-            XCTAssertFalse(done.isEnabled, "\(name): fewer than 5 can't be saved")
+            let disabled = expectation(for: NSPredicate(format: "isEnabled == false"), evaluatedWith: done)
+            XCTAssertEqual(XCTWaiter().wait(for: [disabled], timeout: 5), .completed,
+                           "\(name): fewer than 5 can't be saved\n\(app.navigationBars.debugDescription)")
             let stepsRow = element(app, "freeHabits.\(steps)")
             for _ in 0..<4 where !stepsRow.isHittable { app.swipeUp() }
             tap(app, stepsRow, "select steps")

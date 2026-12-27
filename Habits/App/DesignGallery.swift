@@ -19,6 +19,8 @@ enum DesignScreen: String, CaseIterable, Identifiable {
     case inviteFriend
     // 1.7.4: челлендж «21 день в январе»
     case challenge
+    // 1.9.2: Pro закончился, выбор 5 привычек и привычка на паузе
+    case freeHabits, lockedDetail
     // Во весь экран
     case onboarding, words
     // 1.7, KAN-121/KAN-122: шаги онбординга с выбранной целью «Энергия»
@@ -34,7 +36,7 @@ enum DesignScreen: String, CaseIterable, Identifiable {
         case .habits: .tab(.habits)
         case .stats: .tab(.stats)
         case .settings: .tab(.settings)
-        case .habitDetail, .quitDetail, .smartSuggestion, .notifications, .todayScreen, .groups, .groupDetail, .appIcon, .backup, .healthSettings: .push
+        case .habitDetail, .quitDetail, .smartSuggestion, .notifications, .todayScreen, .groups, .groupDetail, .appIcon, .backup, .healthSettings, .lockedDetail: .push
         case .onboarding, .words, .onboardingGoal, .onboardingHabits, .onboardingSummary, .onboardingPaywall: .cover
         default: .sheet
         }
@@ -90,6 +92,8 @@ enum DesignScreen: String, CaseIterable, Identifiable {
         case .feedback: FeedbackView()
         case .inviteFriend: InviteFriendView()
         case .challenge: NewYearChallengeView()
+        case .freeHabits: FreeHabitsView()
+        case .lockedDetail: HabitDetailView(habitID: UITestSupport.id(6))
         case .voice: VoiceHabitSheet { _ in }
         case .note: NoteEditorView(target: NoteTarget(habitID: UITestSupport.id(1), day: DayKey.make(Date())))
         case .whatsNew: WhatsNewView {}
