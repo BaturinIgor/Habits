@@ -155,6 +155,8 @@ extension Array where Element == Habit {
 extension Habit {
     /// На паузе ли привычка в этот день: своя пауза или бесплатный лимит без Pro.
     func isPaused(on date: Date, calendar: Calendar = .app) -> Bool {
+        // Почти всегда пауз нет: статистика зовёт это на каждый день каждой привычки, даты зря не считаем.
+        if proLocks.isEmpty && (pausedFrom == nil || pausedUntil == nil) { return false }
         let day = calendar.startOfDay(for: date)
         if !proLocks.isEmpty {
             let key = DayKey.make(day, calendar: calendar)
