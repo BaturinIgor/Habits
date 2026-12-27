@@ -42,6 +42,10 @@ struct HabitDetailView: View {
             VStack(spacing: 16) {
                 header(habit, color: color)
 
+                if habit.isLocked {
+                    LockedHabitCard()
+                }
+
                 if habit.isQuit {
                     QuitDetailSection(habit: habit)
                 } else {
@@ -83,11 +87,11 @@ struct HabitDetailView: View {
                 .transition(.opacity.combined(with: .scale(scale: 0.95)))
         }
 
-        if showSiriTip && !habit.isArchived {
+        if showSiriTip && !habit.isArchived && !habit.isLocked {
             SiriTipView(intent: MarkHabitDoneIntent(habit: HabitEntity(habit)), isVisible: $showSiriTip)
         }
 
-        if let language = habit.wordsLanguage {
+        if let language = habit.wordsLanguage, !habit.isLocked {
             WordsProgressCard(language: language, level: habit.wordsLevel ?? 0, color: color) { showingWords = true }
         }
 
@@ -117,7 +121,7 @@ struct HabitDetailView: View {
 
     /// Предложение умного времени: только когда автосдвиг выключен и человек недавно не отказывался.
     private func smartTimeSuggestion(_ habit: Habit) -> SmartTime.Suggestion? {
-        guard habit.smartTime != true, !smartTimeClosed, !habit.isArchived else { return nil }
+        guard habit.smartTime != true, !smartTimeClosed, !habit.isArchived, !habit.isLocked else { return nil }
         if !TestMode.has("-design"), SmartTimeDismissals.isDismissed(habit.id) { return nil }
         return SmartTime.suggestion(for: habit, in: store.data)
     }
@@ -249,10 +253,12 @@ struct MonthCalendarCard: View {
             .font(.caption2)
             .foregroundStyle(.secondary)
 
-            Text("Tap a day to check it off. Press and hold to skip it or add a note.")
-                .font(.caption2)
-                .foregroundStyle(.tertiary)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            if !habit.isLocked {
+                Text("Tap a day to check it off. Press and hold to skip it or add a note.")
+                    .font(.caption2)
+                    .foregroundStyle(.tertiary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
         }
         .card()
     }
@@ -274,7 +280,7 @@ struct MonthCalendarCard: View {
         let hasNote = !store.data.note(habit.id, day: key).isEmpty
         let isFrozen = frozen.contains(key) && status == nil
         let isMissed = scheduled && status == nil && date < today && habit.schedule.kind != .weekly && !isFrozen
-        let canEdit = scheduled && !isFuture
+        let canEdit = scheduled && !isFuture && !habit.isLocked
 
         ZStack {
             if status == .done {

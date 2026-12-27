@@ -1,5 +1,6 @@
 import Observation
 import StoreKit
+import UIKit
 
 /// Покупки Pro через StoreKit 2: подписки на месяц и год и разовая покупка навсегда.
 /// В сборке для SideStore (флаг SIDELOAD) покупки не работают, там Pro включается тестовым переключателем.
@@ -65,8 +66,14 @@ final class ProStore {
                 active = true
             }
         }
-        if HabitStore.shared.data.settings.proUnlocked != active {
-            HabitStore.shared.setPro(active)
+        let store = HabitStore.shared
+        if store.data.settings.proUnlocked != active || (!active && store.hasProLeftovers) {
+            store.setPro(active)
+        }
+        // Своя иконка тоже из Pro. Менять её iOS разрешает, только пока приложение на экране.
+        let app = UIApplication.shared
+        if !active, app.applicationState == .active, app.alternateIconName != nil {
+            try? await app.setAlternateIconName(nil)
         }
         #endif
     }

@@ -16,11 +16,14 @@ final class HabitStore {
         if TestMode.isUITest {
             // Автотесты: каждый запуск с одних и тех же демо-данных.
             data = UITestSupport.demoData()
+            data.updateProLocks()
             DataFile.save(data)
             return
         }
         #endif
         data = DataFile.load()
+        // Паузы записываем сразу, чтобы их начало не сдвигалось с каждым запуском.
+        if data.updateProLocks() { DataFile.save(data) }
         diskStamp = DataFile.modificationDate()
         HabitSpotlight.update(data)
     }
@@ -39,6 +42,10 @@ final class HabitStore {
     func reloadFromDisk() {
         if let fresh = DataFile.loadIfAvailable() {
             data = fresh
+            if data.updateProLocks() {
+                DataFile.save(data)
+                WidgetCenter.shared.reloadAllTimelines()
+            }
             diskStamp = DataFile.modificationDate()
             revision += 1
             WatchSync.shared.push(data)
@@ -64,6 +71,7 @@ final class HabitStore {
     private(set) var petCheers = 0
 
     private func commit(syncFamily: Bool = true) {
+        data.updateProLocks()
         revision += 1
         guard !inMemory else { return }
         DataFile.save(data)
@@ -154,7 +162,7 @@ final class HabitStore {
 
     /// Срыв у привычки, которую бросают: счёт дней начинается заново, рекорд запоминается.
     func relapse(_ id: UUID) {
-        guard let index = data.habits.firstIndex(where: { $0.id == id }), data.habits[index].quit != nil else { return }
+        guard !data.isLocked(id), let index = data.habits.firstIndex(where: { $0.id == id }), data.habits[index].quit != nil else { return }
         data.habits[index].quit?.relapse()
         Analytics.shared.action(.relapse)
         commit()
@@ -271,7 +279,7 @@ final class HabitStore {
     /// Серию, прервавшуюся из-за последнего пропуска (вчера или позавчера), можно вернуть за искры.
     /// Возвращает пропущенный день и длину серии после починки, или nil, если чинить нечего.
     func streakRepair(for habit: Habit) -> (day: String, streak: Int)? {
-        guard !habit.isQuit, !habit.isArchived, habit.schedule.kind != .weekly, habit.schedule.kind != .once else { return nil }
+        guard !habit.isQuit, !habit.isArchived, !habit.isLocked, habit.schedule.kind != .weekly, habit.schedule.kind != .once else { return nil }
         let calendar = Calendar.app
         let today = calendar.startOfDay(for: Date())
         var missed: Date?
@@ -508,6 +516,7 @@ final class HabitStore {
     }
 
     func toggleDone(_ id: UUID, on day: Date) {
+        guard !data.isLocked(id) else { return }
         let key = DayKey.make(day)
         let before = data.status(id, day: key)
         let wasDone = before == .done
@@ -544,6 +553,7 @@ final class HabitStore {
     }
 
     func markMinimum(_ id: UUID, on day: Date) {
+        guard !data.isLocked(id) else { return }
         let key = DayKey.make(day)
         let wasDone = data.status(id, day: key) == .done
         data.markMinimum(habitID: id, day: key)
@@ -567,6 +577,7 @@ final class HabitStore {
 
     /// - Parameter byUser: отметку поставил сам пользователь на экране приложения (питомец радуется).
     func setStatus(_ status: CheckStatus?, for id: UUID, on day: Date, byUser: Bool = false) {
+        guard !data.isLocked(id) else { return }
         let key = DayKey.make(day)
         let before = data.status(id, day: key)
         let wasDone = before == .done
@@ -646,11 +657,35 @@ final class HabitStore {
             if Rewards.avatar(data.settings.avatarID).needsPro { data.settings.avatarID = Rewards.avatars[0].id }
             // Блокировка по Face ID доступна только в Pro.
             data.settings.appLock = false
+            // Дракон, единорог и феникс уходят до возвращения Pro. Опыт, стадия и имена остаются.
+            if var pet = data.wallet.pet, Pets.species(pet.species).needsPro {
+                let species = Pets.all.first { data.wallet.ownedPets.contains($0.id) } ?? Pets.all[0]
+                pet.names[pet.species] = pet.name
+                pet.species = species.id
+                pet.name = pet.names[species.id] ?? Pets.defaultName(species)
+                data.wallet.pet = pet
+            }
         }
         commit()
     }
 
+    /// Без Pro осталось что-то платное: так бывает после обновления с версии до 1.9.2, импорта и восстановления копии.
+    var hasProLeftovers: Bool {
+        data.settings.appLock
+            || Rewards.background(data.settings.backgroundID).needsPro
+            || Rewards.avatar(data.settings.avatarID).needsPro
+            || (data.wallet.pet.map { Pets.species($0.species).needsPro } ?? false)
+    }
+
+    /// Какие привычки остаются активными без Pro. Остальные встают на паузу.
+    func chooseFreeHabits(_ ids: [UUID]) {
+        data.freeHabitIDs = Array(ids.prefix(AppData.freeHabitLimit))
+        data.freeChoiceMade = true
+        commit()
+    }
+
     func decrement(_ id: UUID, on day: Date) {
+        guard !data.isLocked(id) else { return }
         data.decrement(habitID: id, day: DayKey.make(day))
         Analytics.shared.action(.decrement)
         commit()
@@ -696,8 +731,12 @@ final class HabitStore {
 
     /// Заменяет все данные (импорт файла или копия из iCloud).
     func replaceAll(with imported: AppData) {
+        // Pro подтверждают только покупки, а не файл: иначе старая копия включала бы Pro бесплатно.
+        let isPro = data.isPro
         data = imported
+        data.settings.proUnlocked = isPro
         commit()
+        if !inMemory { Task { await ProStore.shared.refreshEntitlements() } }
     }
 
     /// Возвращает false, если вернуть из архива нельзя из-за лимита бесплатной версии.
@@ -715,7 +754,7 @@ final class HabitStore {
         guard action == NotificationPlanner.doneAction || action == NotificationPlanner.skipAction else { return }
         guard let fresh = DataFile.loadIfAvailable() else { return }
         data = fresh
-        guard data.habits.contains(where: { $0.id == habitID }) else { return }
+        guard data.habits.contains(where: { $0.id == habitID && !$0.isLocked }) else { return }
         data.setStatus(action == NotificationPlanner.doneAction ? .done : .skipped, habitID: habitID, day: day)
         Analytics.shared.action(action == NotificationPlanner.doneAction ? .checkFromNotification : .skipFromNotification)
         if action == NotificationPlanner.doneAction { Analytics.shared.habitChecked() }

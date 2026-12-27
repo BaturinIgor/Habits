@@ -49,6 +49,5 @@ Nutzungsbedingungen: https://www.apple.com/legal/internet-services/itunes/dev/st
 Datenschutz: https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Widget „Wort des Tages“: jeden Tag ein neues Wort auf dem Home-Bildschirm.
-• Ruhigerer Heute-Bildschirm: eine Karte über den Gewohnheiten, der Rest unter der Liste.
-• Die Januar-Challenge läuft weiter: 21 Tage, ein Pinguin und Belohnungen nach 7 und 14 Tagen.
+• Wenn Pro endet, wählst du, welche 5 Gewohnheiten aktiv bleiben. Die übrigen sind pausiert: Der Verlauf bleibt, Serien reißen nicht ab, und mit Pro sind sie wieder da.
+• Pro-Funktionen werden nach Ablauf des Abos jetzt korrekt abgeschaltet.

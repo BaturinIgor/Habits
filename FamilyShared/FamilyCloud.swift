@@ -203,6 +203,7 @@ enum FamilyCloud {
         case RecordType.habit:
             guard var habit = try? decoder.decode(Habit.self, from: json) else { return }
             habit.groupID = groupID
+            habit.proLocks = data.proLocks[habit.id.uuidString] ?? []
             if let index = data.habits.firstIndex(where: { $0.id == habit.id }) {
                 data.habits[index] = habit
             } else {

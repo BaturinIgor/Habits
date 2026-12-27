@@ -170,7 +170,9 @@
 "Checked off by %@" = "Abgehakt von %@";
 "Checked off in your family group" = "In deiner Familiengruppe abgehakt";
 "Chick" = "Küken";
+"Choose 5 habits to keep active" = "Wähle 5 Gewohnheiten, die aktiv bleiben";
 "Choose an icon" = "Symbol wählen";
+"Choose habits" = "Gewohnheiten wählen";
 "Choose how many times and how often each reminder repeats." = "Lege fest, wie oft und in welchem Abstand jede Erinnerung wiederholt wird.";
 "Chronicler" = "Chronist";
 "Classic" = "Klassisch";
@@ -592,6 +594,7 @@
 "Paste the message into any mail app and send it to %@." = "Füge die Nachricht in eine Mail-App ein und sende sie an %@.";
 "Pause" = "Pause";
 "Paused until %@" = "Pausiert bis %@";
+"Paused without Pro" = "Ohne Pro pausiert";
 "Penguin" = "Pinguin";
 "Penguin for your pet" = "Pinguin als Haustier";
 "Per week" = "Pro Woche";
@@ -804,6 +807,7 @@
 "There's a backup in your iCloud from %@. Habits in it: %lld." = "In deiner iCloud gibt es eine Sicherung vom %@. Gewohnheiten darin: %lld.";
 "This January you can still reach the reward for %lld days." = "In diesem Januar kannst du noch die Belohnung für %lld Tage erreichen.";
 "This group and its habits will be removed from this iPhone." = "Die Gruppe und ihre Gewohnheiten werden von diesem iPhone entfernt.";
+"This habit is paused without Pro." = "Diese Gewohnheit ist ohne Pro pausiert.";
 "This is a pattern in your entries, not proof that the habit is the cause." = "Das ist ein Muster in deinen Einträgen, kein Beweis, dass die Gewohnheit die Ursache ist.";
 "Tidy up for 10 minutes" = "10 Minuten aufräumen";
 "Time" = "Uhrzeit";
@@ -899,6 +903,7 @@
 "With Pro, link a habit to steps, sleep, water, workouts or mindful minutes, and it's checked off by itself when you reach the goal." = "Mit Pro verknüpfst du eine Gewohnheit mit Schritten, Schlaf, Wasser, Workouts oder Achtsamkeit, und sie wird beim Erreichen des Ziels von selbst abgehakt.";
 "With Pro, start a habit timer on Apple Watch. When time is up, the watch taps your wrist and checks the habit off." = "Mit Pro startest du den Gewohnheits-Timer auf der Apple Watch. Ist die Zeit um, tippt die Uhr ans Handgelenk und hakt die Gewohnheit ab.";
 "With Pro, the mood journal shows which habits go with your better days. Open it from Statistics or the mood card on Today." = "Mit Pro zeigt das Stimmungstagebuch, welche Gewohnheiten mit deinen guten Tagen einhergehen. Öffne es in der Statistik oder über die Stimmungskarte auf „Heute“.";
+"Without Pro, 5 habits stay active. The rest are paused: their history is safe, and they come back with Pro." = "Ohne Pro bleiben 5 Gewohnheiten aktiv. Die übrigen sind pausiert: Ihr Verlauf bleibt erhalten, und mit Pro sind sie wieder da.";
 "Without it since" = "Ohne seit";
 "Word of the day" = "Wort des Tages";
 "Word of the day widget" = "Widget „Wort des Tages“";
@@ -930,6 +935,7 @@
 "Your habits and history are saved to your iCloud by themselves. On a new iPhone, ZenHab offers to bring everything back." = "Gewohnheiten und Verlauf werden automatisch in deiner iCloud gesichert. Auf einem neuen iPhone bietet ZenHab an, alles zurückzuholen.";
 "Your habits stay on your iPhone and in your own iCloud." = "Deine Gewohnheiten bleiben auf deinem iPhone und in deiner iCloud.";
 "Your habits stay only on your iPhone." = "Deine Gewohnheiten bleiben nur auf deinem iPhone.";
+"Your history is safe. To check this habit off again, get Pro or choose it as one of your 5 active habits." = "Dein Verlauf bleibt erhalten. Um diese Gewohnheit wieder abzuhaken, hol dir Pro oder wähle sie als eine deiner 5 aktiven Gewohnheiten.";
 "Your message has been sent." = "Deine Nachricht wurde gesendet.";
 "Your month in review" = "Dein Monatsrückblick";
 "Your own emoji from the keyboard" = "Eigenes Emoji per Tastatur";

@@ -170,7 +170,9 @@
 "Checked off by %@" = "%@ işaretledi";
 "Checked off in your family group" = "Aile grubunda işaretlendi";
 "Chick" = "Civciv";
+"Choose 5 habits to keep active" = "Etkin kalacak 5 alışkanlığı seç";
 "Choose an icon" = "Simge seç";
+"Choose habits" = "Alışkanlıkları seç";
 "Choose how many times and how often each reminder repeats." = "Her hatırlatmanın kaç kez ve ne sıklıkla tekrarlanacağını seç.";
 "Chronicler" = "Tarihçi";
 "Classic" = "Klasik";
@@ -592,6 +594,7 @@
 "Paste the message into any mail app and send it to %@." = "Mesajı herhangi bir e-posta uygulamasına yapıştır ve %@ adresine gönder.";
 "Pause" = "Mola";
 "Paused until %@" = "%@ tarihine kadar molada";
+"Paused without Pro" = "Pro olmadığı için duraklatıldı";
 "Penguin" = "Penguen";
 "Penguin for your pet" = "Penguen evcil hayvan";
 "Per week" = "Haftada";
@@ -804,6 +807,7 @@
 "There's a backup in your iCloud from %@. Habits in it: %lld." = "iCloud'unda %@ tarihli bir yedek var. İçindeki alışkanlık: %lld.";
 "This January you can still reach the reward for %lld days." = "Bu ocakta hâlâ %lld günlük ödüle ulaşabilirsin.";
 "This group and its habits will be removed from this iPhone." = "Bu grup ve alışkanlıkları bu iPhone'dan kaldırılacak.";
+"This habit is paused without Pro." = "Bu alışkanlık Pro olmadığı için duraklatıldı.";
 "This is a pattern in your entries, not proof that the habit is the cause." = "Bu, kayıtlarındaki bir eğilim; sebebin alışkanlık olduğunun kanıtı değil.";
 "Tidy up for 10 minutes" = "10 dakika topla";
 "Time" = "Saat";
@@ -899,6 +903,7 @@
 "With Pro, link a habit to steps, sleep, water, workouts or mindful minutes, and it's checked off by itself when you reach the goal." = "Pro ile bir alışkanlığı adım, uyku, su, antrenman veya farkındalık dakikalarına bağla; hedefe ulaştığında kendiliğinden işaretlenir.";
 "With Pro, start a habit timer on Apple Watch. When time is up, the watch taps your wrist and checks the habit off." = "Pro ile Apple Watch'ta alışkanlık zamanlayıcısını başlat. Süre dolunca saat bileğine dokunur ve alışkanlığı işaretler.";
 "With Pro, the mood journal shows which habits go with your better days. Open it from Statistics or the mood card on Today." = "Pro ile ruh hâli günlüğü, hangi alışkanlıkların iyi günlerine eşlik ettiğini gösterir. İstatistikler'den ya da \"Bugün\" ekranındaki ruh hâli kartından aç.";
+"Without Pro, 5 habits stay active. The rest are paused: their history is safe, and they come back with Pro." = "Pro olmadan 5 alışkanlık etkin kalır. Diğerleri duraklatılır: geçmişleri güvende ve Pro ile geri gelirler.";
 "Without it since" = "Şu tarihten beri onsuz";
 "Word of the day" = "Günün kelimesi";
 "Word of the day widget" = "«Günün kelimesi» widget'ı";
@@ -930,6 +935,7 @@
 "Your habits and history are saved to your iCloud by themselves. On a new iPhone, ZenHab offers to bring everything back." = "Alışkanlıkların ve geçmişin iCloud'una kendiliğinden kaydedilir. Yeni bir iPhone'da ZenHab her şeyi geri getirmeyi önerir.";
 "Your habits stay on your iPhone and in your own iCloud." = "Alışkanlıkların iPhone'unda ve iCloud'unda kalır.";
 "Your habits stay only on your iPhone." = "Alışkanlıkların yalnızca iPhone'unda kalır.";
+"Your history is safe. To check this habit off again, get Pro or choose it as one of your 5 active habits." = "Geçmişin güvende. Bu alışkanlığı yeniden işaretlemek için Pro'ya geç veya onu 5 etkin alışkanlığından biri olarak seç.";
 "Your message has been sent." = "Mesajın gönderildi.";
 "Your month in review" = "Ayının özeti";
 "Your own emoji from the keyboard" = "Klavyeden kendi emojin";

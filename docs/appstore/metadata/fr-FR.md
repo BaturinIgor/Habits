@@ -49,6 +49,5 @@ Conditions d'utilisation : https://www.apple.com/legal/internet-services/itunes/
 Confidentialité : https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Widget « Mot du jour » : un nouveau mot chaque jour sur l'écran d'accueil.
-• Un écran Aujourd'hui plus calme : une carte au-dessus des habitudes, le reste sous la liste.
-• Le défi de janvier continue : 21 jours, un pingouin et des récompenses à 7 et 14 jours.
+• Quand Pro se termine, choisis les 5 habitudes qui restent actives. Les autres sont en pause : leur historique est conservé, les séries ne sont pas interrompues, et elles reviennent avec Pro.
+• Les fonctions Pro se désactivent désormais correctement à la fin de l'abonnement.

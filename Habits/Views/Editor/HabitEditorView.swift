@@ -580,6 +580,13 @@ struct HabitEditorView: View {
         }
     }
 
+    /// Без Pro начатую паузу можно закончить или сократить, но не продлить.
+    private var pauseRange: ClosedRange<Date> {
+        let today = calendar.startOfDay(for: Date())
+        guard !store.data.isPro, let until = draft.pausedUntil else { return today...Date.distantFuture }
+        return today...max(today, calendar.startOfDay(for: until))
+    }
+
     private var pauseSection: some View {
         Section {
             if store.data.isPro || pauseWasActive {
@@ -590,7 +597,7 @@ struct HabitEditorView: View {
                     }
                 }
                 if isPaused {
-                    DatePicker("Until", selection: $pausedUntil, in: calendar.startOfDay(for: Date())..., displayedComponents: .date)
+                    DatePicker("Until", selection: $pausedUntil, in: pauseRange, displayedComponents: .date)
                 }
             } else {
                 lockedRow("Pause", .pause)

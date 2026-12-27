@@ -141,13 +141,15 @@ struct QuitDetailSection: View {
                 }
             }
 
-            Button(role: .destructive) {
-                confirmRelapse = true
-            } label: {
-                Label("I slipped", systemImage: "arrow.counterclockwise")
-                    .frame(maxWidth: .infinity)
+            if !habit.isLocked {
+                Button(role: .destructive) {
+                    confirmRelapse = true
+                } label: {
+                    Label("I slipped", systemImage: "arrow.counterclockwise")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
             }
-            .buttonStyle(.bordered)
         }
         .padding(18)
         .background {

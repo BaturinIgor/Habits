@@ -49,6 +49,5 @@ Ketentuan Penggunaan: https://www.apple.com/legal/internet-services/itunes/dev/s
 Privasi: https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Widget Kata hari ini: satu kata baru setiap hari di Layar Utama.
-• Layar Hari ini lebih tenang: satu kartu di atas kebiasaan, sisanya di bawah daftar.
-• Tantangan Januari berlanjut: 21 hari, seekor pinguin, dan hadiah di hari ke-7 dan ke-14.
+• Saat Pro berakhir, pilih 5 kebiasaan yang tetap aktif. Sisanya dijeda: riwayat aman, rangkaian tidak terputus, dan semuanya kembali dengan Pro.
+• Fitur Pro kini nonaktif dengan benar saat langganan berakhir.

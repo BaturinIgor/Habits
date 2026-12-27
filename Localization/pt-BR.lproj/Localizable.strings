@@ -170,7 +170,9 @@
 "Checked off by %@" = "Marcado por %@";
 "Checked off in your family group" = "Marcado no seu grupo familiar";
 "Chick" = "Pintinho";
+"Choose 5 habits to keep active" = "Escolha 5 hábitos para manter ativos";
 "Choose an icon" = "Escolher ícone";
+"Choose habits" = "Escolher hábitos";
 "Choose how many times and how often each reminder repeats." = "Escolha quantas vezes e com que frequência cada lembrete se repete.";
 "Chronicler" = "Cronista";
 "Classic" = "Clássico";
@@ -592,6 +594,7 @@
 "Paste the message into any mail app and send it to %@." = "Cole a mensagem em qualquer app de e-mail e envie para %@.";
 "Pause" = "Pausa";
 "Paused until %@" = "Em pausa até %@";
+"Paused without Pro" = "Em pausa sem o Pro";
 "Penguin" = "Pinguim";
 "Penguin for your pet" = "Pinguim de estimação";
 "Per week" = "Por semana";
@@ -804,6 +807,7 @@
 "There's a backup in your iCloud from %@. Habits in it: %lld." = "Há um backup no seu iCloud de %@. Hábitos nele: %lld.";
 "This January you can still reach the reward for %lld days." = "Neste janeiro você ainda pode alcançar a recompensa de %lld dias.";
 "This group and its habits will be removed from this iPhone." = "O grupo e seus hábitos serão removidos deste iPhone.";
+"This habit is paused without Pro." = "Este hábito está em pausa sem o Pro.";
 "This is a pattern in your entries, not proof that the habit is the cause." = "É um padrão nos seus registros, não prova de que o hábito seja a causa.";
 "Tidy up for 10 minutes" = "Arrumar por 10 minutos";
 "Time" = "Horário";
@@ -899,6 +903,7 @@
 "With Pro, link a habit to steps, sleep, water, workouts or mindful minutes, and it's checked off by itself when you reach the goal." = "Com o Pro, vincule um hábito a passos, sono, água, treinos ou atenção plena, e ele é marcado sozinho quando você atinge a meta.";
 "With Pro, start a habit timer on Apple Watch. When time is up, the watch taps your wrist and checks the habit off." = "Com o Pro, inicie o timer de um hábito no Apple Watch. Quando o tempo acabar, o relógio toca no seu pulso e marca o hábito.";
 "With Pro, the mood journal shows which habits go with your better days. Open it from Statistics or the mood card on Today." = "Com o Pro, o diário de humor mostra quais hábitos acompanham seus melhores dias. Abra pelas Estatísticas ou pelo cartão de humor em \"Hoje\".";
+"Without Pro, 5 habits stay active. The rest are paused: their history is safe, and they come back with Pro." = "Sem o Pro, 5 hábitos continuam ativos. Os demais ficam em pausa: o histórico é mantido e eles voltam com o Pro.";
 "Without it since" = "Sem desde";
 "Word of the day" = "Palavra do dia";
 "Word of the day widget" = "Widget «Palavra do dia»";
@@ -930,6 +935,7 @@
 "Your habits and history are saved to your iCloud by themselves. On a new iPhone, ZenHab offers to bring everything back." = "Seus hábitos e histórico são salvos sozinhos no seu iCloud. Num iPhone novo, o ZenHab oferece trazer tudo de volta.";
 "Your habits stay on your iPhone and in your own iCloud." = "Seus hábitos ficam no seu iPhone e no seu iCloud.";
 "Your habits stay only on your iPhone." = "Seus hábitos ficam só no seu iPhone.";
+"Your history is safe. To check this habit off again, get Pro or choose it as one of your 5 active habits." = "Seu histórico está a salvo. Para marcar este hábito de novo, assine o Pro ou escolha-o como um dos seus 5 hábitos ativos.";
 "Your message has been sent." = "Sua mensagem foi enviada.";
 "Your month in review" = "Seu resumo do mês";
 "Your own emoji from the keyboard" = "Seu próprio emoji do teclado";

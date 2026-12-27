@@ -170,7 +170,9 @@
 "Checked off by %@" = "%@ 님이 체크했어요";
 "Checked off in your family group" = "가족 그룹에서 체크했어요";
 "Chick" = "병아리";
+"Choose 5 habits to keep active" = "계속할 습관 5개를 선택하세요";
 "Choose an icon" = "아이콘 고르기";
+"Choose habits" = "습관 선택";
 "Choose how many times and how often each reminder repeats." = "각 알림의 반복 횟수와 간격을 정할 수 있어요.";
 "Chronicler" = "연대기 작가";
 "Classic" = "클래식";
@@ -592,6 +594,7 @@
 "Paste the message into any mail app and send it to %@." = "메시지를 메일 앱에 붙여 넣고 %@ 으로 보내세요.";
 "Pause" = "일시 정지";
 "Paused until %@" = "%@까지 일시 정지";
+"Paused without Pro" = "Pro가 없어 일시 정지됨";
 "Penguin" = "펭귄";
 "Penguin for your pet" = "펭귄 펫";
 "Per week" = "주당";
@@ -804,6 +807,7 @@
 "There's a backup in your iCloud from %@. Habits in it: %lld." = "iCloud에 %@ 백업이 있어요. 습관: %lld개.";
 "This January you can still reach the reward for %lld days." = "이번 1월에는 아직 %lld일 보상을 받을 수 있어요.";
 "This group and its habits will be removed from this iPhone." = "이 그룹과 습관이 이 iPhone에서 삭제돼요.";
+"This habit is paused without Pro." = "이 습관은 Pro가 없어 일시 정지되었어요.";
 "This is a pattern in your entries, not proof that the habit is the cause." = "기록에서 보이는 경향일 뿐, 습관 때문이라는 증거는 아니에요.";
 "Tidy up for 10 minutes" = "10분 정리하기";
 "Time" = "시간";
@@ -899,6 +903,7 @@
 "With Pro, link a habit to steps, sleep, water, workouts or mindful minutes, and it's checked off by itself when you reach the goal." = "Pro에서는 습관을 걸음 수, 수면, 물, 운동, 마음챙김과 연결할 수 있고, 목표에 도달하면 자동으로 체크돼요.";
 "With Pro, start a habit timer on Apple Watch. When time is up, the watch taps your wrist and checks the habit off." = "Pro로 Apple Watch에서 습관 타이머를 시작하세요. 시간이 끝나면 워치가 손목을 톡 치고 습관을 체크해요.";
 "With Pro, the mood journal shows which habits go with your better days. Open it from Statistics or the mood card on Today." = "Pro로 기분 일기에서 어떤 습관이 좋은 날과 함께하는지 볼 수 있어요. 통계나 '오늘'의 기분 카드에서 열어 보세요.";
+"Without Pro, 5 habits stay active. The rest are paused: their history is safe, and they come back with Pro." = "Pro가 없으면 습관 5개만 활성 상태로 유지돼요. 나머지는 일시 정지되지만 기록은 그대로 남고, Pro를 이용하면 다시 돌아와요.";
 "Without it since" = "끊은 날짜";
 "Word of the day" = "오늘의 단어";
 "Word of the day widget" = "'오늘의 단어' 위젯";
@@ -930,6 +935,7 @@
 "Your habits and history are saved to your iCloud by themselves. On a new iPhone, ZenHab offers to bring everything back." = "습관과 기록이 자동으로 iCloud에 저장돼요. 새 iPhone에서는 ZenHab이 모두 되돌려 드려요.";
 "Your habits stay on your iPhone and in your own iCloud." = "습관 데이터는 iPhone과 내 iCloud에만 저장돼요.";
 "Your habits stay only on your iPhone." = "습관 데이터는 이 iPhone에만 저장돼요.";
+"Your history is safe. To check this habit off again, get Pro or choose it as one of your 5 active habits." = "기록은 그대로 남아 있어요. 이 습관을 다시 체크하려면 Pro를 이용하거나 활성 습관 5개 중 하나로 선택하세요.";
 "Your message has been sent." = "메시지를 보냈어요.";
 "Your month in review" = "나의 한 달 돌아보기";
 "Your own emoji from the keyboard" = "키보드로 이모지 입력";

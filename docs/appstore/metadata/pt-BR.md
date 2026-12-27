@@ -49,6 +49,5 @@ Termos de uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacidade: https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Widget «Palavra do dia»: uma palavra nova por dia na Tela de Início.
-• Tela Hoje mais tranquila: um cartão acima dos hábitos, o resto abaixo da lista.
-• O desafio de janeiro continua: 21 dias, um pinguim e prêmios nos dias 7 e 14.
+• Quando o Pro termina, escolha quais 5 hábitos continuam ativos. Os demais ficam em pausa: o histórico é mantido, as sequências não se perdem e eles voltam com o Pro.
+• Os recursos Pro agora são desativados corretamente quando a assinatura termina.

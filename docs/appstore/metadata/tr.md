@@ -49,6 +49,5 @@ Kullanım Koşulları: https://www.apple.com/legal/internet-services/itunes/dev/
 Gizlilik: https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• «Günün kelimesi» widget'ı: Ana Ekran'da her gün yeni bir kelime.
-• Daha sakin Bugün ekranı: alışkanlıkların üstünde bir kart, gerisi listenin altında.
-• Ocak mücadelesi sürüyor: 21 gün, bir penguen ve 7. ile 14. günde ödüller.
+• Pro sona erdiğinde hangi 5 alışkanlığın etkin kalacağını seç. Diğerleri duraklatılır: geçmişleri güvende, seriler bozulmaz ve Pro ile geri gelirler.
+• Pro özellikleri artık abonelik bitince doğru şekilde kapanıyor.

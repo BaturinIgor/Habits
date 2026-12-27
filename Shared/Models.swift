@@ -207,6 +207,9 @@ struct Habit: Identifiable, Hashable, Codable {
     var timerMinutes: Int?
     /// Умное время (KAN-135): напоминание само сдвигается к обычному времени отметки. nil - выключено.
     var smartTime: Bool?
+    /// Паузы из-за бесплатного лимита (см. ProLimit). Хранятся в AppData.proLocks, а не в самой привычке:
+    /// иначе они ушли бы родным через семейную группу. Здесь копия для расписания.
+    var proLocks: [ProLock] = []
 
     init(id: UUID = UUID(),
          name: String = "",
@@ -624,11 +627,18 @@ struct AppData: Codable {
     var words: [String: WordCard] = [:]
     /// Дневник настроения. Ключ: yyyy-MM-dd.
     var moods: [String: MoodEntry] = [:]
+    /// Паузы из-за бесплатного лимита. Ключ: id привычки.
+    var proLocks: [String: [ProLock]] = [:]
+    /// Привычки, которые остались активными без Pro.
+    var freeHabitIDs: [UUID] = []
+    /// Человек сам выбрал эти привычки (или согласился с выбором по умолчанию).
+    var freeChoiceMade = false
 
     init() {}
 
     enum CodingKeys: String, CodingKey {
         case version, habits, groups, checkIns, settings, wallet, words, moods
+        case proLocks, freeHabitIDs, freeChoiceMade
     }
 
     init(from decoder: Decoder) throws {
@@ -641,6 +651,12 @@ struct AppData: Codable {
         wallet = (try? c.decodeIfPresent(Wallet.self, forKey: .wallet)) ?? Wallet()
         words = (try? c.decodeIfPresent([String: WordCard].self, forKey: .words)) ?? [:]
         moods = (try? c.decodeIfPresent([String: MoodEntry].self, forKey: .moods)) ?? [:]
+        proLocks = (try? c.decodeIfPresent([String: [ProLock]].self, forKey: .proLocks)) ?? [:]
+        freeHabitIDs = (try? c.decodeIfPresent([UUID].self, forKey: .freeHabitIDs)) ?? []
+        freeChoiceMade = (try? c.decodeIfPresent(Bool.self, forKey: .freeChoiceMade)) ?? false
+        for index in habits.indices {
+            habits[index].proLocks = proLocks[habits[index].id.uuidString] ?? []
+        }
     }
 }
 
@@ -713,6 +729,7 @@ extension AppData {
     }
 
     mutating func setStatus(_ status: CheckStatus?, habitID: UUID, day: String) {
+        guard !isLocked(habitID) else { return }
         let k = Self.key(habitID, day)
         var entry = checkIns[k] ?? CheckIn(status: nil, note: nil, updatedAt: Date())
         // Повторная отметка тем же статусом ничего не меняет: иначе старая отметка
@@ -738,7 +755,7 @@ extension AppData {
     /// Нажатие на отметку: обычная привычка переключается,
     /// количественная прибавляет 1, а после цели сбрасывается.
     mutating func tap(habitID: UUID, day: String) {
-        guard let habit = habits.first(where: { $0.id == habitID }) else { return }
+        guard let habit = habits.first(where: { $0.id == habitID }), !habit.isLocked else { return }
         let target = habit.dailyTarget(isPro: isPro)
         let k = Self.key(habitID, day)
         var entry = checkIns[k] ?? CheckIn(status: nil, note: nil, updatedAt: Date())
@@ -761,6 +778,7 @@ extension AppData {
 
     /// Отмечает выполнение минимальной версии.
     mutating func markMinimum(habitID: UUID, day: String) {
+        guard !isLocked(habitID) else { return }
         let k = Self.key(habitID, day)
         var entry = checkIns[k] ?? CheckIn(status: nil, note: nil, updatedAt: Date())
         entry.status = .done
@@ -772,7 +790,7 @@ extension AppData {
 
     /// Уменьшает счётчик количественной привычки на 1.
     mutating func decrement(habitID: UUID, day: String) {
-        guard let habit = habits.first(where: { $0.id == habitID }) else { return }
+        guard let habit = habits.first(where: { $0.id == habitID }), !habit.isLocked else { return }
         let current = count(of: habit, day: day)
         guard current > 0 else { return }
         let k = Self.key(habitID, day)

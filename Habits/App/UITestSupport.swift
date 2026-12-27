@@ -30,7 +30,9 @@ enum UITestSupport {
         data.settings.onboardingDone = true
         data.settings.gestureHintShown = true
         // Бесплатная версия для макетов состояний «нет доступа».
-        data.settings.proUnlocked = !TestMode.has("-uitest-free")
+        data.settings.proUnlocked = !TestMode.has("-uitest-free") && !TestMode.has("-uitest-expired")
+        // Pro только что закончился (1.9.2): 5 привычек ещё не выбраны.
+        data.freeChoiceMade = !TestMode.has("-uitest-expired")
         data.settings.whatsNewSeen = TestMode.has("-uitest-whatsnew") ? "" : WhatsNewView.version
         data.settings.seenAchievements = Achievements.all.map(\.id)
         // Пустое приложение: макеты пустых состояний.

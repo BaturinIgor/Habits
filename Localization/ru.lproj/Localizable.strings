@@ -170,7 +170,9 @@
 "Checked off by %@" = "Отметил(а): %@";
 "Checked off in your family group" = "Отмечено в семейной группе";
 "Chick" = "Цыплёнок";
+"Choose 5 habits to keep active" = "Выбери 5 привычек, которые останутся";
 "Choose an icon" = "Выбрать иконку";
+"Choose habits" = "Выбрать привычки";
 "Choose how many times and how often each reminder repeats." = "Выбирай, сколько раз и как часто повторяется каждое напоминание.";
 "Chronicler" = "Летописец";
 "Classic" = "Классика";
@@ -592,6 +594,7 @@
 "Paste the message into any mail app and send it to %@." = "Вставь сообщение в любое почтовое приложение и отправь на %@.";
 "Pause" = "Пауза";
 "Paused until %@" = "На паузе до %@";
+"Paused without Pro" = "На паузе без Pro";
 "Penguin" = "Пингвин";
 "Penguin for your pet" = "Питомец пингвин";
 "Per week" = "Раз в неделю";
@@ -804,6 +807,7 @@
 "There's a backup in your iCloud from %@. Habits in it: %lld." = "В твоём iCloud есть копия от %@. Привычек в ней: %lld.";
 "This January you can still reach the reward for %lld days." = "В этом январе ещё можно дойти до награды за %lld дней.";
 "This group and its habits will be removed from this iPhone." = "Группа и её привычки будут удалены с этого iPhone.";
+"This habit is paused without Pro." = "Эта привычка на паузе без Pro.";
 "This is a pattern in your entries, not proof that the habit is the cause." = "Это закономерность в твоих записях, а не доказательство, что дело в привычке.";
 "Tidy up for 10 minutes" = "Убраться 10 минут";
 "Time" = "Время";
@@ -899,6 +903,7 @@
 "With Pro, link a habit to steps, sleep, water, workouts or mindful minutes, and it's checked off by itself when you reach the goal." = "С Pro привычку можно связать с шагами, сном, водой, тренировками или минутами осознанности. Она отметится сама, когда ты достигнешь цели.";
 "With Pro, start a habit timer on Apple Watch. When time is up, the watch taps your wrist and checks the habit off." = "С Pro таймер привычки можно запустить на Apple Watch. Когда время выйдет, часы коснутся запястья и отметят привычку.";
 "With Pro, the mood journal shows which habits go with your better days. Open it from Statistics or the mood card on Today." = "С Pro дневник настроения показывает, какие привычки идут вместе с хорошими днями. Открой его из Статистики или из карточки настроения на «Сегодня».";
+"Without Pro, 5 habits stay active. The rest are paused: their history is safe, and they come back with Pro." = "Без Pro активными остаются 5 привычек. Остальные на паузе: их история сохранена, и с Pro они вернутся.";
 "Without it since" = "Без неё с";
 "Word of the day" = "Слово дня";
 "Word of the day widget" = "Виджет «Слово дня»";
@@ -930,6 +935,7 @@
 "Your habits and history are saved to your iCloud by themselves. On a new iPhone, ZenHab offers to bring everything back." = "Привычки и история сами сохраняются в твой iCloud. На новом iPhone ZenHab предложит всё вернуть.";
 "Your habits stay on your iPhone and in your own iCloud." = "Привычки хранятся на твоём iPhone и в твоём iCloud.";
 "Your habits stay only on your iPhone." = "Привычки хранятся только на твоём iPhone.";
+"Your history is safe. To check this habit off again, get Pro or choose it as one of your 5 active habits." = "История сохранена. Чтобы снова отмечать эту привычку, подключи Pro или выбери её среди 5 активных.";
 "Your message has been sent." = "Сообщение отправлено.";
 "Your month in review" = "Итоги твоего месяца";
 "Your own emoji from the keyboard" = "Свой эмодзи с клавиатуры";

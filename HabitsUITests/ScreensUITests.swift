@@ -70,6 +70,44 @@ final class ScreensUITests: XCTestCase {
         }
     }
 
+    /// 1.9.2: Pro закончился, а привычек больше пяти. Карточка на «Сегодня», выбор пяти, пауза у остальных.
+    func testProEndedChoice() {
+        for (name, extra) in [("expired-en", ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]),
+                              ("expired-ru-large", ["-AppleLanguages", "(ru)", "-AppleLocale", "ru_RU",
+                                                    "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryXXXL"])] {
+            begin(name)
+            let app = launch(["-uitest-expired"] + extra)
+            let steps = Self.habitID(6)
+            let exercise = Self.habitID(1)
+            let choose = element(app, "proEnded.choose")
+            XCTAssertTrue(choose.waitForExistence(timeout: 10), "\(name): no card on Today")
+            check(app, "today")
+            XCTAssertFalse(element(app, "habit.toggle.\(steps)").exists, "\(name): a paused habit is on Today")
+
+            tap(app, choose, "open the choice")
+            let done = element(app, "freeHabits.done")
+            XCTAssertTrue(done.waitForExistence(timeout: 6))
+            check(app, "choice")
+            // Меняем зарядку на шаги.
+            tap(app, reveal(app, element(app, "freeHabits.\(exercise)")), "unselect exercise")
+            XCTAssertFalse(done.isEnabled, "\(name): fewer than 5 can't be saved")
+            tap(app, reveal(app, element(app, "freeHabits.\(steps)")), "select steps")
+            XCTAssertTrue(done.isEnabled)
+            tap(app, done, "save the choice")
+            XCTAssertTrue(choose.waitForNonExistence(timeout: 6), "\(name): the card stays after the choice")
+
+            tab(app, 1).tap()
+            let locked = reveal(app, element(app, "habit.locked.\(exercise)"))
+            XCTAssertTrue(locked.exists, "\(name): the paused habit is not in the list")
+            check(app, "habits")
+            tap(app, locked, "open the paused habit", expect: element(app, "detail.edit"))
+            XCTAssertTrue(element(app, "detail.locked").waitForExistence(timeout: 6))
+            check(app, "detail-paused")
+            finish(app)
+            app.terminate()
+        }
+    }
+
     func testWhatsNewAndOnboarding() {
         begin("intro")
         let app = launch(["-AppleLanguages", "(ru)", "-AppleLocale", "ru_RU", "-uitest-whatsnew"])

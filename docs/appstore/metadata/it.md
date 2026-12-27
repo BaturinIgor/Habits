@@ -49,6 +49,5 @@ Termini d'uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacy: https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Widget «Parola del giorno»: una parola nuova ogni giorno nella schermata Home.
-• Schermata Oggi più calma: una scheda sopra le abitudini, il resto sotto l'elenco.
-• La sfida di gennaio continua: 21 giorni, un pinguino e premi al 7º e al 14º giorno.
+• Quando Pro termina, scegli quali 5 abitudini restano attive. Le altre sono in pausa: la cronologia è al sicuro, le serie non si interrompono e tornano con Pro.
+• Le funzioni Pro ora si disattivano correttamente al termine dell'abbonamento.

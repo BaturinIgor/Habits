@@ -5,7 +5,7 @@ import Foundation
 enum WordOfDay {
     /// Привычка, по которой показываем слово: первая активная привычка со словами.
     static func habit(in data: AppData) -> Habit? {
-        data.activeHabits.first { $0.isWords }
+        data.usableHabits.first { $0.isWords }
     }
 
     /// Слово на этот день из словаря уровня и языка привычки. Тот же порядок, что и в занятии.

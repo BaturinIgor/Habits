@@ -6,7 +6,7 @@
 - **Contact Information**: имя, фамилия, телефон с кодом страны, email. Это видит только Apple.
 - **Notes**: текст ниже, на английском.
 
-Текст для 1.9.0. Загрузка: Actions -> App Store texts с `overwrite`, скрипт берёт первый блок кода из этого файла (до 4000 символов).
+Текст для 1.9.2. Загрузка: Actions -> App Store texts с `overwrite`, скрипт берёт первый блок кода из этого файла (до 4000 символов).
 
 Перед загрузкой:
 - названия кнопок и разделов в кавычках («Continue for free», где в Статистике инсайты настроения, список интентов Siri) сверить с английскими строками в сборке 1.7;
@@ -14,6 +14,9 @@
 
 ```
 ZenHab is a habit tracker. No account, no own server. Habits are stored on the device (shared with widgets) and in the user's own iCloud (CloudKit private database for backup, shared database for family groups).
+
+1.9.2:
+- When Pro (or its free trial) ends and the user has more than 5 active habits, Today shows a card "Choose 5 habits to keep active". The other habits are paused, not deleted: they stay in the Habits tab under "Paused without Pro" with their full history, export still includes them, and they return with Pro. Other Pro features also switch off. To see it: buy Pro in the sandbox, add 6+ habits, let the sandbox subscription expire, reopen the app.
 
 1.9.0:
 - Home Screen widget "Word of the day" (long-press the Home Screen > + > ZenHab). It shows one word from the user's language habit (add one: Today > + > Catalog > "Learn words"); tapping it opens the practice.

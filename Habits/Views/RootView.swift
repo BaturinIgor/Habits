@@ -18,6 +18,7 @@ struct RootView: View {
     @State private var sparkGain: (id: Int, amount: Int)?
     @State private var showingWhatsNew = false
     @State private var showingNewHabit = false
+    @State private var showingLimit = false
     /// Новая стадия питомца или достижение в этой сессии. Флаг живёт до конца сессии: задача ниже перезапускается
     /// при каждой правке данных (отметка «просмотрено» тоже правка), и без флага повод терялся бы до просьбы.
     @State private var happyMomentPending = false
@@ -89,12 +90,15 @@ struct RootView: View {
                 // Окно новой привычки открываем после закрытия этого.
                 Task {
                     try? await Task.sleep(for: .milliseconds(450))
-                    showingNewHabit = true
+                    if store.data.canAddHabit { showingNewHabit = true } else { showingLimit = true }
                 }
             }
         }
         .sheet(isPresented: $showingNewHabit) {
             HabitEditorView(habit: nil)
+        }
+        .sheet(isPresented: $showingLimit) {
+            PaywallView(highlight: .unlimited, source: .limit)
         }
         .onChange(of: DeepLink.shared.words) { _, requested in
             if requested { selection = .today }

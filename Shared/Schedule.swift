@@ -153,10 +153,11 @@ extension Array where Element == Habit {
 // MARK: - Расписание привычки
 
 extension Habit {
-    /// На паузе ли привычка в этот день.
+    /// На паузе ли привычка в этот день: своя пауза или бесплатный лимит без Pro.
     func isPaused(on date: Date, calendar: Calendar = .app) -> Bool {
-        guard let from = pausedFrom, let until = pausedUntil else { return false }
         let day = calendar.startOfDay(for: date)
+        if !proLocks.isEmpty, proLocks.contains(where: { $0.contains(day, calendar: calendar) }) { return true }
+        guard let from = pausedFrom, let until = pausedUntil else { return false }
         return day >= calendar.startOfDay(for: from) && day <= calendar.startOfDay(for: until)
     }
 

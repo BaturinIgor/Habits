@@ -964,3 +964,9 @@ Word of the day widget||«Günün kelimesi» widget'ı
 Learn a new word every day right from your Home Screen. Tap it to start practicing.||Her gün Ana Ekran'dan yeni bir kelime öğren. Alıştırmaya başlamak için widget'a dokun.
 A calmer Today screen||Daha sakin Bugün ekranı
 Only one card sits above your habits. Other tips wait below the list.||Alışkanlıkların üstünde yalnızca bir kart kalır. Diğer ipuçları listenin altında bekler.
+Choose 5 habits to keep active||Etkin kalacak 5 alışkanlığı seç
+Without Pro, 5 habits stay active. The rest are paused: their history is safe, and they come back with Pro.||Pro olmadan 5 alışkanlık etkin kalır. Diğerleri duraklatılır: geçmişleri güvende ve Pro ile geri gelirler.
+Choose habits||Alışkanlıkları seç
+Paused without Pro||Pro olmadığı için duraklatıldı
+Your history is safe. To check this habit off again, get Pro or choose it as one of your 5 active habits.||Geçmişin güvende. Bu alışkanlığı yeniden işaretlemek için Pro'ya geç veya onu 5 etkin alışkanlığından biri olarak seç.
+This habit is paused without Pro.||Bu alışkanlık Pro olmadığı için duraklatıldı.
