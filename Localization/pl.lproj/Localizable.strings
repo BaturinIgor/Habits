@@ -34,6 +34,7 @@
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "Kopia nawyków i historii zapisuje się sama w Twoim iCloud, gdy wychodzisz z aplikacji. Przy zmianie telefonu nic nie zginie.";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "Odliczanie na ekranie blokady i w Dynamic Island, które odhacza nawyk, gdy czas minie.";
 "A grown pet brings up to +5 a day" = "Dorosły zwierzak przynosi do +5 dziennie";
+"A habit you checked off today can be swapped tomorrow." = "Nawyk odhaczony dzisiaj można wymienić jutro.";
 "A new word every day on your Home Screen." = "Nowe słowo codziennie na ekranie głównym.";
 "A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it." = "Powiadomienie, gdy ktoś z grupy rodzinnej doda lub odhaczy wspólny nawyk. Odhaczenie zatrzymuje też twoje przypomnienia.";
 "A solid month. A little more and it'll be perfect." = "Dobry miesiąc. Jeszcze trochę i będzie idealnie.";
@@ -170,7 +171,9 @@
 "Checked off by %@" = "Odhaczył(a): %@";
 "Checked off in your family group" = "Odhaczone w grupie rodzinnej";
 "Chick" = "Kurczątko";
+"Choose 5 habits to keep active" = "Wybierz 5 nawyków, które zostaną aktywne";
 "Choose an icon" = "Wybierz ikonę";
+"Choose habits" = "Wybierz nawyki";
 "Choose how many times and how often each reminder repeats." = "Wybierz, ile razy i jak często powtarza się każde przypomnienie.";
 "Chronicler" = "Kronikarz";
 "Classic" = "Klasyczna";
@@ -592,6 +595,7 @@
 "Paste the message into any mail app and send it to %@." = "Wklej wiadomość w dowolnej aplikacji pocztowej i wyślij na %@.";
 "Pause" = "Przerwa";
 "Paused until %@" = "Przerwa do %@";
+"Paused without Pro" = "Wstrzymane bez Pro";
 "Penguin" = "Pingwin";
 "Penguin for your pet" = "Pingwin jako pupil";
 "Per week" = "W tygodniu";
@@ -804,6 +808,7 @@
 "There's a backup in your iCloud from %@. Habits in it: %lld." = "W Twoim iCloud jest kopia z %@. Nawyków: %lld.";
 "This January you can still reach the reward for %lld days." = "W tym styczniu możesz jeszcze zdobyć nagrodę za %lld dni.";
 "This group and its habits will be removed from this iPhone." = "Grupa i jej nawyki zostaną usunięte z tego iPhone'a.";
+"This habit is paused without Pro." = "Ten nawyk jest wstrzymany bez Pro.";
 "This is a pattern in your entries, not proof that the habit is the cause." = "To prawidłowość w twoich wpisach, a nie dowód, że przyczyną jest nawyk.";
 "Tidy up for 10 minutes" = "Sprzątać 10 minut";
 "Time" = "Godzina";
@@ -899,6 +904,7 @@
 "With Pro, link a habit to steps, sleep, water, workouts or mindful minutes, and it's checked off by itself when you reach the goal." = "Z Pro połączysz nawyk z krokami, snem, wodą, treningami lub uważnością, a odhaczy się sam, gdy osiągniesz cel.";
 "With Pro, start a habit timer on Apple Watch. When time is up, the watch taps your wrist and checks the habit off." = "Z Pro uruchomisz minutnik nawyku na Apple Watch. Gdy czas minie, zegarek stuknie w nadgarstek i odhaczy nawyk.";
 "With Pro, the mood journal shows which habits go with your better days. Open it from Statistics or the mood card on Today." = "Z Pro dziennik nastroju pokazuje, które nawyki idą w parze z lepszymi dniami. Otwórz go ze Statystyk albo z karty nastroju na ekranie „Dziś”.";
+"Without Pro, 5 habits stay active. The rest are paused: their history is safe, and they come back with Pro." = "Bez Pro aktywnych pozostaje 5 nawyków. Pozostałe są wstrzymane: ich historia jest bezpieczna i wrócą razem z Pro.";
 "Without it since" = "Bez tego od";
 "Word of the day" = "Słowo dnia";
 "Word of the day widget" = "Widżet „Słowo dnia”";
@@ -930,6 +936,7 @@
 "Your habits and history are saved to your iCloud by themselves. On a new iPhone, ZenHab offers to bring everything back." = "Nawyki i historia zapisują się same w Twoim iCloud. Na nowym iPhonie ZenHab zaproponuje przywrócenie wszystkiego.";
 "Your habits stay on your iPhone and in your own iCloud." = "Twoje nawyki zostają na twoim iPhonie i w twoim iCloud.";
 "Your habits stay only on your iPhone." = "Twoje nawyki zostają tylko na twoim iPhonie.";
+"Your history is safe. To check this habit off again, get Pro or choose it as one of your 5 active habits." = "Twoja historia jest bezpieczna. Aby znów odhaczać ten nawyk, włącz Pro albo wybierz go jako jeden z 5 aktywnych nawyków.";
 "Your message has been sent." = "Wiadomość została wysłana.";
 "Your month in review" = "Twoje podsumowanie miesiąca";
 "Your own emoji from the keyboard" = "Własne emoji z klawiatury";

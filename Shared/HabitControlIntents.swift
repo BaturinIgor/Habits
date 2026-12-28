@@ -32,7 +32,7 @@ struct HabitControlQuery: EntityQuery {
     }
 
     func suggestedEntities() async throws -> [HabitControlEntity] {
-        DataFile.load().trackedHabits.map(HabitControlEntity.init)
+        DataFile.load().trackedHabits.filter { !$0.isLocked }.map(HabitControlEntity.init)
     }
 }
 

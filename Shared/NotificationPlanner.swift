@@ -209,7 +209,8 @@ enum NotificationPlanner {
         var near: [Event] = []
         var far: [Event] = []
 
-        for habit in data.habits where !habit.isArchived {
+        // На паузе без Pro не напоминаем совсем, даже хвостом вчерашних повторов после полуночи.
+        for habit in data.habits where !habit.isArchived && !habit.isLocked {
             guard let reminder = habit.reminder else { continue }
             let rule = habit.repeatRule(isPro: data.isPro)
             let repeatCount = max(0, min(rule.count, 40))

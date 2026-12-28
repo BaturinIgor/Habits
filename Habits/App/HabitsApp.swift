@@ -39,8 +39,8 @@ struct HabitsApp: App {
                     await NotificationPlanner.markSeen()
                     // Таймер мог закончиться, пока приложение было закрыто.
                     await HabitTimer.shared.checkFinished()
-                    await store.reschedule()
                     await ProStore.shared.refreshEntitlements()
+                    await store.reschedule()
                     await FamilySync.shared.syncAll()
                     await FamilySync.shared.clearQuietUpdates()
                     await HealthSync.shared.sync()
@@ -78,6 +78,8 @@ enum BackgroundRefresh {
     static func run() async {
         schedule()
         HabitStore.shared.reloadFromDisk()
+        // Pro мог закончиться, пока приложение закрыто: напоминания и виджеты узнают об этом сразу.
+        await ProStore.shared.refreshEntitlements()
         await FamilySync.shared.syncAll()
         await HealthSync.shared.sync()
         await HabitTimer.shared.checkFinished()

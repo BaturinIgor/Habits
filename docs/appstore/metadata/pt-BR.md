@@ -1,16 +1,16 @@
 # Português (Brasil) — pt-BR
 
 ## Name
-ZenHab: hábitos e rotina
+ZenHab: hábitos diários
 
 ## Subtitle
-Sequências, metas e bichinho
+Rotina diária, metas e pet
 
 ## Promotional text
 Ano novo, hábitos novos. Escolha uma meta, receba um plano para o primeiro dia e faça seu bichinho crescer a cada sequência. Com Siri e Apple Watch. Sem conta.
 
 ## Keywords
-habito,rastreador,planner,diario,lembrete,widget,humor,timer,agua,objetivos,parar,saude,relogio
+tarefas,lista,planner,lembrete,widget,humor,timer,água,sequência,checklist,objetivos,diário,foco
 
 ## Description
 O ZenHab ajuda você a criar bons hábitos e mantê-los, com calma, um dia de cada vez.
@@ -49,6 +49,5 @@ Termos de uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacidade: https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Widget «Palavra do dia»: uma palavra nova por dia na Tela de Início.
-• Tela Hoje mais tranquila: um cartão acima dos hábitos, o resto abaixo da lista.
-• O desafio de janeiro continua: 21 dias, um pinguim e prêmios nos dias 7 e 14.
+• Quando o Pro termina, escolha quais 5 hábitos continuam ativos. Os demais ficam em pausa: o histórico é mantido, as sequências não se perdem e eles voltam com o Pro.
+• Os recursos Pro agora são desativados corretamente quando a assinatura termina.

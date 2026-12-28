@@ -70,6 +70,52 @@ final class ScreensUITests: XCTestCase {
         }
     }
 
+    /// 1.9.2: Pro закончился, а привычек больше пяти. Карточка на «Сегодня», выбор пяти, пауза у остальных.
+    func testProEndedChoice() {
+        for (name, extra) in [("expired-en", ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]),
+                              ("expired-ru-large", ["-AppleLanguages", "(ru)", "-AppleLocale", "ru_RU",
+                                                    "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryXXXL"])] {
+            begin(name)
+            let app = launch(["-uitest-expired"] + extra)
+            let steps = Self.habitID(6)
+            let exercise = Self.habitID(1)
+            let choose = element(app, "proEnded.choose")
+            XCTAssertTrue(choose.waitForExistence(timeout: 10), "\(name): no card on Today")
+            check(app, "today")
+
+            tap(app, choose, "open the choice")
+            // Именно кнопка: идентификатор из панели навигации есть и у её обёртки, а та всегда «включена».
+            let done = app.buttons.matching(identifier: "freeHabits.done").firstMatch
+            XCTAssertTrue(done.waitForExistence(timeout: 6))
+            check(app, "choice")
+            // Меняем зарядку на шаги.
+            tap(app, element(app, "freeHabits.\(exercise)"), "unselect exercise")
+            let disabled = expectation(for: NSPredicate(format: "isEnabled == false"), evaluatedWith: done)
+            XCTAssertEqual(XCTWaiter().wait(for: [disabled], timeout: 5), .completed,
+                           "\(name): fewer than 5 can't be saved\n\(app.navigationBars.debugDescription)")
+            let stepsRow = element(app, "freeHabits.\(steps)")
+            for _ in 0..<4 where !stepsRow.isHittable { app.swipeUp() }
+            tap(app, stepsRow, "select steps")
+            XCTAssertTrue(done.isEnabled)
+            tap(app, done, "save the choice")
+            XCTAssertTrue(choose.waitForNonExistence(timeout: 6), "\(name): the card stays after the choice")
+            let kept = reveal(app, element(app, "habit.toggle.\(steps)"))
+            XCTAssertTrue(kept.exists && kept.isEnabled, "\(name): the chosen habit can't be checked off")
+            scrollToTop(app)
+            XCTAssertFalse(element(app, "habit.toggle.\(exercise)").exists, "\(name): a paused habit is on Today")
+
+            tab(app, 1).tap()
+            let locked = reveal(app, element(app, "habit.locked.\(exercise)"))
+            XCTAssertTrue(locked.exists, "\(name): the paused habit is not in the list")
+            check(app, "habits")
+            tap(app, locked, "open the paused habit", expect: element(app, "detail.edit"))
+            XCTAssertTrue(element(app, "detail.locked").waitForExistence(timeout: 6))
+            check(app, "detail-paused")
+            finish(app)
+            app.terminate()
+        }
+    }
+
     func testWhatsNewAndOnboarding() {
         begin("intro")
         let app = launch(["-AppleLanguages", "(ru)", "-AppleLocale", "ru_RU", "-uitest-whatsnew"])

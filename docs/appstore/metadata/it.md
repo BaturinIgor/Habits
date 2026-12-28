@@ -10,7 +10,7 @@ Routine, serie e cucciolo
 Anno nuovo, abitudini nuove. Scegli un obiettivo, ricevi un piano per il primo giorno e fai crescere il tuo cucciolo a ogni serie. Con Siri e Apple Watch. Senza account.
 
 ## Keywords
-abitudine,planner,quotidiano,obiettivi,promemoria,widget,umore,timer,acqua,diario,smettere,salute
+cose,fare,agenda,promemoria,abitudine,planner,quotidiano,obiettivi,widget,umore,timer,acqua
 
 ## Description
 ZenHab ti aiuta a costruire buone abitudini e a mantenerle, con calma, giorno dopo giorno.
@@ -49,6 +49,5 @@ Termini d'uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacy: https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Widget «Parola del giorno»: una parola nuova ogni giorno nella schermata Home.
-• Schermata Oggi più calma: una scheda sopra le abitudini, il resto sotto l'elenco.
-• La sfida di gennaio continua: 21 giorni, un pinguino e premi al 7º e al 14º giorno.
+• Quando Pro termina, scegli quali 5 abitudini restano attive. Le altre sono in pausa: la cronologia è al sicuro, le serie non si interrompono e tornano con Pro.
+• Le funzioni Pro ora si disattivano correttamente al termine dell'abbonamento.

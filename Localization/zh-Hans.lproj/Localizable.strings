@@ -34,6 +34,7 @@
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "离开应用时，习惯和历史记录的副本会自动保存到你的 iCloud，换手机也不会丢失。";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "锁定屏幕和灵动岛上的倒计时，时间到了自动打卡。";
 "A grown pet brings up to +5 a day" = "长大的宠物每天最多带来 +5";
+"A habit you checked off today can be swapped tomorrow." = "今天已打卡的习惯，明天才能更换。";
 "A new word every day on your Home Screen." = "每天在主屏幕上学一个新单词。";
 "A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it." = "家庭群组中有人添加或完成共享习惯时通知你。对方打卡后，你的相关提醒也会停止。";
 "A solid month. A little more and it'll be perfect." = "不错的一个月，再加把劲就完美了。";
@@ -170,7 +171,9 @@
 "Checked off by %@" = "%@ 已打卡";
 "Checked off in your family group" = "已在家庭群组中打卡";
 "Chick" = "小鸡";
+"Choose 5 habits to keep active" = "选择 5 个继续进行的习惯";
 "Choose an icon" = "选择图标";
+"Choose habits" = "选择习惯";
 "Choose how many times and how often each reminder repeats." = "自行设置每个提醒重复的次数和间隔。";
 "Chronicler" = "编年史家";
 "Classic" = "经典";
@@ -592,6 +595,7 @@
 "Paste the message into any mail app and send it to %@." = "将消息粘贴到任意邮件应用并发送到 %@。";
 "Pause" = "暂停";
 "Paused until %@" = "暂停至%@";
+"Paused without Pro" = "未开通 Pro，已暂停";
 "Penguin" = "企鹅";
 "Penguin for your pet" = "企鹅宠物";
 "Per week" = "每周";
@@ -804,6 +808,7 @@
 "There's a backup in your iCloud from %@. Habits in it: %lld." = "你的 iCloud 中有一份 %@ 的备份，包含 %lld 个习惯。";
 "This January you can still reach the reward for %lld days." = "今年1月你仍可达成%lld天的奖励。";
 "This group and its habits will be removed from this iPhone." = "该分组及其习惯将从此 iPhone 移除。";
+"This habit is paused without Pro." = "未开通 Pro，这个习惯已暂停。";
 "This is a pattern in your entries, not proof that the habit is the cause." = "这是你记录中的规律，并不能证明是这个习惯带来的。";
 "Tidy up for 10 minutes" = "整理 10 分钟";
 "Time" = "时间";
@@ -899,6 +904,7 @@
 "With Pro, link a habit to steps, sleep, water, workouts or mindful minutes, and it's checked off by itself when you reach the goal." = "开通 Pro 后，可将习惯与步数、睡眠、饮水、体能训练或正念分钟数关联，达到目标即自动打卡。";
 "With Pro, start a habit timer on Apple Watch. When time is up, the watch taps your wrist and checks the habit off." = "开通 Pro 后，可在 Apple Watch 上开始习惯计时。时间到时，手表会轻触手腕并自动打卡。";
 "With Pro, the mood journal shows which habits go with your better days. Open it from Statistics or the mood card on Today." = "开通 Pro 后，心情日记会显示哪些习惯伴随你的好日子。可从“统计”或“今天”页的心情卡片打开。";
+"Without Pro, 5 habits stay active. The rest are paused: their history is safe, and they come back with Pro." = "没有 Pro 时，可保留 5 个进行中的习惯。其余习惯会暂停：历史记录会保留，开通 Pro 后即可恢复。";
 "Without it since" = "戒除开始于";
 "Word of the day" = "每日一词";
 "Word of the day widget" = "「每日一词」小组件";
@@ -930,6 +936,7 @@
 "Your habits and history are saved to your iCloud by themselves. On a new iPhone, ZenHab offers to bring everything back." = "习惯和历史记录会自动保存到你的 iCloud。在新 iPhone 上，ZenHab 会提示你恢复全部数据。";
 "Your habits stay on your iPhone and in your own iCloud." = "你的习惯只保存在你的 iPhone 和你自己的 iCloud 中。";
 "Your habits stay only on your iPhone." = "你的习惯只保存在你的 iPhone 上。";
+"Your history is safe. To check this habit off again, get Pro or choose it as one of your 5 active habits." = "你的历史记录会保留。要重新打卡这个习惯，请开通 Pro，或将它选为 5 个进行中的习惯之一。";
 "Your message has been sent." = "消息已发送。";
 "Your month in review" = "你的月度回顾";
 "Your own emoji from the keyboard" = "用键盘输入表情";

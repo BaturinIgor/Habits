@@ -58,14 +58,14 @@ struct HabitEntityQuery: EntityStringQuery {
         let query = string.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !query.isEmpty else { return suggested(in: data) }
         return data.trackedHabits
-            .filter { $0.name.localizedStandardContains(query) }
+            .filter { !$0.isLocked && $0.name.localizedStandardContains(query) }
             .map(HabitEntity.init)
     }
 
     /// Сначала то, что запланировано на сегодня.
     static func suggested(in data: AppData, now: Date = Date()) -> [HabitEntity] {
         let today = data.habits(on: now)
-        let rest = data.trackedHabits.filter { habit in !today.contains { $0.id == habit.id } }
+        let rest = data.trackedHabits.filter { habit in !habit.isLocked && !today.contains { $0.id == habit.id } }
         return (today + rest).map(HabitEntity.init)
     }
 }
@@ -147,6 +147,9 @@ struct MarkHabitDoneIntent: AppIntent {
         }
         if store.status(habit.id, on: now) == .done {
             return String(localized: "\(habitName) is already done today.")
+        }
+        if store.data.isLocked(habit.id) {
+            return String(localized: "This habit is paused without Pro.")
         }
         // setStatus сохраняет файл и обновляет виджеты, Пункт управления и часы (HabitStore.commit).
         store.setStatus(.done, for: habit.id, on: now)
@@ -233,7 +236,7 @@ struct StartHabitTimerIntent: LiveActivityIntent {
     /// Длительность: из запроса, иначе из настроек привычки, иначе 10 минут (как в HabitTimerView).
     static func plan(for id: UUID, minutes: Int?, data: AppData, now: Date = Date()) -> Plan {
         guard data.isPro else { return .needsPro }
-        guard let habit = data.trackedHabits.first(where: { $0.id == id }) else { return .notFound }
+        guard let habit = data.trackedHabits.first(where: { $0.id == id && !$0.isLocked }) else { return .notFound }
         if data.status(id, day: DayKey.make(now)) == .done { return .alreadyDone }
         return .start(minutes: max(1, minutes ?? habit.timerMinutes ?? 10))
     }

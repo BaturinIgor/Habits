@@ -870,7 +870,7 @@ class CommonTests(unittest.TestCase):
         self.assertNotIn("reset", str(e.exception))
 
     def test_metadata_locales(self):
-        self.assertEqual(len(asc_common.metadata_locales()), 14)
+        self.assertEqual(len(asc_common.metadata_locales()), 15)
         self.assertIn("en-US", asc_common.metadata_locales())
 
 

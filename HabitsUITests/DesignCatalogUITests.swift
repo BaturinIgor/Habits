@@ -148,6 +148,13 @@ final class DesignCatalogUITests: XCTestCase {
         // 1.9: самый загруженный «Сегодня» (акция, челлендж, питомец, группы, восстановление серии)
         Shot(name: "v19-01-today-busy", screen: "today", flags: ["-uitest-free", "-uitest-offer", "-uitest-challenge"]),
         Shot(name: "v19-02-today-busy-xl", screen: "today", flags: ["-uitest-free", "-uitest-offer", "-uitest-challenge"] + xl),
+        // 1.9.2: Pro закончился, выбор 5 привычек, остальные на паузе
+        Shot(name: "expired-01-today", screen: "today", flags: ["-uitest-expired"]),
+        Shot(name: "expired-02-choice", screen: "freeHabits", flags: ["-uitest-expired"]),
+        Shot(name: "expired-03-habits", screen: "habits", flags: ["-uitest-expired"], swipes: 1),
+        Shot(name: "expired-04-detail", screen: "lockedDetail", flags: ["-uitest-expired"]),
+        Shot(name: "expired-05-today-xl", screen: "today", flags: ["-uitest-expired"] + xl),
+        Shot(name: "expired-06-choice-xl", screen: "freeHabits", flags: ["-uitest-expired"] + xl),
         // 1.7, KAN-114 и KAN-116: крупный шрифт (Accessibility XL) и дни недели в тепловой карте
         Shot(name: "a11y-01-stats-xl", screen: "stats", flags: xl),
         Shot(name: "a11y-02-stats-scrolled-xl", screen: "stats", flags: xl, swipes: 2),

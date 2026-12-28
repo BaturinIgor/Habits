@@ -6,6 +6,7 @@ struct HabitsListView: View {
     @State private var showArchive = false
     @State private var habitToDelete: Habit?
     @State private var showingPaywall = false
+    @State private var showingFreeChoice = false
 
     var body: some View {
         analyticsBody.analyticsScreen(.habits)
@@ -14,8 +15,8 @@ struct HabitsListView: View {
     @ViewBuilder private var analyticsBody: some View {
         NavigationStack {
             List {
-                let active = store.data.activeHabits
-                if active.isEmpty {
+                let active = store.data.usableHabits
+                if store.data.activeHabits.isEmpty {
                     EmptyStateView(
                         systemImage: "square.stack.fill",
                         title: "No habits yet",
@@ -46,6 +47,38 @@ struct HabitsListView: View {
                                 .tint(.orange)
                             }
                         }
+                    }
+                }
+
+                let locked = store.data.lockedHabits
+                if !locked.isEmpty {
+                    Section {
+                        ForEach(locked) { habit in
+                            NavigationLink(value: habit.id) {
+                                HabitListRow(habit: habit)
+                                    .opacity(0.6)
+                            }
+                            .accessibilityIdentifier("habit.locked.\(habit.id.uuidString)")
+                            .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                                Button(role: .destructive) {
+                                    habitToDelete = habit
+                                } label: {
+                                    Label("Delete", systemImage: "trash")
+                                }
+                                Button {
+                                    withAnimation { store.setArchived(habit.id, true) }
+                                } label: {
+                                    Label("Archive", systemImage: "archivebox")
+                                }
+                                .tint(.orange)
+                            }
+                        }
+                        Button("Choose habits") { showingFreeChoice = true }
+                            .accessibilityIdentifier("habits.chooseFree")
+                    } header: {
+                        Text("Paused without Pro")
+                    } footer: {
+                        Text("Without Pro, 5 habits stay active. The rest are paused: their history is safe, and they come back with Pro.")
                     }
                 }
 
@@ -99,6 +132,9 @@ struct HabitsListView: View {
             .sheet(isPresented: $showingNewHabit) {
                 HabitEditorView(habit: nil)
             }
+            .sheet(isPresented: $showingFreeChoice) {
+                FreeHabitsView()
+            }
             .sheet(isPresented: $showingPaywall) {
                 PaywallView(highlight: .unlimited, source: .limit)
             }
@@ -131,6 +167,7 @@ struct HabitsListView: View {
 }
 
 struct HabitListRow: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     let habit: Habit
 
     var body: some View {
@@ -139,7 +176,7 @@ struct HabitListRow: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(habit.name)
                     .font(.body.weight(.semibold))
-                    .lineLimit(1)
+                    .lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
                 HStack(spacing: 8) {
                     Text(habit.scheduleSummary)
                         .lineLimit(1)

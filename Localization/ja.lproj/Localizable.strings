@@ -34,6 +34,7 @@
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "アプリを閉じると、習慣と履歴のコピーが自動で iCloud に保存されます。機種変更でもデータは失われません。";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "ロック画面とDynamic Islandでカウントダウンし、時間になると習慣を自動でチェックします。";
 "A grown pet brings up to +5 a day" = "育ったペットは1日最大 +5 くれます";
+"A habit you checked off today can be swapped tomorrow." = "今日記録した習慣は、明日から入れ替えられます。";
 "A new word every day on your Home Screen." = "毎日ひとつ、新しい単語をホーム画面に。";
 "A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it." = "家族グループの誰かが共有の習慣を追加またはチェックすると通知します。チェックされると、あなたへのリマインダーも止まります。";
 "A solid month. A little more and it'll be perfect." = "いい1か月でした。あと少しで完璧です。";
@@ -170,7 +171,9 @@
 "Checked off by %@" = "%@ がチェックしました";
 "Checked off in your family group" = "家族グループでチェック済み";
 "Chick" = "ひよこ";
+"Choose 5 habits to keep active" = "続ける習慣を5つ選んでください";
 "Choose an icon" = "アイコンを選ぶ";
+"Choose habits" = "習慣を選ぶ";
 "Choose how many times and how often each reminder repeats." = "各リマインダーの繰り返し回数と間隔を設定できます。";
 "Chronicler" = "記録者";
 "Classic" = "クラシック";
@@ -592,6 +595,7 @@
 "Paste the message into any mail app and send it to %@." = "メッセージを任意のメールアプリに貼り付けて %@ に送ってください。";
 "Pause" = "一時停止";
 "Paused until %@" = "%@まで一時停止";
+"Paused without Pro" = "Proなしのため一時停止中";
 "Penguin" = "ペンギン";
 "Penguin for your pet" = "ペンギンのペット";
 "Per week" = "週あたり";
@@ -804,6 +808,7 @@
 "There's a backup in your iCloud from %@. Habits in it: %lld." = "iCloud に %@ のバックアップがあります。習慣：%lld。";
 "This January you can still reach the reward for %lld days." = "この1月はまだ%lld日のごほうびに届きます。";
 "This group and its habits will be removed from this iPhone." = "このグループと習慣はこのiPhoneから削除されます。";
+"This habit is paused without Pro." = "この習慣はProなしのため一時停止中です。";
 "This is a pattern in your entries, not proof that the habit is the cause." = "これは記録に見られる傾向で、習慣が原因だという証拠ではありません。";
 "Tidy up for 10 minutes" = "10分片付ける";
 "Time" = "時刻";
@@ -899,6 +904,7 @@
 "With Pro, link a habit to steps, sleep, water, workouts or mindful minutes, and it's checked off by itself when you reach the goal." = "Proなら、習慣を歩数・睡眠・水分・ワークアウト・マインドフルネスと連携でき、目標に達すると自動でチェックされます。";
 "With Pro, start a habit timer on Apple Watch. When time is up, the watch taps your wrist and checks the habit off." = "Proなら、Apple Watchで習慣のタイマーを開始できます。時間になるとウォッチが手首をタップして習慣をチェックします。";
 "With Pro, the mood journal shows which habits go with your better days. Open it from Statistics or the mood card on Today." = "Proなら、気分日記でいい日に多い習慣がわかります。「統計」または「今日」の気分カードから開けます。";
+"Without Pro, 5 habits stay active. The rest are paused: their history is safe, and they come back with Pro." = "Proなしでは5つの習慣がアクティブのままです。残りは一時停止になりますが、履歴は保存され、Proで元に戻ります。";
 "Without it since" = "やめた日時";
 "Word of the day" = "今日の単語";
 "Word of the day widget" = "「今日の単語」ウィジェット";
@@ -930,6 +936,7 @@
 "Your habits and history are saved to your iCloud by themselves. On a new iPhone, ZenHab offers to bring everything back." = "習慣と履歴は自動で iCloud に保存されます。新しい iPhone では ZenHab がすべての復元を提案します。";
 "Your habits stay on your iPhone and in your own iCloud." = "習慣のデータはiPhoneとあなたのiCloudにだけ保存されます。";
 "Your habits stay only on your iPhone." = "習慣のデータはこのiPhoneにだけ保存されます。";
+"Your history is safe. To check this habit off again, get Pro or choose it as one of your 5 active habits." = "履歴は保存されています。この習慣をまた記録するには、Proに登録するか、アクティブな5つの習慣のひとつに選んでください。";
 "Your message has been sent." = "メッセージを送信しました。";
 "Your month in review" = "あなたの1か月";
 "Your own emoji from the keyboard" = "キーボードから絵文字を入力";

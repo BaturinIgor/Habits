@@ -58,6 +58,7 @@ struct TodayView: View {
     @State private var showingPet = false
     @State private var showingMoodJournal = false
     @State private var moodDay: MoodDay?
+    @State private var showingFreeChoice = false
     @Namespace private var zoom
 
     private var calendar: Calendar { .app }
@@ -68,7 +69,7 @@ struct TodayView: View {
     /// Привычки, которые человек бросает: счётчики дней показываем только на сегодня.
     private var quitHabits: [Habit] {
         guard isToday else { return [] }
-        let all = store.data.activeHabits.filter(\.isQuit)
+        let all = store.data.usableHabits.filter(\.isQuit)
         guard let groupFilter, store.data.group(groupFilter) != nil else { return all }
         return all.filter { $0.groupID == groupFilter }
     }
@@ -126,6 +127,7 @@ struct TodayView: View {
         var result: Set<TodayCard> = []
         let firstDay = OnboardingPlan.firstDay(store.data)
         if firstDay != nil && !store.data.habits.isEmpty { result.insert(.firstDay) }
+        if store.data.needsFreeChoice { result.insert(.proEnded) }
         if streakRepair != nil { result.insert(.streakRepair) }
         if bannerRecap != nil { result.insert(.recap) }
         // Пока активна карточка первого дня (KAN-169), акцию и челлендж не показываем: первый день важнее.
@@ -147,6 +149,9 @@ struct TodayView: View {
                     .plainRow(top: 2, bottom: 4)
                     .transition(.opacity.combined(with: .scale(scale: 0.96)))
             }
+        case .proEnded:
+            ProEndedCard { showingFreeChoice = true }
+                .plainRow(top: 4, bottom: 6)
         case .streakRepair:
             if let item = streakRepair {
                 StreakRepairCard(habit: item.0, repair: item.1, showName: true)
@@ -340,6 +345,9 @@ struct TodayView: View {
             }
             .sheet(isPresented: $showingPaywall) {
                 PaywallView(highlight: .unlimited, source: .limit)
+            }
+            .sheet(isPresented: $showingFreeChoice) {
+                FreeHabitsView()
             }
             .sheet(isPresented: $showingOfferPaywall) {
                 PaywallView(source: .newYearOffer)
@@ -565,7 +573,7 @@ struct TodayView: View {
         let target = habit.dailyTarget(isPro: data.isPro)
         let count = data.count(of: habit, day: dayKey)
         let isDone = status == .done
-        let canToggle = !isFuture
+        let canToggle = !isFuture && !habit.isLocked
         let color = Palette.color(habit.colorIndex)
         return HabitCard(
             habit: habit,

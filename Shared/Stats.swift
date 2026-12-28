@@ -136,6 +136,13 @@ enum Stats {
             week = startOfWeek(earliest, calendar: calendar)
         }
         let goal = max(1, habit.schedule.timesPerWeek)
+        // Неделя, часть которой привычка была на паузе, серию не прерывает.
+        let hasPauses = !habit.proLocks.isEmpty || habit.pausedFrom != nil
+        func partlyPaused(_ week: Date) -> Bool {
+            hasPauses && (0..<7).contains { offset in
+                calendar.date(byAdding: .day, value: offset, to: week).map { habit.isPaused(on: $0, calendar: calendar) } ?? false
+            }
+        }
         var run = 0
         var counted = 0
         var met = 0
@@ -152,7 +159,7 @@ enum Stats {
                     result.goalsMet += 1
                     counted += 1
                     result.bestStreak = max(result.bestStreak, run)
-                } else if week < thisWeek && week >= firstWeek {
+                } else if week < thisWeek && week >= firstWeek && !partlyPaused(week) {
                     run = 0
                     counted += 1
                 }

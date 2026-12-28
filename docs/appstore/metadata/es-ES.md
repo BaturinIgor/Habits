@@ -3,16 +3,16 @@
 El mismo texto sirve para Español (México) — es-MX, si añades esa localización.
 
 ## Name
-ZenHab: hábitos y rutinas
+ZenHab: hábitos diarios
 
 ## Subtitle
-Rachas, metas y tu mascota
+Rutina diaria, rachas y metas
 
 ## Promotional text
 Año nuevo, hábitos nuevos. Elige una meta, recibe un plan para el primer día y haz crecer a tu mascota con cada racha. Con Siri y Apple Watch. Sin cuenta.
 
 ## Keywords
-habito,tracker,planificador,diario,recordatorio,widget,animo,temporizador,agua,dejar,salud,reloj
+tareas,lista,checklist,planificador,recordatorio,agua,widget,ánimo,temporizador,mascota,objetivos
 
 ## Description
 ZenHab te ayuda a crear buenos hábitos y mantenerlos, con calma, día a día.
@@ -51,6 +51,5 @@ Condiciones de uso: https://www.apple.com/legal/internet-services/itunes/dev/std
 Privacidad: https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Widget «Palabra del día»: una palabra nueva cada día en la pantalla de inicio.
-• Pantalla Hoy más tranquila: una tarjeta sobre los hábitos y el resto debajo de la lista.
-• El reto de enero sigue: 21 días, un pingüino y premios a los 7 y 14 días.
+• Cuando termina Pro, elige qué 5 hábitos siguen activos. Los demás quedan en pausa: su historial se conserva, las rachas no se rompen y vuelven con Pro.
+• Las funciones Pro ahora se desactivan correctamente al terminar la suscripción.

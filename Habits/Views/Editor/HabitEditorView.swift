@@ -569,7 +569,7 @@ struct HabitEditorView: View {
             TextField("Minimum version, for example 5 squats", text: $minimumVersion)
             Picker("After habit", selection: $chainAfter) {
                 Text("None").tag(UUID?.none)
-                ForEach(store.data.activeHabits.filter { $0.id != draft.id }) { habit in
+                ForEach(store.data.activeHabits.filter { $0.id != draft.id && (!$0.isLocked || $0.id == chainAfter) }) { habit in
                     Text(habit.name).tag(Optional(habit.id))
                 }
             }
@@ -578,6 +578,13 @@ struct HabitEditorView: View {
         } footer: {
             Text("The minimum version counts as done and keeps your streak. A chained habit reminds you right after you check off the one before it.")
         }
+    }
+
+    /// Без Pro начатую паузу можно закончить или сократить, но не продлить.
+    private var pauseRange: ClosedRange<Date> {
+        let today = calendar.startOfDay(for: Date())
+        guard !store.data.isPro, let until = draft.pausedUntil else { return today...Date.distantFuture }
+        return today...max(today, calendar.startOfDay(for: until))
     }
 
     private var pauseSection: some View {
@@ -590,7 +597,7 @@ struct HabitEditorView: View {
                     }
                 }
                 if isPaused {
-                    DatePicker("Until", selection: $pausedUntil, in: calendar.startOfDay(for: Date())..., displayedComponents: .date)
+                    DatePicker("Until", selection: $pausedUntil, in: pauseRange, displayedComponents: .date)
                 }
             } else {
                 lockedRow("Pause", .pause)
@@ -619,7 +626,7 @@ struct HabitEditorView: View {
         Section {
             Picker("Group", selection: $draft.groupID) {
                 Text("No group").tag(UUID?.none)
-                ForEach(store.data.sortedGroups) { group in
+                ForEach(store.data.availableGroups(for: original ?? draft)) { group in
                     Text(group.name).tag(Optional(group.id))
                 }
             }

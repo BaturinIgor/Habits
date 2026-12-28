@@ -12,7 +12,7 @@ Routine Planner, Streaks & Pet
 New year, new habits. Pick a goal, get a first-day plan and grow a pet with every streak. Smart reminders, Siri and Apple Watch. No account needed.
 
 ## Keywords
-goal,widget,self,care,mood,reminder,checklist,adhd,quit,bad,builder,timer,journal,water,watch,health
+to do list,widget,reminder,goal,checklist,self care,mood,timer,journal,water,adhd,quit,bad,builder
 
 ## Description
 ZenHab is a daily habit tracker and routine planner: build good habits, keep your streaks and reach your goals, one calm day at a time.
@@ -89,6 +89,5 @@ Privacy Policy: https://baturinigor.github.io/Habits/privacy.html
 Available in 14 languages: English, Russian, German, French, Spanish, Portuguese, Italian, Turkish, Polish, Indonesian, Chinese, Japanese, Korean and Hindi.
 
 ## What's New
-• Word of the day widget: a new word every day on your Home Screen.
-• A calmer Today screen: one card above your habits, the rest below the list.
-• The January challenge goes on: 21 days, a penguin and rewards at 7 and 14 days.
+• When Pro ends, choose which 5 habits stay active. The rest are paused: their history is safe, streaks don't break, and they come back with Pro.
+• Pro features now switch off correctly when a subscription ends.

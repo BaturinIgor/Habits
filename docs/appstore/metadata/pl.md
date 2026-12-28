@@ -10,7 +10,7 @@ Rutyna, serie i zwierzak
 Nowy rok, nowe nawyki. Wybierz cel, dostań plan na pierwszy dzień, a zwierzak urośnie z każdą serią. Z Siri i Apple Watch. Bez konta.
 
 ## Keywords
-nawyk,planer,codzienne,cele,przypomnienie,widżet,nastrój,timer,woda,dziennik,zegarek,rzucić,zdrowie
+nawyki,zadań,nawyk,planer,codzienne,cele,przypomnienie,widżet,nastrój,timer,woda,dziennik
 
 ## Description
 ZenHab pomaga budować dobre nawyki i ich nie porzucać, spokojnie, dzień po dniu.
@@ -49,6 +49,5 @@ Warunki korzystania: https://www.apple.com/legal/internet-services/itunes/dev/st
 Prywatność: https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Widżet „Słowo dnia”: nowe słowo codziennie na ekranie głównym.
-• Spokojniejszy ekran „Dziś”: jedna karta nad nawykami, reszta pod listą.
-• Styczniowe wyzwanie trwa: 21 dni, pingwin i nagrody w 7. i 14. dniu.
+• Gdy Pro się skończy, wybierz 5 nawyków, które zostaną aktywne. Pozostałe są wstrzymane: historia jest bezpieczna, serie się nie przerywają, a z Pro nawyki wrócą.
+• Funkcje Pro teraz poprawnie wyłączają się po zakończeniu subskrypcji.

@@ -10,7 +10,7 @@ Rutin, seri ve evcil hayvan
 Yeni yıl, yeni alışkanlıklar. Bir hedef seç, ilk gün planını al ve her seriyle evcil hayvanını büyüt. Siri ve Apple Watch ile. Hesap gerekmez.
 
 ## Keywords
-planlayıcı,günlük,hedef,hatırlatıcı,widget,ruh hali,zamanlayıcı,su,ajanda,saat,bırakmak,sağlık,liste
+yapılacaklar,günlük,listesi,takip,bakımı,planlayıcı,hedef,hatırlatıcı,widget,ruh hali,su,saat
 
 ## Description
 ZenHab iyi alışkanlıklar edinmene ve onları sürdürmene yardım eder, sakin sakin, gün be gün.
@@ -49,6 +49,5 @@ Kullanım Koşulları: https://www.apple.com/legal/internet-services/itunes/dev/
 Gizlilik: https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• «Günün kelimesi» widget'ı: Ana Ekran'da her gün yeni bir kelime.
-• Daha sakin Bugün ekranı: alışkanlıkların üstünde bir kart, gerisi listenin altında.
-• Ocak mücadelesi sürüyor: 21 gün, bir penguen ve 7. ile 14. günde ödüller.
+• Pro sona erdiğinde hangi 5 alışkanlığın etkin kalacağını seç. Diğerleri duraklatılır: geçmişleri güvende, seriler bozulmaz ve Pro ile geri gelirler.
+• Pro özellikleri artık abonelik bitince doğru şekilde kapanıyor.

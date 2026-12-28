@@ -4,6 +4,8 @@ import Foundation
 enum TodayCard: Hashable, CaseIterable {
     /// Подсказка первого дня после онбординга.
     case firstDay
+    /// Pro закончился: выбрать 5 привычек, которые останутся активными.
+    case proEnded
     /// Вернуть серию, прерванную вчера: действует только сегодня.
     case streakRepair
     /// Итоги недели, месяца, года.
@@ -22,7 +24,7 @@ enum TodayCard: Hashable, CaseIterable {
 enum TodayCards {
     /// От самой важной к менее важной. Подсказка первого дня и серия, которая сгорит сегодня,
     /// не ждут, итоги и челлендж могут подождать, акция последняя.
-    static let priority: [TodayCard] = [.firstDay, .streakRepair, .recap, .challenge, .offer]
+    static let priority: [TodayCard] = [.firstDay, .proEnded, .streakRepair, .recap, .challenge, .offer]
 
     struct Layout: Equatable {
         /// Единственная карточка над списком привычек.

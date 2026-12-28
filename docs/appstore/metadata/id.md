@@ -10,7 +10,7 @@ Rutinitas, streak & peliharaan
 Tahun baru, kebiasaan baru. Pilih target, dapatkan rencana hari pertama, dan besarkan hewan peliharaanmu di setiap streak. Dengan Siri dan Apple Watch. Tanpa akun.
 
 ## Keywords
-planner,harian,target,pengingat,widget,mood,timer,air,jurnal,berhenti,sehat,checklist,jam,hewan
+daftar,tugas,planner,harian,target,pengingat,widget,timer,air,jurnal,berhenti,sehat,checklist
 
 ## Description
 ZenHab membantumu membangun kebiasaan baik dan mempertahankannya, dengan tenang, hari demi hari.
@@ -49,6 +49,5 @@ Ketentuan Penggunaan: https://www.apple.com/legal/internet-services/itunes/dev/s
 Privasi: https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Widget Kata hari ini: satu kata baru setiap hari di Layar Utama.
-• Layar Hari ini lebih tenang: satu kartu di atas kebiasaan, sisanya di bawah daftar.
-• Tantangan Januari berlanjut: 21 hari, seekor pinguin, dan hadiah di hari ke-7 dan ke-14.
+• Saat Pro berakhir, pilih 5 kebiasaan yang tetap aktif. Sisanya dijeda: riwayat aman, streak tidak terputus, dan semuanya kembali dengan Pro.
+• Fitur Pro kini nonaktif dengan benar saat langganan berakhir.

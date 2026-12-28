@@ -14,7 +14,7 @@ final class TodayCardsTests: XCTestCase {
         let all = Set(TodayCard.allCases)
         let layout = TodayCards.layout(all)
         XCTAssertEqual(layout.top, .firstDay)
-        XCTAssertEqual(layout.below, [.streakRepair, .recap, .challenge, .offer])
+        XCTAssertEqual(layout.below, [.proEnded, .streakRepair, .recap, .challenge, .offer])
     }
 
     func testBrokenStreakBeatsRecapChallengeAndOffer() {
@@ -30,7 +30,7 @@ final class TodayCardsTests: XCTestCase {
     }
 
     func testNoCardIsLostOrDuplicated() {
-        for mask in 0..<32 {
+        for mask in 0..<(1 << TodayCard.allCases.count) {
             let cards = Set(TodayCard.allCases.enumerated().filter { mask & (1 << $0.offset) != 0 }.map(\.element))
             for large in [false, true] {
                 let layout = TodayCards.layout(cards, large: large)

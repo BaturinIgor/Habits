@@ -34,6 +34,7 @@
 "A copy of your habits and history is saved to your iCloud by itself when you leave the app, so nothing is lost when you change phones." = "Salinan kebiasaan dan riwayatmu tersimpan otomatis ke iCloud saat kamu keluar dari aplikasi, jadi tidak ada yang hilang saat ganti ponsel.";
 "A countdown on the Lock Screen and Dynamic Island that checks the habit off when time is up." = "Hitung mundur di Layar Terkunci dan Dynamic Island yang mencentang kebiasaan saat waktunya habis.";
 "A grown pet brings up to +5 a day" = "Hewan yang sudah besar memberi hingga +5 per hari";
+"A habit you checked off today can be swapped tomorrow." = "Kebiasaan yang dicentang hari ini bisa diganti besok.";
 "A new word every day on your Home Screen." = "Satu kata baru setiap hari di Layar Utama.";
 "A notification when someone in your family group adds or checks off a shared habit. Their check-off also stops your reminders for it." = "Notifikasi saat seseorang di grup keluargamu menambahkan atau mencentang kebiasaan bersama. Centangnya juga menghentikan pengingatmu.";
 "A solid month. A little more and it'll be perfect." = "Bulan yang bagus. Sedikit lagi dan akan sempurna.";
@@ -170,7 +171,9 @@
 "Checked off by %@" = "Dicentang oleh %@";
 "Checked off in your family group" = "Dicentang di grup keluargamu";
 "Chick" = "Anak ayam";
+"Choose 5 habits to keep active" = "Pilih 5 kebiasaan yang tetap aktif";
 "Choose an icon" = "Pilih ikon";
+"Choose habits" = "Pilih kebiasaan";
 "Choose how many times and how often each reminder repeats." = "Pilih berapa kali dan seberapa sering setiap pengingat diulang.";
 "Chronicler" = "Penulis kronik";
 "Classic" = "Klasik";
@@ -592,6 +595,7 @@
 "Paste the message into any mail app and send it to %@." = "Tempel pesan di aplikasi email apa pun dan kirim ke %@.";
 "Pause" = "Jeda";
 "Paused until %@" = "Dijeda hingga %@";
+"Paused without Pro" = "Dijeda tanpa Pro";
 "Penguin" = "Penguin";
 "Penguin for your pet" = "Penguin peliharaan";
 "Per week" = "Per minggu";
@@ -804,6 +808,7 @@
 "There's a backup in your iCloud from %@. Habits in it: %lld." = "Ada cadangan di iCloud-mu dari %@. Kebiasaan di dalamnya: %lld.";
 "This January you can still reach the reward for %lld days." = "Januari ini kamu masih bisa meraih hadiah %lld hari.";
 "This group and its habits will be removed from this iPhone." = "Grup ini dan kebiasaannya akan dihapus dari iPhone ini.";
+"This habit is paused without Pro." = "Kebiasaan ini dijeda tanpa Pro.";
 "This is a pattern in your entries, not proof that the habit is the cause." = "Ini pola dalam catatanmu, bukan bukti bahwa kebiasaan itu penyebabnya.";
 "Tidy up for 10 minutes" = "Beres-beres 10 menit";
 "Time" = "Jam";
@@ -899,6 +904,7 @@
 "With Pro, link a habit to steps, sleep, water, workouts or mindful minutes, and it's checked off by itself when you reach the goal." = "Dengan Pro, hubungkan kebiasaan ke langkah, tidur, air, latihan, atau menit kesadaran, dan kebiasaan tercentang otomatis saat target tercapai.";
 "With Pro, start a habit timer on Apple Watch. When time is up, the watch taps your wrist and checks the habit off." = "Dengan Pro, mulai timer kebiasaan di Apple Watch. Saat waktu habis, jam akan mengetuk pergelangan tanganmu dan mencentang kebiasaan.";
 "With Pro, the mood journal shows which habits go with your better days. Open it from Statistics or the mood card on Today." = "Dengan Pro, jurnal suasana hati menunjukkan kebiasaan mana yang menyertai hari-hari terbaikmu. Buka dari Statistik atau kartu suasana hati di \"Hari Ini\".";
+"Without Pro, 5 habits stay active. The rest are paused: their history is safe, and they come back with Pro." = "Tanpa Pro, 5 kebiasaan tetap aktif. Sisanya dijeda: riwayatnya aman dan akan kembali dengan Pro.";
 "Without it since" = "Tanpanya sejak";
 "Word of the day" = "Kata hari ini";
 "Word of the day widget" = "Widget Kata hari ini";
@@ -930,6 +936,7 @@
 "Your habits and history are saved to your iCloud by themselves. On a new iPhone, ZenHab offers to bring everything back." = "Kebiasaan dan riwayatmu tersimpan otomatis di iCloud. Di iPhone baru, ZenHab akan menawarkan untuk memulihkan semuanya.";
 "Your habits stay on your iPhone and in your own iCloud." = "Kebiasaanmu tetap di iPhone dan iCloud-mu.";
 "Your habits stay only on your iPhone." = "Kebiasaanmu hanya tersimpan di iPhone-mu.";
+"Your history is safe. To check this habit off again, get Pro or choose it as one of your 5 active habits." = "Riwayatmu aman. Untuk mencentang kebiasaan ini lagi, aktifkan Pro atau pilih sebagai salah satu dari 5 kebiasaan aktifmu.";
 "Your message has been sent." = "Pesanmu sudah terkirim.";
 "Your month in review" = "Ringkasan bulanmu";
 "Your own emoji from the keyboard" = "Emoji sendiri dari papan ketik";

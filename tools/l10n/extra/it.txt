@@ -964,3 +964,10 @@ Word of the day widget||Widget «Parola del giorno»
 Learn a new word every day right from your Home Screen. Tap it to start practicing.||Impara una parola nuova ogni giorno dalla schermata Home. Tocca il widget per esercitarti.
 A calmer Today screen||Una schermata Oggi più calma
 Only one card sits above your habits. Other tips wait below the list.||Sopra le tue abitudini resta una sola scheda. Gli altri suggerimenti aspettano sotto l'elenco.
+Choose 5 habits to keep active||Scegli 5 abitudini da tenere attive
+Without Pro, 5 habits stay active. The rest are paused: their history is safe, and they come back with Pro.||Senza Pro restano attive 5 abitudini. Le altre sono in pausa: la cronologia è al sicuro e tornano con Pro.
+Choose habits||Scegli le abitudini
+Paused without Pro||In pausa senza Pro
+Your history is safe. To check this habit off again, get Pro or choose it as one of your 5 active habits.||La tua cronologia è al sicuro. Per segnare di nuovo questa abitudine, passa a Pro o sceglila tra le tue 5 abitudini attive.
+This habit is paused without Pro.||Questa abitudine è in pausa senza Pro.
+A habit you checked off today can be swapped tomorrow.||Un'abitudine segnata oggi si può cambiare domani.
