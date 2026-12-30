@@ -219,6 +219,10 @@ struct TodayView: View {
         } placeholder: {
             dayOverview
         }
+        #if DEBUG
+        // Снимки iPhone Duo: сразу открыть привычку.
+        .task { if TestMode.has("-design-open") { path = [UITestSupport.id(1)] } }
+        #endif
         .sheet(isPresented: $showingCatalog) {
             HabitCatalogView()
         }

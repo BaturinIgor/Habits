@@ -70,7 +70,7 @@ struct FoldSplit<Content: View, Detail: View, Placeholder: View>: View {
                 NavigationSplitView(columnVisibility: .constant(.all)) {
                     content(true)
                         .toolbar(removing: .sidebarToggle)
-                        .navigationSplitViewColumnWidth(min: 290, ideal: 360, max: 480)
+                        .navigationSplitViewColumnWidth(min: 330, ideal: 360, max: 480)
                 } detail: {
                     NavigationStack {
                         if let id = path.last, exists(id) {

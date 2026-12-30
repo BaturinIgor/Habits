@@ -20,9 +20,12 @@ struct HabitsListView: View {
         } detail: { id in
             HabitDetailView(habitID: id)
         } placeholder: {
-            ContentUnavailableView("Habits", systemImage: "square.stack.fill")
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(AppBackground())
+            // Пока ничего не выбрано, справа первая привычка списка, а не пустая половина экрана.
+            if let id = firstHabit {
+                HabitDetailView(habitID: id).id(id)
+            } else {
+                Color.clear.background(AppBackground())
+            }
         }
         .sheet(isPresented: $showingNewHabit) {
             HabitEditorView(habit: nil)
@@ -50,9 +53,21 @@ struct HabitsListView: View {
         }
     }
 
+    private var firstHabit: UUID? {
+        makeSections(store.data.usableHabits, data: store.data).first?.habits.first?.id
+    }
+
+    /// Фон строки. В боковой колонке система красит строки серым, поэтому на широком экране задаём свой.
+    private func rowBackground(_ habit: Habit, wide: Bool) -> Color? {
+        guard wide else { return nil }
+        return selection.wrappedValue == habit.id
+            ? Palette.color(habit.colorIndex).opacity(0.22)
+            : Color(uiColor: .secondarySystemGroupedBackground)
+    }
+
     /// Выбор строки на широком экране. На узком список открывает привычку сам, по NavigationLink.
     private var selection: Binding<UUID?> {
-        Binding(get: { path.last }, set: { path = $0.map { [$0] } ?? [] })
+        Binding(get: { path.last ?? firstHabit }, set: { path = $0.map { [$0] } ?? [] })
     }
 
     private func habitList(wide: Bool) -> some View {
@@ -75,6 +90,7 @@ struct HabitsListView: View {
                         NavigationLink(value: habit.id) {
                             HabitListRow(habit: habit)
                         }
+                        .listRowBackground(rowBackground(habit, wide: wide))
                         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                             Button(role: .destructive) {
                                 habitToDelete = habit
@@ -100,6 +116,7 @@ struct HabitsListView: View {
                             HabitListRow(habit: habit)
                                 .opacity(0.6)
                         }
+                        .listRowBackground(rowBackground(habit, wide: wide))
                         .accessibilityIdentifier("habit.locked.\(habit.id.uuidString)")
                         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                             Button(role: .destructive) {
@@ -133,6 +150,7 @@ struct HabitsListView: View {
                                 HabitListRow(habit: habit)
                                     .opacity(0.6)
                             }
+                            .listRowBackground(rowBackground(habit, wide: wide))
                             .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                                 Button(role: .destructive) {
                                     habitToDelete = habit

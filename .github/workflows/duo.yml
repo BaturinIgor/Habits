@@ -1,7 +1,7 @@
 name: iPhone Duo screens
 
 # Сборка на Xcode 27.1+ и снимки экранов на симуляторе iPhone Duo: закрыт, открыт, повёрнут, «книжкой».
-# Список экранов: design/duo/screens.txt. Снимки лежат в артефакте duo-shots и, как в design.yml,
+# Список экранов: design/duo/list.txt. Снимки лежат в артефакте duo-shots и, как в design.yml,
 # коммитятся в ветку PR (design/duo/screens). Складывает симулятор утилита hinge (MIT, закреплена по
 # коммиту): в simctl такой команды нет. Она работает в задании без права записи в репозиторий.
 
@@ -12,7 +12,7 @@ on:
       - "Habits/**"
       - "Shared/**"
       - "project.yml"
-      - "design/duo/screens.txt"
+      - "design/duo/list.txt"
       - "tools/duo_shots.sh"
       - ".github/workflows/duo.yml"
 
@@ -62,7 +62,7 @@ jobs:
         uses: artemnovichkov/hinge@8dd901d7042e2235d94ec0476f027571147d4c10 # v0.4.1
 
       - name: Take screenshots
-        run: tools/duo_shots.sh build/Build/Products/Debug-iphonesimulator/Habits.app duo-shots design/duo/screens.txt en
+        run: tools/duo_shots.sh build/Build/Products/Debug-iphonesimulator/Habits.app duo-shots design/duo/list.txt en
 
       - uses: actions/upload-artifact@v4
         if: always()

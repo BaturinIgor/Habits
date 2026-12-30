@@ -1,0 +1,14 @@
+# Экраны для снимков на iPhone Duo: экран из DesignScreen (Habits/App/DesignGallery.swift), затем флаги запуска.
+# Имя снимка: экран, при флаге -design-open с добавкой «-opened».
+today
+today -design-open
+habits
+stats
+settings
+habitDetail
+timer
+words
+pet
+paywall
+onboarding
+editorNew
