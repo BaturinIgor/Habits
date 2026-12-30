@@ -1,0 +1,53 @@
+name: App Store prices
+
+# Цены Pro (месяц, год, навсегда): поднять в странах с высоким доходом, в остальных не трогать.
+# Нынешние подписчики цену сохраняют. В pull request идёт только пробный прогон; записывает
+# цены лишь ручной запуск с dry_run=false. Подробности: tools/appstore/README.md.
+# Репозиторий публичный: скрипт печатает только ID, цены, HTTP-коды и коды ошибок Apple.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Только показать план, ничего не менять"
+        type: boolean
+        default: true
+  pull_request:
+    paths:
+      - "tools/appstore/asc_prices.py"
+      - ".github/workflows/appstore-prices.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: appstore-prices
+  cancel-in-progress: false
+
+jobs:
+  prices:
+    # Секреты не передаются в PR из форков; запускаем только для веток этого репозитория.
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install
+        run: pip install -r tools/appstore/requirements.txt
+
+      - name: Check or change prices
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID || 'com.baturinigor.zenhab' }}
+          APPLY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == false }}
+        run: |
+          if [ "$APPLY" = "true" ]; then
+            python3 tools/appstore/asc_prices.py --apply
+          else
+            python3 tools/appstore/asc_prices.py --dry-run
+          fi
