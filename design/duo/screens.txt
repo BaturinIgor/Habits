@@ -1,0 +1,12 @@
+# Экраны для снимков на iPhone Duo: имя из DesignScreen (Habits/App/DesignGallery.swift).
+today
+habits
+stats
+settings
+habitDetail
+timer
+words
+pet
+paywall
+onboarding
+editorNew
