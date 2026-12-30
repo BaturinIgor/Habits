@@ -78,44 +78,49 @@ struct HabitDetailView: View {
     /// Обычная привычка: подсказка Siri, статистика, календарь, график и заметки.
     @ViewBuilder
     private func regularContent(_ habit: Habit, color: Color, stats: HabitStats) -> some View {
-        if let repair = store.streakRepair(for: habit) {
-            StreakRepairCard(habit: habit, repair: repair)
-        }
+        FoldColumns {
+            VStack(spacing: 16) {
+                if let repair = store.streakRepair(for: habit) {
+                    StreakRepairCard(habit: habit, repair: repair)
+                }
 
-        if let suggestion = smartTimeSuggestion(habit) {
-            SmartTimeCard(habit: habit, suggestion: suggestion) { smartTimeClosed = true }
-                .transition(.opacity.combined(with: .scale(scale: 0.95)))
-        }
+                if let suggestion = smartTimeSuggestion(habit) {
+                    SmartTimeCard(habit: habit, suggestion: suggestion) { smartTimeClosed = true }
+                        .transition(.opacity.combined(with: .scale(scale: 0.95)))
+                }
 
-        if showSiriTip && !habit.isArchived && !habit.isLocked {
-            SiriTipView(intent: MarkHabitDoneIntent(habit: HabitEntity(habit)), isVisible: $showSiriTip)
-        }
+                if showSiriTip && !habit.isArchived && !habit.isLocked {
+                    SiriTipView(intent: MarkHabitDoneIntent(habit: HabitEntity(habit)), isVisible: $showSiriTip)
+                }
 
-        if let language = habit.wordsLanguage, !habit.isLocked {
-            WordsProgressCard(language: language, level: habit.wordsLevel ?? 0, color: color) { showingWords = true }
-        }
+                if let language = habit.wordsLanguage, !habit.isLocked {
+                    WordsProgressCard(language: language, level: habit.wordsLevel ?? 0, color: color) { showingWords = true }
+                }
 
-        LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
-            StatTile(title: "Current streak", value: stats.isWeekly ? Fmt.weeks(stats.currentStreak) : Fmt.days(stats.currentStreak), systemImage: "flame.fill", color: .orange)
-            StatTile(title: "Best streak", value: stats.isWeekly ? Fmt.weeks(stats.bestStreak) : Fmt.days(stats.bestStreak), systemImage: "trophy.fill", color: .yellow)
-            StatTile(title: "Completion", value: "\(Int((stats.completionRate * 100).rounded()))%", systemImage: "chart.pie.fill", color: color)
-            StatTile(title: "Total check-ins", value: "\(stats.totalDone)", systemImage: "checkmark.circle.fill", color: .green)
-            if !stats.isWeekly {
-                StatTile(title: "Last 30 days", value: "\(stats.last30Done)/\(stats.last30Total)", systemImage: "calendar", color: .blue)
-                StatTile(title: "Freezes this month", value: "\(freezesThisMonth(stats))/\(Freeze.limitThisMonth(data: store.data))", systemImage: "snowflake", color: .cyan)
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+                    StatTile(title: "Current streak", value: stats.isWeekly ? Fmt.weeks(stats.currentStreak) : Fmt.days(stats.currentStreak), systemImage: "flame.fill", color: .orange)
+                    StatTile(title: "Best streak", value: stats.isWeekly ? Fmt.weeks(stats.bestStreak) : Fmt.days(stats.bestStreak), systemImage: "trophy.fill", color: .yellow)
+                    StatTile(title: "Completion", value: "\(Int((stats.completionRate * 100).rounded()))%", systemImage: "chart.pie.fill", color: color)
+                    StatTile(title: "Total check-ins", value: "\(stats.totalDone)", systemImage: "checkmark.circle.fill", color: .green)
+                    if !stats.isWeekly {
+                        StatTile(title: "Last 30 days", value: "\(stats.last30Done)/\(stats.last30Total)", systemImage: "calendar", color: .blue)
+                        StatTile(title: "Freezes this month", value: "\(freezesThisMonth(stats))/\(Freeze.limitThisMonth(data: store.data))", systemImage: "snowflake", color: .cyan)
+                    }
+                }
             }
-        }
+            VStack(spacing: 16) {
+                MonthCalendarCard(habit: habit, month: $month) { day in
+                    noteTarget = NoteTarget(habitID: habit.id, day: DayKey.make(day))
+                }
 
-        MonthCalendarCard(habit: habit, month: $month) { day in
-            noteTarget = NoteTarget(habitID: habit.id, day: DayKey.make(day))
-        }
+                if habit.schedule.kind != .once {
+                    WeeklyChartCard(habit: habit, data: store.data)
+                }
 
-        if habit.schedule.kind != .once {
-            WeeklyChartCard(habit: habit, data: store.data)
-        }
-
-        NotesCard(habit: habit, data: store.data) { day in
-            noteTarget = NoteTarget(habitID: habit.id, day: day)
+                NotesCard(habit: habit, data: store.data) { day in
+                    noteTarget = NoteTarget(habitID: habit.id, day: day)
+                }
+            }
         }
     }
 

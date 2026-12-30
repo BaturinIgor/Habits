@@ -23,12 +23,18 @@ struct StatsView: View {
                             message: "Statistics will appear once you start checking off habits."
                         )
                     } else {
-                        summary
-                        recapButtons
-                        moodButton
-                        WeekChartCard(days: Stats.lastDays(7, in: store.data))
-                        HeatmapCard(data: store.data)
-                        habitsCard
+                        FoldColumns {
+                            VStack(spacing: 16) {
+                                summary
+                                recapButtons
+                                moodButton
+                            }
+                            VStack(spacing: 16) {
+                                WeekChartCard(days: Stats.lastDays(7, in: store.data))
+                                HeatmapCard(data: store.data)
+                                habitsCard
+                            }
+                        }
                     }
                 }
                 .padding(16)
