@@ -20,7 +20,7 @@ Product ID нельзя поменять или использовать пов�
 1. Monetization -> **Subscriptions** -> Subscription Groups -> "+". Reference Name группы: `ZenHab Pro`.
 2. В группе создай две подписки из таблицы. Duration: 1 Month и 1 Year.
 3. Для обеих одинаковый **Subscription Level** (1). Тогда переход с месяца на год работает как апгрейд внутри группы.
-4. Цены (Subscription Prices): выбери базовую страну и цену, остальные Apple пересчитает. Ориентир для привычек: месяц $1.99, год $12.99 (в приложении автоматически покажется скидка "-46%"). Цены можно поменять в любой момент.
+4. Цены (Subscription Prices): выбери базовую страну и цену, остальные Apple пересчитает. Цены с января 2027: месяц $2.99, год $24.99 в странах с высоким доходом, в остальных прежние $1.99 и $12.99; их ставит workflow «App Store prices» (`tools/appstore/asc_prices.py`).
 5. Пробный период (по желанию): Subscription Prices -> Introductory Offers -> Free, 1 week, для годовой подписки. Экран Pro уже показывает "Бесплатный период: 7 дней", если он есть.
 6. **Localization** группы (App Store Localization): Display Name `ZenHab Pro`.
 7. **Localization** каждой подписки: тексты ниже.
@@ -28,7 +28,7 @@ Product ID нельзя поменять или использовать пов�
 
 ## Покупка навсегда
 
-Monetization -> **In-App Purchases** -> "+", тип **Non-Consumable**, ID из таблицы. Цена-ориентир $24.99. Локализация и скриншот для ревью такие же, как у подписок.
+Monetization -> **In-App Purchases** -> "+", тип **Non-Consumable**, ID из таблицы. Цена $49.99 в странах с высоким доходом, в остальных прежняя $24.99 (тот же workflow «App Store prices»). Локализация и скриншот для ревью такие же, как у подписок.
 
 ## Тексты (Display Name до 35 символов, Description до 55)
 
