@@ -39,6 +39,8 @@ SIZES = {
     (1284, 2778): "APP_IPHONE_65", (1242, 2688): "APP_IPHONE_65",
     (1206, 2622): "APP_IPHONE_61", (1179, 2556): "APP_IPHONE_61",
     (1242, 2208): "APP_IPHONE_55",
+    # iPhone Duo: внутренний и внешний экран лежат в одном наборе.
+    (2007, 2853): "APP_IPHONE_DUO", (1398, 2034): "APP_IPHONE_DUO",
     (422, 514): "APP_WATCH_ULTRA", (410, 502): "APP_WATCH_ULTRA",
     (416, 496): "APP_WATCH_SERIES_10",
     (396, 484): "APP_WATCH_SERIES_7",
