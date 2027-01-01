@@ -47,7 +47,7 @@ take() { # холст, затем «номер:подпись:экран[:фла
         sleep $((3 + try * 2))
         hinge screenshot "$raw" < /dev/null > /dev/null || exit 1
         # Изредка симулятор снимает пустой экран: такой файл очень маленький.
-        [ "$(stat -f %z "$raw")" -gt 130000 ] && { ok=1; break; }
+        [ "$(stat -f %z "$raw")" -gt 220000 ] && { ok=1; break; }
         echo "$lang $screen: пустой снимок, попытка $try ($(stat -f %z "$raw"))"
       done
       [ -n "$ok" ] || { echo "::error::$lang $screen: экран пустой"; exit 1; }
@@ -59,6 +59,9 @@ take() { # холст, затем «номер:подпись:экран[:фла
 }
 hinge orient portrait || true
 hinge open --wait || hinge open --wait || exit 1
+# Первый запуск после установки долгий, и экран остаётся белым: прогреваем до съёмки.
+xcrun simctl launch "$HINGE_DEVICE" "$BUNDLE" -uitest -design > /dev/null < /dev/null || exit 1
+sleep 25
 take duo-inner 1:01:today:-design-open 2:05:stats 3:02:pet 4:08:words
 hinge close --wait || hinge close --wait || exit 1
 take duo-outer 5:01:today 6:02:pet
