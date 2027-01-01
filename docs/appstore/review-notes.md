@@ -19,7 +19,7 @@ ZenHab is a habit tracker. No account, no own server. Habits are stored on the d
 - iPhone Duo layout: on the inner display Today and Habits show the list and the selected habit side by side, Statistics uses two columns. No changes on other iPhones.
 
 1.9.2:
-- When Pro (or its free trial) ends and the user has more than 5 active habits, Today shows a card "Choose 5 habits to keep active". The other habits are paused, not deleted: they stay in the Habits tab under "Paused without Pro" with their full history, and they return with Pro. Other Pro features also switch off. To see it: buy Pro in the sandbox, add 6+ habits, let the sandbox subscription expire, reopen the app.
+- When Pro (or its free trial) ends and the user has more than 5 active habits, Today shows a card "Choose 5 habits to keep active". The others are paused, not deleted: they stay in Habits under "Paused without Pro" with their history and return with Pro. To see it: buy Pro in the sandbox, add 6+ habits, let the sandbox subscription expire, reopen the app.
 
 1.9.0:
 - Home Screen widget "Word of the day": one word from the user's language habit (Today > + > Catalog > "Learn words").
