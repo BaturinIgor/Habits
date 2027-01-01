@@ -5,7 +5,7 @@
 обработана, прикрепляет её. На проверку НЕ отправляет.
 
 Переменные окружения: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (текст .p8 или base64),
-APP_BUNDLE_ID, VERSION, BUILD_NUMBER (необязательно).
+APP_BUNDLE_ID, VERSION, BUILD_NUMBER и RENAME_FROM (необязательно).
 """
 import base64
 import glob
@@ -190,6 +190,17 @@ def main():
 
     found = call("GET", f"/apps/{app_id}/appStoreVersions",
                  params={"filter[versionString]": version, "filter[platform]": "IOS"})["data"]
+    rename_from = os.environ.get("RENAME_FROM", "").strip()
+    if not found and rename_from:
+        # Apple держит только одну неотправленную версию, поэтому ошибочный номер меняем, а не создаём вторую.
+        old = call("GET", f"/apps/{app_id}/appStoreVersions",
+                   params={"filter[versionString]": rename_from, "filter[platform]": "IOS"})["data"]
+        if not old or old[0]["attributes"].get("appStoreState") != "PREPARE_FOR_SUBMISSION":
+            print(f"::error::Версию {rename_from} переименовать нельзя: её нет или она уже отправлена")
+            sys.exit(1)
+        found = [call("PATCH", f"/appStoreVersions/{old[0]['id']}", json={"data": {
+            "type": "appStoreVersions", "id": old[0]["id"], "attributes": {"versionString": version}}})["data"]]
+        print(f"Версия {rename_from} переименована в {version}")
     if found:
         ver = found[0]
         print(f"Версия {version} уже есть, статус: {ver['attributes'].get('appStoreState')}")

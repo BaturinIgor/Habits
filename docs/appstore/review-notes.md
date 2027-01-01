@@ -6,7 +6,7 @@
 - **Contact Information**: имя, фамилия, телефон с кодом страны, email. Это видит только Apple.
 - **Notes**: текст ниже, на английском.
 
-Текст для 1.10.0. Загрузка: Actions -> App Store texts с `overwrite`, скрипт берёт первый блок кода из этого файла (до 4000 символов).
+Текст для 1.9.3. Загрузка: Actions -> App Store texts с `overwrite`, скрипт берёт первый блок кода из этого файла (до 4000 символов).
 
 Перед загрузкой:
 - названия кнопок и разделов в кавычках («Continue for free», где в Статистике инсайты настроения, список интентов Siri) сверить с английскими строками в сборке 1.7;
@@ -15,7 +15,7 @@
 ```
 ZenHab is a habit tracker. No account, no own server. Habits are stored on the device (shared with widgets) and in the user's own iCloud (CloudKit private database for backup, shared database for family groups).
 
-1.10.0:
+1.9.3:
 - iPhone Duo layout: on the inner display Today and Habits show the list and the selected habit side by side, Statistics uses two columns. No changes on other iPhones.
 
 1.9.2:
