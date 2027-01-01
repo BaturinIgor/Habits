@@ -20,6 +20,14 @@ on:
         description: "duo-upload: номер запуска action=duo"
         type: string
         default: ""
+      patch_run:
+        description: "duo-upload: запуск, из которого взять отдельные снимки вместо неудачных (необязательно)"
+        type: string
+        default: ""
+      patch_files:
+        description: "duo-upload: какие снимки взять из patch_run, например \"en-US/1-today.png\""
+        type: string
+        default: ""
       langs:
         description: "duo: только эти языки, например \"ru ja\" (пусто: все)"
         type: string
@@ -137,15 +145,25 @@ jobs:
           run-id: ${{ inputs.run }}
           github-token: ${{ github.token }}
 
+      - uses: actions/download-artifact@v4
+        if: inputs.action == 'duo-upload' && inputs.patch_run != ''
+        with:
+          name: duo-store
+          path: duo-patch
+          run-id: ${{ inputs.patch_run }}
+          github-token: ${{ github.token }}
+
       - name: Get screenshots
         id: shots
         env:
+          PATCH_FILES: ${{ inputs.patch_files }}
           ACTION: ${{ inputs.action }}
           ZIP_URL: ${{ inputs.zip_url }}
           DIR: ${{ inputs.dir }}
         run: |
           set -euo pipefail
           if [ "$ACTION" = "duo-upload" ]; then
+            for f in $PATCH_FILES; do cp -v "duo-patch/$f" "duo/$f"; done
             # App Store Connect не принимает картинки с прозрачностью.
             pip install --quiet pillow
             python3 -c "
