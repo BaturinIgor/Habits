@@ -424,6 +424,8 @@ class ScreenshotTests(unittest.TestCase):
         self.assertEqual(shots.display_type((1320, 2868)), "APP_IPHONE_67")
         self.assertEqual(shots.display_type((2868, 1320)), "APP_IPHONE_67")
         self.assertEqual(shots.display_type((422, 514)), "APP_WATCH_ULTRA")
+        self.assertEqual(shots.display_type((2853, 2007)), "APP_IPHONE_DUO")
+        self.assertEqual(shots.display_type((1398, 2034)), "APP_IPHONE_DUO")
         self.assertIsNone(shots.display_type((1000, 1000)))
         with self.assertRaises(ValueError):
             shots.image_size(b"GIF89a....")

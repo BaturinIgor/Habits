@@ -211,179 +211,215 @@ struct TodayView: View {
     }
 
     @ViewBuilder private var analyticsBody: some View {
-        NavigationStack(path: $path) {
-            List {
-                WeekStrip(selected: $selectedDay)
-                    .plainRow(top: 4, bottom: 6, horizontal: 0)
+        FoldSplit(path: $path, exists: { store.habit($0) != nil }) { wide in
+            dayList(wide: wide)
+        } detail: { id in
+            HabitDetailView(habitID: id)
+                .zoomTransition(sourceID: id, in: zoom)
+        } placeholder: {
+            dayOverview
+        }
+        #if DEBUG
+        // Снимки iPhone Duo: сразу открыть привычку.
+        .task { if TestMode.has("-design-open") { path = [UITestSupport.id(1)] } }
+        #endif
+        .sheet(isPresented: $showingCatalog) {
+            HabitCatalogView()
+        }
+        .fullScreenCover(item: $wordsHabit) { habit in
+            WordsSessionView(habitID: habit.id)
+        }
+        .sheet(item: $timerHabit) { habit in
+            HabitTimerView(habit: habit)
+        }
+        .sheet(item: $shownRecap) { recap in
+            RecapView(recap: recap)
+        }
+        .sheet(isPresented: $showingMoodJournal) {
+            MoodJournalView()
+        }
+        .sheet(item: $moodDay) { day in
+            MoodEntryEditor(dayKey: day.key)
+        }
+        .sheet(isPresented: $showingPaywall) {
+            PaywallView(highlight: .unlimited, source: .limit)
+        }
+        .sheet(isPresented: $showingFreeChoice) {
+            FreeHabitsView()
+        }
+        .sheet(isPresented: $showingOfferPaywall) {
+            PaywallView(source: .newYearOffer)
+        }
+        .sheet(isPresented: $showingProfile) {
+            ProfileView()
+        }
+        .sheet(isPresented: $showingSparks) {
+            SparksView()
+        }
+        .sheet(isPresented: $showingPet) {
+            PetView()
+        }
+        .sheet(item: $editingHabit) { habit in
+            HabitEditorView(habit: habit)
+        }
+        .sheet(item: $templateHabit) { habit in
+            HabitEditorView(template: habit)
+        }
+        .sheet(item: $noteTarget) { target in
+            NoteEditorView(target: target)
+        }
+        .alert(
+            "Delete habit?",
+            isPresented: Binding(
+                get: { habitToDelete != nil },
+                set: { if !$0 { habitToDelete = nil } }
+            ),
+            presenting: habitToDelete
+        ) { habit in
+            Button("Delete", role: .destructive) {
+                withAnimation { store.deleteHabit(habit.id) }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: { _ in
+            Text("Its check-in history will be deleted too.")
+        }
+    }
 
-                DayProgressCard(progress: progress, isFuture: isFuture, celebrate: isToday)
-                    .plainRow(top: 6, bottom: 6)
-
-                // 1.9: над списком привычек одна карточка, самая важная. Остальные идут под списком,
-                // иначе при акции, челлендже и итогах сами привычки уезжали за нижний край экрана.
-                let layout = TodayCards.layout(cardCandidates, large: typeSize.isAccessibilitySize)
-                if let top = layout.top {
-                    cardRow(top)
-                }
-
-                // При крупном шрифте питомец занимает полэкрана: он идёт под списком, как остальные карточки.
-                if store.data.wallet.pet != nil && isToday && !typeSize.isAccessibilitySize {
+    /// Правая половина широкого экрана, пока привычка не открыта: питомец, карточки дня и настроение.
+    private var dayOverview: some View {
+        ScrollView {
+            VStack(spacing: 14) {
+                if store.data.wallet.pet != nil && isToday {
                     PetCard { showingPet = true }
-                        .plainRow(top: 4, bottom: 6)
                 }
+                ForEach(TodayCards.layout(cardCandidates, large: typeSize.isAccessibilitySize).below, id: \.self) { cardRow($0) }
+                if showsMood { moodCard }
+                WeekChartCard(days: Stats.lastDays(7, in: store.data))
+            }
+            .padding(16)
+        }
+        .scrollIndicators(.hidden)
+        .background(AppBackground())
+    }
 
-                if !store.data.groups.isEmpty {
-                    GroupFilterBar(selection: $groupFilter)
-                        .plainRow(top: 4, bottom: 4, horizontal: 0)
+    private var showsMood: Bool {
+        !isFuture && store.data.settings.moodCard && !store.data.habits.isEmpty
+    }
+
+    private var moodCard: some View {
+        MoodCard(dayKey: dayKey, isToday: isToday) {
+            showingMoodJournal = true
+        } edit: {
+            moodDay = MoodDay(key: dayKey)
+        }
+    }
+
+    /// Список дня. На широком экране питомец, нижние карточки и настроение стоят справа (`dayOverview`).
+    private func dayList(wide: Bool) -> some View {
+        List {
+            WeekStrip(selected: $selectedDay)
+                .plainRow(top: 4, bottom: 6, horizontal: 0)
+
+            DayProgressCard(progress: progress, isFuture: isFuture, celebrate: isToday)
+                .plainRow(top: 6, bottom: 6)
+
+            // 1.9: над списком привычек одна карточка, самая важная. Остальные идут под списком,
+            // иначе при акции, челлендже и итогах сами привычки уезжали за нижний край экрана.
+            let layout = TodayCards.layout(cardCandidates, large: typeSize.isAccessibilitySize)
+            if let top = layout.top {
+                cardRow(top)
+            }
+
+            // При крупном шрифте питомец занимает полэкрана: он идёт под списком, как остальные карточки.
+            if !wide && store.data.wallet.pet != nil && isToday && !typeSize.isAccessibilitySize {
+                PetCard { showingPet = true }
+                    .plainRow(top: 4, bottom: 6)
+            }
+
+            if !store.data.groups.isEmpty {
+                GroupFilterBar(selection: $groupFilter)
+                    .plainRow(top: 4, bottom: 4, horizontal: 0)
+            }
+
+            if !store.data.settings.gestureHintShown && !visibleHabits.isEmpty && !isFuture {
+                GestureHint {
+                    withAnimation { store.updateSettings { $0.gestureHintShown = true } }
                 }
+                .plainRow(top: 2, bottom: 2)
+            }
 
-                if !store.data.settings.gestureHintShown && !visibleHabits.isEmpty && !isFuture {
-                    GestureHint {
-                        withAnimation { store.updateSettings { $0.gestureHintShown = true } }
-                    }
-                    .plainRow(top: 2, bottom: 2)
-                }
+            content(wide: wide)
 
-                content
-
+            if !wide {
                 ForEach(layout.below, id: \.self) { cardRow($0) }
+            }
 
-                if store.data.wallet.pet != nil && isToday && typeSize.isAccessibilitySize {
-                    PetCard { showingPet = true }
-                        .plainRow(top: 4, bottom: 6)
+            if !wide && store.data.wallet.pet != nil && isToday && typeSize.isAccessibilitySize {
+                PetCard { showingPet = true }
+                    .plainRow(top: 4, bottom: 6)
+            }
+
+            if !wide && showsMood {
+                moodCard.plainRow(top: 10, bottom: 6)
+            }
+
+            quitSection
+        }
+        .listStyle(.plain)
+        .scrollContentBackground(.hidden)
+        .scrollIndicators(.hidden)
+        .background(AppBackground())
+        .modifier(FamilyRefresh(enabled: (FamilySync.isAvailable && store.data.groups.contains { $0.family != nil })
+                                || (HealthSync.isAvailable && store.data.isPro && store.data.activeHabits.contains { $0.health != nil })))
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { rollOverDay() }
+        }
+        .task(id: bannerTaskID) { await updateBannerRecap() }
+        // Виджет «Слово дня» (zenhab://words): открыть занятие по словам.
+        .onChange(of: DeepLink.shared.words, initial: true) { _, requested in
+            guard requested else { return }
+            DeepLink.shared.words = false
+            if let habit = WordOfDay.habit(in: store.data) { wordsHabit = habit }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: RunLoop.main)) { _ in
+            rollOverDay()
+        }
+        .navigationTitle(isToday ? String(localized: "Today") : Fmt.relativeDay(selectedDay))
+        .overlay { SnowOverlay() }
+        .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                Button {
+                    showingProfile = true
+                } label: {
+                    AvatarView(reward: Rewards.avatar(store.data.settings.avatarID), size: 30)
                 }
-
-                if !isFuture && store.data.settings.moodCard && !store.data.habits.isEmpty {
-                    MoodCard(dayKey: dayKey, isToday: isToday) {
-                        showingMoodJournal = true
-                    } edit: {
-                        moodDay = MoodDay(key: dayKey)
-                    }
-                    .plainRow(top: 10, bottom: 6)
+                .accessibilityLabel("Profile")
+            }
+            ToolbarItem(placement: .topBarLeading) {
+                Button {
+                    showingSparks = true
+                } label: {
+                    SparkBadge(amount: store.economy.balance)
                 }
-
-                quitSection
+                .accessibilityLabel("Sparks")
             }
-            .listStyle(.plain)
-            .scrollContentBackground(.hidden)
-            .scrollIndicators(.hidden)
-            .background(AppBackground())
-            .modifier(FamilyRefresh(enabled: (FamilySync.isAvailable && store.data.groups.contains { $0.family != nil })
-                                    || (HealthSync.isAvailable && store.data.isPro && store.data.activeHabits.contains { $0.health != nil })))
-            .onChange(of: scenePhase) { _, phase in
-                if phase == .active { rollOverDay() }
-            }
-            .task(id: bannerTaskID) { await updateBannerRecap() }
-            // Виджет «Слово дня» (zenhab://words): открыть занятие по словам.
-            .onChange(of: DeepLink.shared.words, initial: true) { _, requested in
-                guard requested else { return }
-                DeepLink.shared.words = false
-                if let habit = WordOfDay.habit(in: store.data) { wordsHabit = habit }
-            }
-            .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: RunLoop.main)) { _ in
-                rollOverDay()
-            }
-            .navigationTitle(isToday ? String(localized: "Today") : Fmt.relativeDay(selectedDay))
-            .overlay { SnowOverlay() }
-            .toolbar {
+            if !isToday {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                        showingProfile = true
-                    } label: {
-                        AvatarView(reward: Rewards.avatar(store.data.settings.avatarID), size: 30)
-                    }
-                    .accessibilityLabel("Profile")
-                }
-                ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                        showingSparks = true
-                    } label: {
-                        SparkBadge(amount: store.economy.balance)
-                    }
-                    .accessibilityLabel("Sparks")
-                }
-                if !isToday {
-                    ToolbarItem(placement: .topBarLeading) {
-                        Button("Today") {
-                            withAnimation(.snappy) {
-                                selectedDay = calendar.startOfDay(for: Date())
-                            }
+                    Button("Today") {
+                        withAnimation(.snappy) {
+                            selectedDay = calendar.startOfDay(for: Date())
                         }
                     }
                 }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        addHabit()
-                    } label: {
-                        Image(systemName: "plus")
-                    }
-                    .accessibilityLabel("New habit")
-                    .accessibilityIdentifier("today.add")
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    addHabit()
+                } label: {
+                    Image(systemName: "plus")
                 }
-            }
-            .navigationDestination(for: UUID.self) { id in
-                HabitDetailView(habitID: id)
-                    .zoomTransition(sourceID: id, in: zoom)
-            }
-            .sheet(isPresented: $showingCatalog) {
-                HabitCatalogView()
-            }
-            .fullScreenCover(item: $wordsHabit) { habit in
-                WordsSessionView(habitID: habit.id)
-            }
-            .sheet(item: $timerHabit) { habit in
-                HabitTimerView(habit: habit)
-            }
-            .sheet(item: $shownRecap) { recap in
-                RecapView(recap: recap)
-            }
-            .sheet(isPresented: $showingMoodJournal) {
-                MoodJournalView()
-            }
-            .sheet(item: $moodDay) { day in
-                MoodEntryEditor(dayKey: day.key)
-            }
-            .sheet(isPresented: $showingPaywall) {
-                PaywallView(highlight: .unlimited, source: .limit)
-            }
-            .sheet(isPresented: $showingFreeChoice) {
-                FreeHabitsView()
-            }
-            .sheet(isPresented: $showingOfferPaywall) {
-                PaywallView(source: .newYearOffer)
-            }
-            .sheet(isPresented: $showingProfile) {
-                ProfileView()
-            }
-            .sheet(isPresented: $showingSparks) {
-                SparksView()
-            }
-            .sheet(isPresented: $showingPet) {
-                PetView()
-            }
-            .sheet(item: $editingHabit) { habit in
-                HabitEditorView(habit: habit)
-            }
-            .sheet(item: $templateHabit) { habit in
-                HabitEditorView(template: habit)
-            }
-            .sheet(item: $noteTarget) { target in
-                NoteEditorView(target: target)
-            }
-            .alert(
-                "Delete habit?",
-                isPresented: Binding(
-                    get: { habitToDelete != nil },
-                    set: { if !$0 { habitToDelete = nil } }
-                ),
-                presenting: habitToDelete
-            ) { habit in
-                Button("Delete", role: .destructive) {
-                    withAnimation { store.deleteHabit(habit.id) }
-                }
-                Button("Cancel", role: .cancel) {}
-            } message: { _ in
-                Text("Its check-in history will be deleted too.")
+                .accessibilityLabel("New habit")
+                .accessibilityIdentifier("today.add")
             }
         }
     }
@@ -426,7 +462,7 @@ struct TodayView: View {
     }
 
     @ViewBuilder
-    private var content: some View {
+    private func content(wide: Bool) -> some View {
         let habits = visibleHabits
         if habits.isEmpty {
             Group {
@@ -458,7 +494,7 @@ struct TodayView: View {
                     // только внутри части, поэтому строка не "отпрыгивает" после отпускания.
                     ForEach(moveGroups(section.habits)) { group in
                         ForEach(group.habits) { habit in
-                            row(for: habit)
+                            row(for: habit, wide: wide)
                                 .moveDisabled(!group.movable)
                         }
                         .onMove { source, destination in
@@ -484,7 +520,7 @@ struct TodayView: View {
         if !habits.isEmpty {
             Section {
                 ForEach(habits) { habit in
-                    QuitCard(habit: habit, showMoney: store.data.isPro) { path.append(habit.id) }
+                    QuitCard(habit: habit, showMoney: store.data.isPro) { path = [habit.id] }
                         .plainRow()
                         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                             Button {
@@ -566,7 +602,7 @@ struct TodayView: View {
         return .idle(minutes)
     }
 
-    private func row(for habit: Habit) -> some View {
+    private func row(for habit: Habit, wide: Bool) -> some View {
         let data = store.data
         let status = data.status(habit.id, day: dayKey)
         let hasNote = !data.note(habit.id, day: dayKey).isEmpty
@@ -588,8 +624,9 @@ struct TodayView: View {
             healthText: healthText(for: habit),
             timer: timerInfo(for: habit, status: status),
             canToggle: canToggle,
+            isSelected: wide && path.last == habit.id,
             zoom: zoom,
-            onOpen: { path.append(habit.id) },
+            onOpen: { path = [habit.id] },
             onToggle: {
                 // Слова учатся только сегодня: касание открывает карточки, а отметка ставится после них.
                 if habit.isWords && isToday && status == nil {
@@ -1030,6 +1067,8 @@ struct HabitCard: View {
     var healthText: String? = nil
     var timer: TimerInfo? = nil
     let canToggle: Bool
+    /// Привычка открыта справа (широкий экран iPhone Duo).
+    var isSelected: Bool = false
     let zoom: Namespace.ID
     var onOpen: () -> Void
     var onToggle: () -> Void
@@ -1085,6 +1124,10 @@ struct HabitCard: View {
                 .overlay {
                     RoundedRectangle(cornerRadius: 24, style: .continuous)
                         .fill(color.opacity(isDone ? 0.14 : 0))
+                }
+                .overlay {
+                    RoundedRectangle(cornerRadius: 24, style: .continuous)
+                        .strokeBorder(isSelected ? color : .clear, lineWidth: 2)
                 }
         }
         .opacity(status == .skipped ? 0.75 : 1)

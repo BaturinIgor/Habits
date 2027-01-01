@@ -15,6 +15,10 @@ on:
         description: "Номер сборки, которую прикрепить (необязательно), например 11"
         required: false
         default: ""
+      rename_from:
+        description: "Переименовать неотправленную версию с этим номером в version (необязательно)"
+        required: false
+        default: ""
       overwrite:
         description: "Заменить описание, ключевые слова, промотекст, название, подзаголовок и заметки для ревьюера текстами из репозитория"
         type: boolean
@@ -39,5 +43,6 @@ jobs:
           APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID || 'com.baturinigor.zenhab' }}
           VERSION: ${{ inputs.version }}
           BUILD_NUMBER: ${{ inputs.build }}
+          RENAME_FROM: ${{ inputs.rename_from }}
           OVERWRITE: ${{ inputs.overwrite }}
         run: python3 tools/appstore/asc_whats_new.py

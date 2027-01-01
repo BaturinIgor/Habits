@@ -49,5 +49,5 @@ Termini d'uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacy: https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Quando Pro termina, scegli quali 5 abitudini restano attive. Le altre sono in pausa: la cronologia è al sicuro, le serie non si interrompono e tornano con Pro.
-• Le funzioni Pro ora si disattivano correttamente al termine dell'abbonamento.
+• iPhone Duo: sullo schermo aperto la lista e l'abitudine che guardi sono affiancate, e le statistiche usano due colonne.
+• Chiudi o apri il telefono quando vuoi: l'abitudine aperta resta sullo schermo.
