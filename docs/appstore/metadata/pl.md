@@ -49,5 +49,5 @@ Warunki korzystania: https://www.apple.com/legal/internet-services/itunes/dev/st
 Prywatność: https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Gdy Pro się skończy, wybierz 5 nawyków, które zostaną aktywne. Pozostałe są wstrzymane: historia jest bezpieczna, serie się nie przerywają, a z Pro nawyki wrócą.
-• Funkcje Pro teraz poprawnie wyłączają się po zakończeniu subskrypcji.
+• iPhone Duo: na rozłożonym ekranie lista i otwarty nawyk są obok siebie, a statystyki mają dwie kolumny.
+• Składaj i rozkładaj, kiedy chcesz: otwarty nawyk zostaje na ekranie.

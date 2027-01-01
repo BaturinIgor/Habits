@@ -49,5 +49,5 @@ Kullanım Koşulları: https://www.apple.com/legal/internet-services/itunes/dev/
 Gizlilik: https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Pro sona erdiğinde hangi 5 alışkanlığın etkin kalacağını seç. Diğerleri duraklatılır: geçmişleri güvende, seriler bozulmaz ve Pro ile geri gelirler.
-• Pro özellikleri artık abonelik bitince doğru şekilde kapanıyor.
+• iPhone Duo: açık ekranda listen ve açtığın alışkanlık yan yana durur, istatistikler iki sütuna yerleşir.
+• İstediğin zaman katla ya da aç: açtığın alışkanlık ekranda kalır.

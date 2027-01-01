@@ -5,9 +5,25 @@ name: App Store screenshots
 # Источник: папка в репозитории или zip по ссылке (например, файл из GitHub Release).
 # По умолчанию dry run: только показывает, что изменится. Подробности: tools/appstore/README.md.
 
+#
+# iPhone Duo: action=duo снимает экраны на симуляторе на всех языках и кладёт листы для просмотра
+# в design/duo/sheets; action=duo-upload загружает снимки из этого запуска (run).
+
 on:
   workflow_dispatch:
     inputs:
+      action:
+        type: choice
+        options: [upload, duo, duo-upload]
+        default: upload
+      run:
+        description: "duo-upload: номер запуска action=duo"
+        type: string
+        default: ""
+      langs:
+        description: "duo: только эти языки, например \"ru ja\" (пусто: все)"
+        type: string
+        default: ""
       version:
         description: "Версия, например 1.6"
         required: true
@@ -33,11 +49,76 @@ permissions:
   contents: read
 
 concurrency:
-  group: appstore-screenshots
+  group: appstore-screenshots-${{ inputs.action }}
   cancel-in-progress: false
 
 jobs:
+  duo-shots:
+    if: inputs.action == 'duo'
+    runs-on: xcode-27
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Pick Xcode 27.1 or later
+        run: |
+          set -euo pipefail
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_27.[1-9]*.app | sort -V | tail -1)"
+          xcodebuild -version
+      - name: Build for the simulator
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          set +e
+          xcodebuild build -project Habits.xcodeproj -scheme Habits -configuration Debug \
+            -destination "generic/platform=iOS Simulator" -derivedDataPath build ARCHS=arm64 \
+            CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=- > build.log 2>&1
+          status=$?
+          grep -E "error:|BUILD" build.log | sort -u | head -60
+          exit $status
+      - name: Boot iPhone Duo
+        uses: artemnovichkov/hinge@8dd901d7042e2235d94ec0476f027571147d4c10 # v0.4.1
+      - name: Screenshots in every language
+        env:
+          LANGS: ${{ inputs.langs }}
+        # Без кавычек намеренно: каждый язык отдельным аргументом.
+        run: tools/appstore/duo_store_shots.sh build/Build/Products/Debug-iphonesimulator/Habits.app "$RUNNER_TEMP/duo" $LANGS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: duo-store
+          path: ${{ runner.temp }}/duo
+
+  duo-sheets:
+    needs: duo-shots
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: duo-store
+          path: duo
+      - env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          pip install --quiet pillow
+          python3 tools/appstore/duo_sheet.py duo design/duo/sheets
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add design/duo/sheets
+          git diff --cached --quiet && exit 0
+          git commit -m "iPhone Duo store screenshots: contact sheets [skip ci]"
+          git pull --rebase origin "$BRANCH"
+          git push origin "HEAD:$BRANCH"
+
   screenshots:
+    if: inputs.action != 'duo'
+    permissions:
+      actions: read
+      contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -48,13 +129,33 @@ jobs:
       - name: Install
         run: pip install -r tools/appstore/requirements.txt
 
+      - uses: actions/download-artifact@v4
+        if: inputs.action == 'duo-upload'
+        with:
+          name: duo-store
+          path: duo
+          run-id: ${{ inputs.run }}
+          github-token: ${{ github.token }}
+
       - name: Get screenshots
         id: shots
         env:
+          ACTION: ${{ inputs.action }}
           ZIP_URL: ${{ inputs.zip_url }}
           DIR: ${{ inputs.dir }}
         run: |
           set -euo pipefail
+          if [ "$ACTION" = "duo-upload" ]; then
+            # App Store Connect не принимает картинки с прозрачностью.
+            pip install --quiet pillow
+            python3 -c "
+          import pathlib
+          from PIL import Image
+          for f in pathlib.Path('duo').rglob('*.png'):
+              Image.open(f).convert('RGB').save(f)"
+            echo "dir=duo" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           if [ -z "$ZIP_URL" ]; then
             case "$DIR" in *$'\n'*|*$'\r'*) echo "::error::Перенос строки в dir"; exit 1;; esac
             echo "dir=$DIR" >> "$GITHUB_OUTPUT"

@@ -49,5 +49,5 @@ Termos de uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacidade: https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Quando o Pro termina, escolha quais 5 hábitos continuam ativos. Os demais ficam em pausa: o histórico é mantido, as sequências não se perdem e eles voltam com o Pro.
-• Os recursos Pro agora são desativados corretamente quando a assinatura termina.
+• iPhone Duo: na tela aberta, sua lista e o hábito que você abriu ficam lado a lado, e as estatísticas usam duas colunas.
+• Dobre ou desdobre quando quiser: o hábito aberto continua na tela.

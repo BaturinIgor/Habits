@@ -49,5 +49,5 @@ Ketentuan Penggunaan: https://www.apple.com/legal/internet-services/itunes/dev/s
 Privasi: https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Saat Pro berakhir, pilih 5 kebiasaan yang tetap aktif. Sisanya dijeda: riwayat aman, streak tidak terputus, dan semuanya kembali dengan Pro.
-• Fitur Pro kini nonaktif dengan benar saat langganan berakhir.
+• iPhone Duo: di layar terbuka, daftar dan kebiasaan yang kamu buka tampil berdampingan, dan statistik memakai dua kolom.
+• Lipat atau buka kapan saja: kebiasaan yang kamu buka tetap tampil.

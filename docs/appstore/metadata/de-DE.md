@@ -49,5 +49,5 @@ Nutzungsbedingungen: https://www.apple.com/legal/internet-services/itunes/dev/st
 Datenschutz: https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Wenn Pro endet, wählst du, welche 5 Gewohnheiten aktiv bleiben. Die übrigen sind pausiert: Der Verlauf bleibt, Serien reißen nicht ab, und mit Pro sind sie wieder da.
-• Pro-Funktionen werden nach Ablauf des Abos jetzt korrekt abgeschaltet.
+• iPhone Duo: Auf dem aufgeklappten Display stehen deine Liste und die geöffnete Gewohnheit nebeneinander, die Statistik hat zwei Spalten.
+• Klapp das iPhone jederzeit auf oder zu: Die geöffnete Gewohnheit bleibt offen.

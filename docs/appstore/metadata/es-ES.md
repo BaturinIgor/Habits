@@ -51,5 +51,5 @@ Condiciones de uso: https://www.apple.com/legal/internet-services/itunes/dev/std
 Privacidad: https://baturinigor.github.io/Habits/privacy.html
 
 ## What's New
-• Cuando termina Pro, elige qué 5 hábitos siguen activos. Los demás quedan en pausa: su historial se conserva, las rachas no se rompen y vuelven con Pro.
-• Las funciones Pro ahora se desactivan correctamente al terminar la suscripción.
+• iPhone Duo: en la pantalla abierta, tu lista y el hábito que miras aparecen uno al lado del otro, y las estadísticas ocupan dos columnas.
+• Pliega o despliega cuando quieras: el hábito que abriste sigue abierto.
